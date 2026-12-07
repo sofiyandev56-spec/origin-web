@@ -16,7 +16,6 @@ export default function RegistrationModal({ isOpen, initialTab = 'school', onClo
     email: '',
     org: '',
     city: 'Delhi',
-    role: '',
     notes: '',
   });
 
@@ -38,36 +37,32 @@ export default function RegistrationModal({ isOpen, initialTab = 'school', onClo
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[80] bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-[110] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
         >
           <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            initial={{ opacity: 0, y: 20, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.96 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: 12, scale: 0.97 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-3xl border shadow-2xl overflow-hidden"
-            style={{
-              backgroundColor: '#0B1324',
-              borderColor: 'rgba(255,255,255,0.14)',
-              color: '#ffffff',
-            }}
+            className="w-full max-w-lg border shadow-2xl overflow-hidden bg-[#0a0a0a] text-[#f3efea]"
+            style={{ borderColor: 'rgba(255,255,255,0.16)' }}
           >
             {/* Header */}
             <div className="px-6 pt-6 pb-4 border-b border-white/10 flex items-start justify-between gap-4">
               <div>
                 <div
-                  className="font-mono text-[10px] uppercase tracking-[0.2em] mb-1"
+                  className="font-mono text-[10px] uppercase tracking-[0.22em] mb-1"
                   style={{ color: 'var(--accent)' }}
                 >
-                  ORIGIN · ONBOARDING PORTAL
+                  ORIGIN · ONBOARDING DESK
                 </div>
-                <h3 className="font-serif text-3xl">Connect with ORIGIN</h3>
+                <h3 className="font-serif text-3xl">Connect with Origin</h3>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
+                className="w-9 h-9 border border-white/15 flex items-center justify-center hover:bg-white hover:text-black transition-colors"
                 aria-label="Close registration modal"
               >
                 <X className="w-4 h-4" />
@@ -75,7 +70,7 @@ export default function RegistrationModal({ isOpen, initialTab = 'school', onClo
             </div>
 
             {/* Role Tabs */}
-            <div className="px-6 pt-4 flex gap-2">
+            <div className="px-6 pt-4 grid grid-cols-3 gap-2">
               {TABS.map((t) => (
                 <button
                   key={t.id}
@@ -84,11 +79,11 @@ export default function RegistrationModal({ isOpen, initialTab = 'school', onClo
                     setTab(t.id);
                     setSubmitted(false);
                   }}
-                  className="flex-1 py-2 px-3 rounded-xl font-mono text-[10px] uppercase tracking-[0.14em] border transition-colors"
+                  className="py-2 px-2 font-mono text-[10px] uppercase tracking-[0.14em] border transition-colors whitespace-nowrap"
                   style={{
-                    backgroundColor: tab === t.id ? 'var(--accent)' : 'rgba(255,255,255,0.04)',
-                    color: tab === t.id ? 'var(--accent-ink)' : 'rgba(255,255,255,0.75)',
-                    borderColor: tab === t.id ? 'var(--accent)' : 'rgba(255,255,255,0.1)',
+                    backgroundColor: tab === t.id ? 'var(--accent)' : 'transparent',
+                    color: tab === t.id ? 'var(--accent-ink)' : 'rgba(255,255,255,0.72)',
+                    borderColor: tab === t.id ? 'var(--accent)' : 'rgba(255,255,255,0.12)',
                   }}
                 >
                   {t.label}
@@ -100,25 +95,25 @@ export default function RegistrationModal({ isOpen, initialTab = 'school', onClo
               {submitted ? (
                 <div className="py-8 text-center space-y-4">
                   <div
-                    className="w-14 h-14 mx-auto rounded-full flex items-center justify-center"
-                    style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+                    className="w-12 h-12 mx-auto border flex items-center justify-center"
+                    style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
                   >
-                    <CheckCircle2 className="w-7 h-7" />
+                    <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h4 className="font-serif text-3xl">Expression of Interest Recorded</h4>
-                  <p className="text-sm text-slate-300 max-w-sm mx-auto leading-relaxed">
+                  <h4 className="font-serif text-3xl">Expression of Interest Logged</h4>
+                  <p className="text-sm text-white/70 max-w-sm mx-auto leading-relaxed">
                     Thank you, <strong>{form.name || 'Builder'}</strong>. Your{' '}
                     {tab === 'school'
                       ? 'School E-Cell registration'
                       : tab === 'student'
                       ? 'Student Builder application'
                       : 'Contributor / Partner enquiry'}{' '}
-                    has been captured for review by the ORIGIN Delhi Pilot team.
+                    has been recorded for the ORIGIN Delhi Pilot team.
                   </p>
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-6 py-2.5 rounded-full font-mono text-xs uppercase tracking-[0.16em]"
+                    className="px-6 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em]"
                     style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
                   >
                     Done
@@ -128,7 +123,7 @@ export default function RegistrationModal({ isOpen, initialTab = 'school', onClo
                 <form onSubmit={handleSubmit} className="space-y-3.5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 mb-1">
+                      <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
                         Full Name *
                       </label>
                       <input
@@ -136,11 +131,11 @@ export default function RegistrationModal({ isOpen, initialTab = 'school', onClo
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                         placeholder="e.g. Aarav Sharma"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+                        className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
                       />
                     </div>
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 mb-1">
+                      <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
                         Email Address *
                       </label>
                       <input
@@ -149,19 +144,19 @@ export default function RegistrationModal({ isOpen, initialTab = 'school', onClo
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
                         placeholder="name@school.edu.in"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+                        className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 mb-1">
+                      <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
                         {tab === 'school'
                           ? 'School Name *'
                           : tab === 'student'
                           ? 'School & Class *'
-                          : 'Organisation / Skill Area *'}
+                          : 'Organisation / Skill *'}
                       </label>
                       <input
                         required
@@ -169,30 +164,30 @@ export default function RegistrationModal({ isOpen, initialTab = 'school', onClo
                         onChange={(e) => setForm({ ...form, org: e.target.value })}
                         placeholder={
                           tab === 'school'
-                            ? 'Delhi Public School...'
+                            ? 'School name'
                             : tab === 'student'
-                            ? 'Class 11 · School Name'
-                            : 'Frontend / Backend / Mentor'
+                            ? 'Class 11 · School'
+                            : 'Frontend / Design / Mentor'
                         }
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+                        className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
                       />
                     </div>
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 mb-1">
+                      <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
                         City *
                       </label>
                       <input
                         required
                         value={form.city}
                         onChange={(e) => setForm({ ...form, city: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400"
+                        className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white focus:outline-none focus:border-white"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 mb-1">
-                      How would you like to collaborate?
+                    <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
+                      Notes
                     </label>
                     <textarea
                       rows={3}
@@ -200,29 +195,29 @@ export default function RegistrationModal({ isOpen, initialTab = 'school', onClo
                       onChange={(e) => setForm({ ...form, notes: e.target.value })}
                       placeholder={
                         tab === 'school'
-                          ? 'Share preferred pilot timeline or Teacher Coordinator contact...'
+                          ? 'Preferred pilot window or Teacher Coordinator contact...'
                           : tab === 'student'
-                          ? 'Tell us a problem you want to solve or build...'
-                          : 'Share GitHub/portfolio link or mentorship availability...'
+                          ? 'A campus problem you want to investigate or build...'
+                          : 'Portfolio / GitHub link or mentorship availability...'
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+                      className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
                     />
                   </div>
 
-                  <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white/5 text-[11px] text-slate-300">
+                  <div className="flex items-start gap-2.5 p-3 border border-white/10 bg-white/[0.02] text-[11px] text-white/65">
                     <Shield
                       className="w-4 h-4 shrink-0 mt-0.5"
                       style={{ color: 'var(--accent)' }}
                     />
                     <span>
-                      Minimum data collection & safeguarding: School E-Cells activate only after
-                      formal written school approval and Teacher Coordinator appointment.
+                      Safeguarding standard: School E-Cells activate strictly after formal written
+                      school approval and Teacher Coordinator appointment.
                     </span>
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl font-mono text-xs font-semibold uppercase tracking-[0.16em] transition-transform hover:scale-[1.01]"
+                    className="w-full py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] transition-opacity hover:opacity-90"
                     style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
                   >
                     Submit to ORIGIN Team

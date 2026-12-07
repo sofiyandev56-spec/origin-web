@@ -6,7 +6,7 @@ import { RollButton } from './Navbar';
 function ScrubWord({ word, progress, range }) {
   const opacity = useTransform(progress, range, [0.16, 1]);
   return (
-    <motion.span style={{ opacity }} className="inline-block mr-[0.26em]">
+    <motion.span style={{ opacity }} className="inline-block mr-[0.25em]">
       {word}
     </motion.span>
   );
@@ -20,11 +20,11 @@ export default function ManifestoScrub({ onOpenModal }) {
   });
 
   const p1 =
-    'ORIGIN is an independent, student-led entrepreneurship ecosystem built for schools that would rather ship real solutions than host one-day speeches.'.split(
+    'ORIGIN is a student-led entrepreneurship studio for schools that would rather build real prototypes than host one-day speeches.'.split(
       ' '
     );
   const p2 =
-    'Execution over appearance. Continuity over one-time events. Every E-Cell runs weekly challenges, real user validation, and working prototypes — under teacher supervision.'.split(
+    'Execution over appearance. Continuity over isolated events. Fewer claims, closer execution — work that holds up in real classrooms and real user tests.'.split(
       ' '
     );
   const totalWords = p1.length + p2.length;
@@ -33,17 +33,18 @@ export default function ManifestoScrub({ onOpenModal }) {
     <section
       id="manifesto"
       ref={sectionRef}
-      className="relative py-28 md:py-40 theme-transition"
+      className="relative scroll-mt-16 py-28 md:py-40 theme-transition border-t"
       style={{
         backgroundColor: 'var(--bg-dark)',
         color: 'var(--text-on-dark)',
+        borderColor: 'var(--border-dark)',
       }}
     >
-      <div className="max-w-[1380px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        {/* Left Sticky Visual Card (Aldena Studio Signature) */}
+      <div className="max-w-[1380px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+        {/* Left Sticky Sharp Editorial Portrait Card (Aldena Signature) */}
         <div className="lg:col-span-4 lg:sticky lg:top-28">
           <div
-            className="relative aspect-[4/4.6] rounded-2xl overflow-hidden border shadow-2xl mb-6"
+            className="relative aspect-[4/4.5] overflow-hidden border mb-6"
             style={{ borderColor: 'var(--border-dark)' }}
           >
             <img
@@ -51,79 +52,91 @@ export default function ManifestoScrub({ onOpenModal }) {
               alt="ORIGIN student founders building together"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25" />
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="font-serif italic text-3xl md:text-4xl text-white/95 tracking-wide drop-shadow-lg">
+              <span className="font-serif italic text-4xl text-white/95 tracking-tight">
                 Origin
               </span>
             </div>
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-white/80">
+            <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-white/75">
               <span>FRAMEWORK v1.0</span>
-              <span style={{ color: 'var(--accent)' }}>STUDENTS × BUILDERS</span>
+              <span>DELHI PILOT</span>
             </div>
           </div>
 
           <RollButton
             onClick={() => onOpenModal('school')}
-            className="px-5 py-3 rounded-lg border font-mono text-[11px] uppercase tracking-[0.16em]"
+            className="px-5 py-3 border font-mono text-[10px] uppercase tracking-[0.2em] whitespace-nowrap"
             style={{
               borderColor: 'var(--border-dark)',
               color: 'var(--text-on-dark)',
-              backgroundColor: 'rgba(255,255,255,0.03)',
             }}
             icon={<ArrowUpRight className="w-3.5 h-3.5" />}
           >
-            More About Origin
+            More About Us
           </RollButton>
         </div>
 
-        {/* Right Word-by-Word Scroll-Scrubbed Manifesto */}
+        {/* Right Aldena Word-by-Word Scroll-Scrubbed Manifesto */}
         <div className="lg:col-span-8 space-y-12 md:space-y-16">
           <div
-            className="font-mono text-[11px] uppercase tracking-[0.22em]"
+            className="font-mono text-[10px] uppercase tracking-[0.24em]"
             style={{ color: 'var(--accent)' }}
           >
-            01 — OUR OPERATING PHILOSOPHY
+            01 — MANIFESTO
           </div>
 
-          <p className="font-sans font-medium text-2xl sm:text-4xl md:text-[42px] leading-[1.22] tracking-[-0.025em]">
+          <p className="font-sans font-medium text-2xl sm:text-4xl md:text-[44px] leading-[1.18] tracking-[-0.03em]">
             {p1.map((word, idx) => {
               const start = idx / totalWords;
               const end = (idx + 1) / totalWords;
               return (
-                <ScrubWord key={`p1-${idx}`} word={word} progress={scrollYProgress} range={[start, end]} />
+                <ScrubWord
+                  key={`p1-${idx}`}
+                  word={word}
+                  progress={scrollYProgress}
+                  range={[start, end]}
+                />
               );
             })}
           </p>
 
-          <p className="font-sans font-medium text-2xl sm:text-4xl md:text-[42px] leading-[1.22] tracking-[-0.025em]">
+          <p className="font-sans font-medium text-2xl sm:text-4xl md:text-[44px] leading-[1.18] tracking-[-0.03em]">
             {p2.map((word, idx) => {
               const globalIdx = p1.length + idx;
               const start = globalIdx / totalWords;
               const end = (globalIdx + 1) / totalWords;
               return (
-                <ScrubWord key={`p2-${idx}`} word={word} progress={scrollYProgress} range={[start, end]} />
+                <ScrubWord
+                  key={`p2-${idx}`}
+                  word={word}
+                  progress={scrollYProgress}
+                  range={[start, end]}
+                />
               );
             })}
           </p>
 
-          {/* 4 Core Principles Pill Grid */}
+          {/* Clean Swiss Hairline Principles Strip */}
           <div
-            className="pt-8 border-t grid grid-cols-2 sm:grid-cols-4 gap-4"
+            className="pt-8 border-t grid grid-cols-2 sm:grid-cols-4 gap-6"
             style={{ borderColor: 'var(--border-dark)' }}
           >
             {[
-              ['01', 'Execution First', 'Real student outputs over vanity visibility'],
-              ['02', 'Accountable Owners', 'Named School, City & Department leads'],
-              ['03', 'Accessible Core', 'Never gated by a student’s ability to pay'],
-              ['04', 'Responsible Scale', 'Expand only when pilot evidence justifies it'],
+              ['01', 'Execution First', 'Measured student outputs over announcements'],
+              ['02', 'Named Owners', 'Clear School, City & Department accountability'],
+              ['03', 'Accessible Core', 'Never dependent on a student’s ability to pay'],
+              ['04', 'Evidence-Gated', 'Expand only when pilot outcomes prove ready'],
             ].map(([num, title, desc]) => (
               <div key={num} className="space-y-1.5">
                 <div className="font-mono text-[10px]" style={{ color: 'var(--accent)' }}>
                   {num}
                 </div>
-                <div className="text-sm font-semibold">{title}</div>
-                <div className="text-xs leading-relaxed" style={{ color: 'var(--text-muted-dark)' }}>
+                <div className="text-sm font-medium">{title}</div>
+                <div
+                  className="text-xs leading-relaxed"
+                  style={{ color: 'var(--text-muted-dark)' }}
+                >
                   {desc}
                 </div>
               </div>

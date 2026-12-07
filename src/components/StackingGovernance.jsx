@@ -1,35 +1,32 @@
 import React from 'react';
-import { ShieldCheck, Layers, Users } from 'lucide-react';
 import { NINE_DEPARTMENTS, STACKING_CARDS } from '../data/originData';
-
-const ICONS = [Users, Layers, ShieldCheck];
 
 export default function StackingGovernance() {
   return (
     <section
       id="governance"
-      className="relative pb-28 md:pb-36 theme-transition"
+      className="relative scroll-mt-16 pb-32 md:pb-40 theme-transition"
       style={{
         backgroundColor: 'var(--bg-dark)',
         color: 'var(--text-on-dark)',
       }}
     >
-      {/* Aldena-Inspired Infinite Logo / Department Marquee Bar */}
+      {/* Aldena Monochrome Infinite Logo / Department Marquee Strip */}
       <div
         className="py-7 border-y overflow-hidden"
         style={{
           borderColor: 'var(--border-dark)',
-          backgroundColor: 'rgba(255,255,255,0.02)',
+          backgroundColor: 'rgba(255,255,255,0.015)',
         }}
       >
         <div className="animate-marquee-slow flex items-center gap-12">
           {[...NINE_DEPARTMENTS, ...NINE_DEPARTMENTS].map((dept, i) => (
             <div key={`${dept}-${i}`} className="flex items-center gap-12 shrink-0">
-              <span className="font-mono text-xs sm:text-sm uppercase tracking-[0.18em] text-white/60 whitespace-nowrap">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-white/50 whitespace-nowrap">
                 {dept}
               </span>
               <span
-                className="w-1.5 h-1.5 rounded-full"
+                className="w-1 h-1 rounded-full"
                 style={{ backgroundColor: 'var(--accent)' }}
               />
             </div>
@@ -37,118 +34,114 @@ export default function StackingGovernance() {
         </div>
       </div>
 
-      {/* Section Intro */}
-      <div className="max-w-[1160px] mx-auto px-5 md:px-10 pt-24 pb-12 text-center">
-        <div
-          className="font-mono text-[11px] uppercase tracking-[0.22em] mb-3"
-          style={{ color: 'var(--accent)' }}
-        >
-          ORGANISATIONAL ARCHITECTURE & SAFEGUARDS
+      {/* Aldena Sticky Stacking Editorial Deck with Side Anchor Labels */}
+      <div className="relative max-w-[1380px] mx-auto px-5 md:px-10 pt-24">
+        {/* Subtle Flanking Vertical Labels (Exact Aldena 00:08 detail) */}
+        <div className="hidden xl:flex pointer-events-none justify-between sticky top-1/2 -translate-y-1/2 font-mono text-[10px] uppercase tracking-[0.22em] text-white/40 z-0">
+          <span>INSTITUTIONAL CHARTER</span>
+          <span>100% STUDENT-OWNED IP</span>
         </div>
-        <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl leading-[1.04]">
-          Structured like an institution.{' '}
-          <span className="italic opacity-75">Built for students.</span>
-        </h2>
-      </div>
 
-      {/* Aldena-Inspired Sticky Stacking Editorial Cards */}
-      <div className="max-w-[980px] mx-auto px-5 md:px-10 space-y-10">
-        {STACKING_CARDS.map((card, idx) => {
-          const Icon = ICONS[idx] || ShieldCheck;
-          const stickyTop = 92 + idx * 24;
-
-          return (
-            <article
-              key={card.id}
-              className="sticky rounded-3xl p-7 sm:p-10 md:p-12 shadow-[0_24px_70px_rgba(0,0,0,0.45)] border theme-transition"
-              style={{
-                top: `${stickyTop}px`,
-                backgroundColor: 'var(--card-light)',
-                color: 'var(--text-on-light)',
-                borderColor: 'var(--border-light)',
-              }}
-            >
-              {/* Card Top Meta */}
-              <div className="flex items-center justify-between gap-4 mb-6">
-                <span
-                  className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em]"
-                  style={{ color: 'var(--accent)' }}
-                >
-                  <Icon className="w-4 h-4" />
-                  <span>{card.index}</span>
-                </span>
-                <span
-                  className="font-mono text-[10px] uppercase tracking-[0.16em] px-3 py-1 rounded-full border"
-                  style={{
-                    borderColor: 'var(--border-light)',
-                    color: 'var(--text-muted-light)',
-                  }}
-                >
-                  {card.tag}
-                </span>
-              </div>
-
-              {/* Card Headline & Quote */}
-              <h3 className="font-serif text-3xl sm:text-4xl leading-tight mb-4">{card.title}</h3>
-              <p
-                className="text-base sm:text-lg leading-relaxed mb-8 max-w-3xl"
-                style={{ color: 'var(--text-muted-light)' }}
+        {/* Stacking Crisp Print-Style Editorial Cards */}
+        <div className="relative z-10 max-w-[780px] mx-auto space-y-10 xl:-mt-6">
+          {STACKING_CARDS.map((card, idx) => {
+            const stickyTop = 88 + idx * 24;
+            return (
+              <article
+                key={card.id}
+                className="sticky p-8 sm:p-11 md:p-12 shadow-[0_28px_80px_rgba(0,0,0,0.55)] border theme-transition"
+                style={{
+                  top: `${stickyTop}px`,
+                  backgroundColor: 'var(--card-light)',
+                  color: 'var(--text-on-light)',
+                  borderColor: 'var(--border-light)',
+                }}
               >
-                “{card.quote}”
-              </p>
+                {/* Top Index & Giant Serif Quotation Mark (Exact Aldena 00:07 layout) */}
+                <div className="flex items-start justify-between mb-4">
+                  <span
+                    className="font-serif text-6xl leading-none select-none opacity-25"
+                    aria-hidden="true"
+                  >
+                    “
+                  </span>
+                  <span
+                    className="font-mono text-[10px] uppercase tracking-[0.2em]"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    {card.index}
+                  </span>
+                </div>
 
-              {/* Structured Details */}
-              {card.items && (
-                <div
-                  className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6 border-t"
-                  style={{ borderColor: 'var(--border-light)' }}
-                >
-                  {card.items.map((item) => (
-                    <div
-                      key={item.label}
-                      className="p-4 rounded-2xl border"
-                      style={{
-                        borderColor: 'var(--border-light)',
-                        backgroundColor: 'rgba(11,19,36,0.03)',
-                      }}
-                    >
-                      <div className="font-semibold text-sm mb-1">{item.label}</div>
-                      <div
-                        className="text-xs leading-relaxed"
-                        style={{ color: 'var(--text-muted-light)' }}
-                      >
-                        {item.role}
+                {/* Statement Quote */}
+                <p className="font-sans font-medium text-xl sm:text-2xl md:text-[26px] leading-[1.32] tracking-[-0.02em] mb-8">
+                  {card.quote}
+                </p>
+
+                {/* Structured Items or 9 Departments */}
+                {card.items && (
+                  <div
+                    className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-6 border-y mb-7"
+                    style={{ borderColor: 'var(--border-light)' }}
+                  >
+                    {card.items.map((item) => (
+                      <div key={item.label}>
+                        <div className="font-semibold text-xs uppercase tracking-wider mb-1">
+                          {item.label}
+                        </div>
+                        <div
+                          className="text-xs leading-relaxed"
+                          style={{ color: 'var(--text-muted-light)' }}
+                        >
+                          {item.role}
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              )}
+                    ))}
+                  </div>
+                )}
 
-              {card.departments && (
-                <div
-                  className="flex flex-wrap gap-2.5 pt-6 border-t"
-                  style={{ borderColor: 'var(--border-light)' }}
-                >
-                  {card.departments.map((dept, dIdx) => (
-                    <span
-                      key={dept}
-                      className="px-3.5 py-2 rounded-full text-xs font-medium border flex items-center gap-2"
-                      style={{
-                        borderColor: 'var(--border-light)',
-                        backgroundColor: 'rgba(11,19,36,0.03)',
-                      }}
-                    >
-                      <span className="font-mono text-[10px]" style={{ color: 'var(--accent)' }}>
-                        0{dIdx + 1}
+                {card.departments && (
+                  <div
+                    className="flex flex-wrap gap-2 py-6 border-y mb-7"
+                    style={{ borderColor: 'var(--border-light)' }}
+                  >
+                    {card.departments.map((dept, dIdx) => (
+                      <span
+                        key={dept}
+                        className="px-3 py-1.5 text-[11px] font-medium border flex items-center gap-1.5"
+                        style={{ borderColor: 'var(--border-light)' }}
+                      >
+                        <span className="font-mono text-[9px]" style={{ color: 'var(--accent)' }}>
+                          0{dIdx + 1}
+                        </span>
+                        <span>{dept}</span>
                       </span>
-                      <span>{dept}</span>
-                    </span>
-                  ))}
+                    ))}
+                  </div>
+                )}
+
+                {/* Aldena Bottom Attribution Row (Name Left + Monogram Tile Right) */}
+                <div className="flex items-end justify-between gap-4">
+                  <div>
+                    <div className="font-sans font-semibold text-sm">{card.author}</div>
+                    <div className="text-xs" style={{ color: 'var(--text-muted-light)' }}>
+                      {card.role}
+                    </div>
+                  </div>
+                  <div
+                    className="w-14 h-14 flex items-center justify-center font-serif italic text-xl shrink-0"
+                    style={{
+                      backgroundColor: 'var(--bg-dark)',
+                      color: 'var(--text-on-dark)',
+                    }}
+                  >
+                    {card.monogram}
+                  </div>
                 </div>
-              )}
-            </article>
-          );
-        })}
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

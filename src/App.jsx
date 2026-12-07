@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Lenis from 'lenis';
+import Preloader from './components/Preloader';
+import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import HeroGobo from './components/HeroGobo';
 import ManifestoScrub from './components/ManifestoScrub';
@@ -12,15 +14,13 @@ import ClosingCtaFooter from './components/ClosingCtaFooter';
 import RegistrationModal from './components/RegistrationModal';
 
 export default function App() {
-  const [theme, setTheme] = useState('navy-gold');
+  const [theme, setTheme] = useState('atelier-noir');
   const [modalState, setModalState] = useState({ open: false, tab: 'school' });
 
-  // Apply live theme attribute on <html> so all CSS tokens update smoothly
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
-  // Lenis inertial smooth scroll (synced with Framer Motion)
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.15,
@@ -45,7 +45,9 @@ export default function App() {
   const closeModal = () => setModalState((s) => ({ ...s, open: false }));
 
   return (
-    <div className="min-h-screen selection:bg-amber-400 selection:text-slate-950">
+    <div className="min-h-screen selection:bg-white selection:text-black">
+      <Preloader />
+      <CustomCursor />
       <Navbar theme={theme} setTheme={setTheme} onOpenModal={openModal} />
 
       <main>
