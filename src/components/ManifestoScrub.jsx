@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { RollButton } from './Navbar';
+import { OriginWordmark } from './OriginLogo';
 
 function ScrubWord({ word, progress, range }) {
   const opacity = useTransform(progress, range, [0.16, 1]);
@@ -20,11 +21,11 @@ export default function ManifestoScrub({ onOpenModal }) {
   });
 
   const p1 =
-    'ORIGIN is a student-led entrepreneurship studio for schools that would rather build real prototypes than host one-day speeches.'.split(
+    'ORIGIN is a youth entrepreneurship and innovation network helping school students turn real-world problems into tested projects — not isolated one-day talks.'.split(
       ' '
     );
   const p2 =
-    'Execution over appearance. Continuity over isolated events. Fewer claims, closer execution — work that holds up in real classrooms and real user tests.'.split(
+    'Its defining proposition is continuity: connecting school-level ORIGIN Clubs with inter-school collaboration, milestone reviews, mentors, and verified opportunity pathways.'.split(
       ' '
     );
   const totalWords = p1.length + p2.length;
@@ -41,7 +42,7 @@ export default function ManifestoScrub({ onOpenModal }) {
       }}
     >
       <div className="max-w-[1380px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
-        {/* Left Sticky Sharp Editorial Portrait Card (Aldena Signature) */}
+        {/* Left Sticky Sharp Editorial Portrait Card with Official ORIGIN Logo */}
         <div className="lg:col-span-4 lg:sticky lg:top-28">
           <div
             className="relative aspect-[4/4.5] overflow-hidden border mb-6"
@@ -52,15 +53,13 @@ export default function ManifestoScrub({ onOpenModal }) {
               alt="ORIGIN student founders building together"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="font-serif italic text-4xl text-white/95 tracking-tight">
-                Origin
-              </span>
+              <OriginWordmark className="h-9 text-xl drop-shadow-lg" color="#ffffff" />
             </div>
             <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-white/75">
-              <span>FRAMEWORK v1.0</span>
-              <span>DELHI PILOT</span>
+              <span>INSTITUTIONAL PACKAGE</span>
+              <span>DEC 2026</span>
             </div>
           </div>
 
@@ -73,20 +72,20 @@ export default function ManifestoScrub({ onOpenModal }) {
             }}
             icon={<ArrowUpRight className="w-3.5 h-3.5" />}
           >
-            More About Us
+            Explore Pilot Proposal
           </RollButton>
         </div>
 
-        {/* Right Aldena Word-by-Word Scroll-Scrubbed Manifesto */}
+        {/* Right Word-by-Word Scroll-Scrubbed Manifesto + Official 6 Operating Principles */}
         <div className="lg:col-span-8 space-y-12 md:space-y-16">
           <div
             className="font-mono text-[10px] uppercase tracking-[0.24em]"
             style={{ color: 'var(--accent)' }}
           >
-            01 — MANIFESTO
+            01 — EXECUTIVE OVERVIEW & POSITIONING
           </div>
 
-          <p className="font-sans font-medium text-2xl sm:text-4xl md:text-[44px] leading-[1.18] tracking-[-0.03em]">
+          <p className="font-sans font-medium text-2xl sm:text-4xl md:text-[42px] leading-[1.2] tracking-[-0.03em]">
             {p1.map((word, idx) => {
               const start = idx / totalWords;
               const end = (idx + 1) / totalWords;
@@ -101,7 +100,7 @@ export default function ManifestoScrub({ onOpenModal }) {
             })}
           </p>
 
-          <p className="font-sans font-medium text-2xl sm:text-4xl md:text-[44px] leading-[1.18] tracking-[-0.03em]">
+          <p className="font-sans font-medium text-2xl sm:text-4xl md:text-[42px] leading-[1.2] tracking-[-0.03em]">
             {p2.map((word, idx) => {
               const globalIdx = p1.length + idx;
               const start = globalIdx / totalWords;
@@ -117,16 +116,18 @@ export default function ManifestoScrub({ onOpenModal }) {
             })}
           </p>
 
-          {/* Clean Swiss Hairline Principles Strip */}
+          {/* Official 6 Operating Principles (Section 2, Pages 3–4) */}
           <div
-            className="pt-8 border-t grid grid-cols-2 sm:grid-cols-4 gap-6"
+            className="pt-8 border-t grid grid-cols-2 sm:grid-cols-3 gap-6"
             style={{ borderColor: 'var(--border-dark)' }}
           >
             {[
-              ['01', 'Execution First', 'Measured student outputs over announcements'],
-              ['02', 'Named Owners', 'Clear School, City & Department accountability'],
-              ['03', 'Accessible Core', 'Never dependent on a student’s ability to pay'],
-              ['04', 'Evidence-Gated', 'Expand only when pilot outcomes prove ready'],
+              ['01', 'Learning by Doing', 'Students create and test work rather than only attend sessions.'],
+              ['02', 'Problem-First Thinking', 'Every project begins with an identifiable real-world user need.'],
+              ['03', 'Open Access + Safeguards', 'Transparent, age-appropriate, inclusive campus participation.'],
+              ['04', 'Evidence Over Claims', 'Progress recorded via project artefacts, feedback & milestones.'],
+              ['05', 'Continuity', 'Every activity connects to a next step, never just a certificate.'],
+              ['06', 'Institutional Respect', 'Schools retain full authority over permissions, schedules & safety.'],
             ].map(([num, title, desc]) => (
               <div key={num} className="space-y-1.5">
                 <div className="font-mono text-[10px]" style={{ color: 'var(--accent)' }}>

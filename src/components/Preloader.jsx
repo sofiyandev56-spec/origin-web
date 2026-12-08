@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { OriginWordmark } from './OriginLogo';
 
 export default function Preloader() {
   const [count, setCount] = useState(0);
@@ -12,7 +13,6 @@ export default function Preloader() {
 
     const tick = (now) => {
       const progress = Math.min(1, (now - start) / duration);
-      // easeOutCubic
       const eased = 1 - Math.pow(1 - progress, 3);
       setCount(Math.round(eased * 100));
       if (progress < 1) {
@@ -36,14 +36,12 @@ export default function Preloader() {
           className="fixed inset-0 z-[140] bg-[#060606] text-[#f3efea] flex flex-col justify-between p-6 md:p-10"
         >
           <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-white/50">
-            <span>ORIGIN — STUDENTS × BUILDERS</span>
-            <span>DELHI PILOT · v1.0</span>
+            <span>YOUTH ENTREPRENEURSHIP & INNOVATION NETWORK</span>
+            <span>INSTITUTIONAL PACKAGE · DEC 2026</span>
           </div>
 
           <div className="flex items-end justify-between gap-4">
-            <span className="font-serif text-5xl sm:text-7xl md:text-8xl tracking-[-0.03em] leading-none">
-              Origin<span style={{ color: 'var(--accent)' }}>.</span>
-            </span>
+            <OriginWordmark className="h-12 sm:h-16 md:h-20 text-4xl sm:text-5xl md:text-6xl" color="#f3efea" />
             <span className="font-mono text-4xl sm:text-6xl font-light tracking-[-0.04em] tabular-nums">
               {String(count).padStart(2, '0')}
             </span>

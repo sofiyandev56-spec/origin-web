@@ -21,12 +21,12 @@ export default function SprintAccordion() {
             className="font-mono text-[10px] uppercase tracking-[0.24em] mb-4"
             style={{ color: 'var(--accent)' }}
           >
-            FLAGSHIP 90-DAY SCHOOL PILOT
+            SECTION 10 · PILOT DESIGN: FIRST 90 DAYS (WEEKS 1–13)
           </div>
           <h2 className="font-sans font-semibold text-4xl sm:text-5xl md:text-[64px] tracking-[-0.035em] leading-[1.02]">
-            A refined sprint{' '}
+            A 90-day pilot{' '}
             <span className="font-serif italic font-normal" style={{ color: 'var(--accent)' }}>
-              built on clarity.
+              built for validation.
             </span>
           </h2>
         </div>

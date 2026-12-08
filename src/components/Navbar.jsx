@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { THEMES } from '../data/originData';
+import { OriginWordmark } from './OriginLogo';
 
 export function RollButton({
   children,
@@ -69,6 +70,13 @@ export default function Navbar({ theme, setTheme, onOpenModal }) {
         }}
       >
         <div className="max-w-[1480px] mx-auto px-5 md:px-10 h-16 flex items-center justify-center relative">
+          {/* Official Slashed-O ORIGIN Logo appears cleanly left after scrolling past Hero */}
+          {scrolled && (
+            <a href="#top" className="hidden lg:inline-flex items-center absolute left-10">
+              <OriginWordmark className="h-6 text-base" color="#ffffff" />
+            </a>
+          )}
+
           {/* Centered Aldena Minimal Links */}
           <nav className="flex items-center gap-5 sm:gap-7 md:gap-9">
             {navLinks.map((item) => (
@@ -89,7 +97,7 @@ export default function Navbar({ theme, setTheme, onOpenModal }) {
               onClick={() => onOpenModal('school')}
               className="hidden lg:inline-flex items-center gap-1.5 absolute right-10 font-mono text-[10px] uppercase tracking-[0.18em] px-3.5 py-1.5 border border-white/25 text-white hover:bg-white hover:text-black transition-colors whitespace-nowrap"
             >
-              <span>Start an E-Cell</span>
+              <span>Start an ORIGIN Club</span>
               <ArrowUpRight className="w-3 h-3" />
             </button>
           )}

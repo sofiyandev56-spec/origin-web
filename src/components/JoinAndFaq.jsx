@@ -16,14 +16,14 @@ export default function JoinAndFaq({ onOpenModal }) {
       }}
     >
       <div className="max-w-[1360px] mx-auto px-5 md:px-10">
-        {/* Aldena Editorial Journal-Style Header */}
+        {/* Aldena Editorial Header */}
         <div className="text-center max-w-xl mx-auto mb-16">
           <h2 className="font-sans font-semibold text-4xl sm:text-5xl md:text-[58px] tracking-[-0.035em] leading-[1.04]">
-            From the studio.
+            Join the network.
           </h2>
           <p className="mt-4 text-sm sm:text-base" style={{ color: 'var(--text-muted-light)' }}>
-            Three concrete ways schools, student builders, and technical mentors can join ORIGIN’s
-            initial Delhi pilot.
+            Three transparent pathways for school principals, student squads, and domain mentors
+            to explore an ORIGIN Club pilot.
           </p>
         </div>
 
@@ -85,8 +85,8 @@ export default function JoinAndFaq({ onOpenModal }) {
               Honest answers before you commit.
             </h3>
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted-light)' }}>
-              Aligned strictly with Chapter 13 of our Institutional Framework — distinguishing
-              active pilot proposals from completed evidence.
+              Directly from Section 20 of ORIGIN’s Institutional Package — distinguishing working
+              pilot proposals from confirmed outcomes.
             </p>
           </div>
 

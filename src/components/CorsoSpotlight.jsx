@@ -95,7 +95,7 @@ export default function CorsoSpotlight({ onOpenModal }) {
 
         {/* Corso Minimal 3-Column Top Micro Header */}
         <div className="absolute top-20 left-5 right-5 md:left-10 md:right-10 z-20 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-white/75">
-          <span>Origin, Builder Cycle</span>
+          <span>The 8-Stage ORIGIN Pathway</span>
           <span className="hidden sm:inline">Stage {current.num} / 08 — {current.artifact}</span>
           <span>Click any stage to read</span>
         </div>

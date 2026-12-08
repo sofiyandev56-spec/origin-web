@@ -3,9 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle2, Shield } from 'lucide-react';
 
 const TABS = [
-  { id: 'school', label: 'School E-Cell' },
-  { id: 'student', label: 'Student Builder' },
-  { id: 'contributor', label: 'Partner / Tech' },
+  { id: 'school', label: 'ORIGIN Club' },
+  { id: 'student', label: 'Student' },
+  { id: 'contributor', label: 'Mentor / Partner' },
 ];
 
 export default function RegistrationModal({ isOpen, initialTab = 'school', onClose }) {
@@ -210,8 +210,9 @@ export default function RegistrationModal({ isOpen, initialTab = 'school', onClo
                       style={{ color: 'var(--accent)' }}
                     />
                     <span>
-                      Safeguarding standard: School E-Cells activate strictly after formal written
-                      school approval and Teacher Coordinator appointment.
+                      Safeguarding standard: ORIGIN Clubs open strictly with written school
+                      permission, a named Faculty Coordinator, and parent/guardian consent where
+                      required.
                     </span>
                   </div>
 

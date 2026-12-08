@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { RollButton } from './Navbar';
+import { OriginWordmark } from './OriginLogo';
 
 export default function ClosingCtaFooter({ onOpenModal }) {
   const ctaRef = useRef(null);
@@ -10,7 +11,6 @@ export default function ClosingCtaFooter({ onOpenModal }) {
     offset: ['start end', 'center center'],
   });
 
-  // Aldena Studio Split-Text Converging Animation (Video 3, 00:15-00:16)
   const leftX = useTransform(scrollYProgress, [0, 1], ['-34%', '0%']);
   const rightX = useTransform(scrollYProgress, [0, 1], ['34%', '0%']);
   const imgScale = useTransform(scrollYProgress, [0, 1], [0.86, 1]);
@@ -27,8 +27,8 @@ export default function ClosingCtaFooter({ onOpenModal }) {
         }}
       >
         <div className="max-w-[1380px] mx-auto px-5 md:px-10 mb-12 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] opacity-55">
-          <span>DELHI PILOT · 2026</span>
-          <span>STUDENTS × BUILDERS</span>
+          <span>PILOT PLANNING · DEC 2026</span>
+          <span>YOUTH ENTREPRENEURSHIP & INNOVATION NETWORK</span>
         </div>
 
         <div className="relative max-w-[1440px] mx-auto px-5 md:px-10 flex items-center justify-center min-h-[360px] md:min-h-[460px]">
@@ -38,7 +38,7 @@ export default function ClosingCtaFooter({ onOpenModal }) {
           >
             <img
               src="/images/delhi-pilot.png"
-              alt="ORIGIN Delhi School Innovation"
+              alt="ORIGIN School Pilot"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
@@ -62,7 +62,7 @@ export default function ClosingCtaFooter({ onOpenModal }) {
 
         <div className="max-w-[1380px] mx-auto px-5 md:px-10 mt-14 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-55">
-            PROPOSED 5–10 SCHOOL E-CELLS · YEAR 1
+            FIRST 90-DAY SCHOOL PILOT · 13 WEEKS
           </div>
 
           <RollButton
@@ -75,16 +75,16 @@ export default function ClosingCtaFooter({ onOpenModal }) {
             }}
             icon={<ArrowUpRight className="w-3.5 h-3.5 shrink-0" />}
           >
-            Start an E-Cell
+            Start an ORIGIN Club
           </RollButton>
 
           <div className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-55">
-            BASED IN DELHI, INDIA
+            BEGIN SMALL · LEARN RIGOROUSLY
           </div>
         </div>
       </section>
 
-      {/* Aldena Clean Editorial Footer + Giant Ghosted Wordmark */}
+      {/* Editorial Footer + Official Logo & Document Control Transparency Notice */}
       <footer
         className="relative pt-20 pb-24 overflow-hidden theme-transition border-t"
         style={{
@@ -95,27 +95,28 @@ export default function ClosingCtaFooter({ onOpenModal }) {
       >
         <div className="max-w-[1380px] mx-auto px-5 md:px-10 grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
           <div className="md:col-span-5 space-y-4">
-            <div className="font-sans font-semibold text-lg tracking-[-0.02em]">
-              Stay close to the pilot.
-            </div>
+            <OriginWordmark className="h-7 text-lg" color="var(--text-on-light)" />
             <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-muted-light)' }}>
-              ORIGIN currently operates as an independent, unregistered, student-led initiative
-              preparing its initial Delhi school pilot. School commitments and partnerships are
-              announced strictly after formal written approval.
+              <strong>Document Control & Status Notice:</strong> ORIGIN is presented as a working
+              institutional concept and operating proposal for pilot planning. It is not a
+              registered company, government programme, funding commitment, or confirmed partner
+              network unless separately documented. All school activities operate strictly with
+              written school approval, faculty supervision, and safeguarding compliance.
             </p>
-            <div className="font-mono text-[10px] uppercase tracking-[0.16em] opacity-55 pt-2">
-              LEADERSHIP: GURKEERAT (CEO) · SOMESH (CFO)
+            <div className="font-mono text-[10px] uppercase tracking-[0.16em] opacity-55 pt-1">
+              DOCUMENT OWNER: ORIGIN · LEADERSHIP DESIGNATION: FOUNDER & CEO
             </div>
           </div>
 
           <div className="md:col-span-3 space-y-2 text-sm">
             {[
-              ['Manifesto', '#manifesto'],
-              ['Builder Cycle', '#cycle'],
-              ['Origin E-Cells', '#showcase'],
-              ['12-Week Sprint', '#sprint'],
-              ['Charter & IP', '#governance'],
-              ['Join & FAQ', '#join'],
+              ['Manifesto & Principles', '#manifesto'],
+              ['Selected Pillars', '#models'],
+              ['8-Stage ORIGIN Pathway', '#cycle'],
+              ['Club & 5-Phase Growth', '#showcase'],
+              ['First 90-Day Pilot', '#sprint'],
+              ['Governance, Rubric & IP', '#governance'],
+              ['Join & Official FAQ', '#join'],
             ].map(([label, href]) => (
               <div key={href}>
                 <a href={href} className="opacity-75 hover:opacity-100 hover:underline">
@@ -130,28 +131,28 @@ export default function ClosingCtaFooter({ onOpenModal }) {
               className="font-mono text-[10px] uppercase tracking-[0.2em]"
               style={{ color: 'var(--accent)' }}
             >
-              Institutional Desk
+              Institutional Discussions & Pilots
             </div>
             <button
               type="button"
               onClick={() => onOpenModal('school')}
               className="text-left font-sans font-semibold text-2xl sm:text-3xl tracking-[-0.03em] hover:opacity-70 transition-opacity"
             >
-              hello@originbuilders.in
+              Start a Conversation →
             </button>
             <div className="text-xs pt-2" style={{ color: 'var(--text-muted-light)' }}>
-              © {new Date().getFullYear()} ORIGIN — Students × Builders. All rights reserved.
+              © {new Date().getFullYear()} ORIGIN — Youth Entrepreneurship & Innovation Network.
             </div>
           </div>
         </div>
 
-        {/* Aldena Giant Edge-to-Edge Ghosted Serif Wordmark */}
+        {/* Giant Edge-to-Edge Ghosted ORIGIN Wordmark */}
         <div className="pointer-events-none select-none w-full overflow-hidden flex justify-center">
           <span
-            className="font-serif text-[26vw] leading-[0.8] tracking-[-0.04em] opacity-[0.085]"
+            className="font-sans font-bold uppercase text-[23vw] leading-[0.82] tracking-[0.12em] opacity-[0.075]"
             style={{ color: 'var(--text-on-light)' }}
           >
-            Origin Studio
+            ORIGIN
           </span>
         </div>
       </footer>

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import { HERO_CARDS, HERO_SPOTLIGHT_TICKS } from '../data/originData';
+import { OriginMark } from './OriginLogo';
 
 const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#×';
 
@@ -234,7 +235,7 @@ export default function HeroGobo({ theme, onOpenModal }) {
           </div>
         </div>
 
-        {/* Bottom-Center Mouse-Reactive 3D Rotating ORIGIN "O" Emblem */}
+        {/* Bottom-Center Mouse-Reactive 3D Rotating Official ORIGIN Slashed-O Emblem */}
         <div className="lg:col-span-2 flex justify-center items-center py-1">
           <div
             className="relative flex items-center justify-center transition-transform duration-300 ease-out"
@@ -242,14 +243,14 @@ export default function HeroGobo({ theme, onOpenModal }) {
               transform: `perspective(520px) rotateX(${oTilt.rx}deg) rotateY(${oTilt.ry}deg)`,
               transformStyle: 'preserve-3d',
             }}
-            aria-label="Rotating 3D Origin O emblem"
+            aria-label="Rotating 3D Origin official mark"
           >
             <div
               className="absolute w-24 h-24 rounded-full blur-2xl opacity-75"
               style={{ backgroundColor: 'var(--cube-glow)' }}
             />
             <div
-              className="absolute w-[104px] h-[104px] rounded-full border border-dashed opacity-35 origin-orbit-spin"
+              className="absolute w-[108px] h-[108px] rounded-full border border-dashed opacity-35 origin-orbit-spin"
               style={{ borderColor: 'var(--hero-text)' }}
             >
               <span
@@ -264,23 +265,19 @@ export default function HeroGobo({ theme, onOpenModal }) {
                   return (
                     <span
                       key={z}
-                      className="origin-o-slice font-serif select-none"
+                      className="origin-o-slice select-none"
                       style={{
                         transform: `translateZ(${z}px)`,
                         color: isFrontOrBack ? 'var(--hero-text)' : 'var(--accent)',
                         opacity: isFrontOrBack ? 1 : 0.45,
                       }}
                     >
-                      O
+                      <OriginMark className="w-[74px] h-[74px]" color="currentColor" />
                     </span>
                   );
                 })}
               </div>
             </div>
-            <div
-              className="absolute w-2 h-2 rounded-full"
-              style={{ backgroundColor: 'var(--accent)' }}
-            />
           </div>
         </div>
 
