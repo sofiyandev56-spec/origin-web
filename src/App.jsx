@@ -3,6 +3,7 @@ import Lenis from 'lenis';
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import HeroAldena from './components/HeroAldena';
+import OriginGenesis from './components/OriginGenesis';
 import ManifestoScrub from './components/ManifestoScrub';
 import HeroGobo from './components/HeroGobo';
 import CorsoSpotlight from './components/CorsoSpotlight';
@@ -54,7 +55,10 @@ export default function App() {
         {/* 1. Full-Bleed Particle-Shatter Official ORIGIN Hero (Instant 0ms paint!) */}
         <HeroAldena theme="atelier-noir" onOpenModal={openModal} />
 
-        {/* 2. Word-by-Word Scroll-Scrubbed Manifesto & 6 Operating Principles */}
+        {/* 2. Original ORIGIN Coordinate (0,0) Scroll-Choreography & Story Unfold */}
+        <OriginGenesis />
+
+        {/* 3. Word-by-Word Scroll-Scrubbed Manifesto & 6 Operating Principles */}
         <ManifestoScrub onOpenModal={openModal} />
 
         {/* 3. Spector 2x3 Expanding Photo Grid + 3D Rotating Official Slashed-O Mark */}

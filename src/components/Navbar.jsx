@@ -1,6 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Compass,
+  Layers,
+  ShieldCheck,
+  Sparkles,
+  Calendar,
+  Award,
+  Menu,
+  X,
+} from 'lucide-react';
 import { OriginWordmark } from './OriginLogo';
 
 export function RollButton({
@@ -38,8 +49,48 @@ export function RollButton({
   );
 }
 
+const MEGA_ITEMS = [
+  {
+    icon: Sparkles,
+    title: 'The Origin Story',
+    desc: 'Coordinate (0, 0) scroll choreography & 5-phase strategy',
+    href: '#story',
+  },
+  {
+    icon: Compass,
+    title: '8-Stage Pathway',
+    desc: 'Problem → Idea → Build → Test → Pitch → Venture',
+    href: '#cycle',
+  },
+  {
+    icon: Layers,
+    title: 'Selected Pillars',
+    desc: 'Clubs, sprints, network & safeguarding archive',
+    href: '#models',
+  },
+  {
+    icon: Award,
+    title: 'For Principals & Rubric',
+    desc: 'What schools give vs. get + Appendix B 8-point rubric',
+    href: '#schools',
+  },
+  {
+    icon: Calendar,
+    title: 'First 90-Day Pilot',
+    desc: 'Weeks 1–13 validation schedule & deliverables',
+    href: '#sprint',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Opportunity Board & FAQ',
+    desc: 'Verified student competitions & transparency charter',
+    href: '#opportunities',
+  },
+];
+
 export default function Navbar({ onOpenModal }) {
   const [scrolled, setScrolled] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
@@ -49,24 +100,25 @@ export default function Navbar({ onOpenModal }) {
   }, []);
 
   const navLinks = [
-    { label: 'Home', href: '#top' },
+    { label: 'Story', href: '#story' },
     { label: 'Pillars', href: '#models' },
     { label: 'Pathway', href: '#cycle' },
     { label: 'For Schools', href: '#schools' },
     { label: 'Opportunities', href: '#opportunities' },
-    { label: 'Pilot', href: '#sprint' },
     { label: 'Join', href: '#join' },
   ];
 
   return (
     <>
-      {/* Exact Aldena Studio Centered Minimal Top Nav */}
+      {/* Aldena-Clean Centered Top Header + Original Dark-Obsidian Architectural Mega-Panel */}
       <header
+        onMouseLeave={() => setMegaOpen(false)}
         className="fixed top-0 left-0 right-0 z-50 theme-transition"
         style={{
-          backgroundColor: scrolled ? 'rgba(8, 8, 8, 0.88)' : 'transparent',
-          backdropFilter: scrolled ? 'blur(14px)' : 'none',
-          borderBottom: scrolled ? '1px solid rgba(255,255,255,0.08)' : '1px solid transparent',
+          backgroundColor: scrolled || megaOpen ? 'rgba(8, 8, 8, 0.9)' : 'transparent',
+          backdropFilter: scrolled || megaOpen ? 'blur(16px)' : 'none',
+          borderBottom:
+            scrolled || megaOpen ? '1px solid rgba(255,255,255,0.09)' : '1px solid transparent',
         }}
       >
         <div className="max-w-[1480px] mx-auto px-5 md:px-10 h-16 flex items-center justify-center relative">
@@ -77,11 +129,25 @@ export default function Navbar({ onOpenModal }) {
           )}
 
           <nav className="flex items-center gap-4 sm:gap-6 md:gap-7">
+            <button
+              type="button"
+              onClick={() => setMegaOpen((v) => !v)}
+              onMouseEnter={() => setMegaOpen(true)}
+              className="inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/90 hover:text-white transition-opacity whitespace-nowrap"
+            >
+              <span>Explore</span>
+              <ChevronDown
+                className={`w-3 h-3 transition-transform duration-300 ${
+                  megaOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
             {navLinks.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/85 hover:text-white transition-opacity whitespace-nowrap"
+                onClick={() => setMegaOpen(false)}
+                className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/80 hover:text-white transition-opacity whitespace-nowrap"
               >
                 {item.label}
               </a>
@@ -91,7 +157,10 @@ export default function Navbar({ onOpenModal }) {
           {scrolled && (
             <button
               type="button"
-              onClick={() => onOpenModal('school')}
+              onClick={() => {
+                setMegaOpen(false);
+                onOpenModal('school');
+              }}
               className="hidden xl:inline-flex items-center gap-1.5 absolute right-10 font-mono text-[10px] uppercase tracking-[0.18em] px-3.5 py-1.5 border border-white/25 text-white hover:bg-white hover:text-black transition-colors whitespace-nowrap"
             >
               <span>Start an ORIGIN Club</span>
@@ -99,9 +168,98 @@ export default function Navbar({ onOpenModal }) {
             </button>
           )}
         </div>
+
+        {/* Original Dark-Obsidian Architectural Mega-Panel (Superior Editorial Counterpart!) */}
+        <AnimatePresence>
+          {megaOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="hidden md:block border-t border-white/10 bg-[#0A0A0A]/98 backdrop-blur-xl text-[#F3EFEA] shadow-2xl"
+            >
+              <div className="max-w-[1260px] mx-auto px-10 py-8 grid grid-cols-12 gap-8 items-stretch">
+                {/* Left 2-Column Architectural Index */}
+                <div className="col-span-8">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45 mb-5">
+                    ORIGIN — YOUTH ENTREPRENEURSHIP & INNOVATION NETWORK
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    {MEGA_ITEMS.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setMegaOpen(false)}
+                          className="p-3.5 border border-white/10 hover:border-white/30 hover:bg-white/[0.04] transition-all flex items-start gap-3.5 group"
+                        >
+                          <span
+                            className="w-8 h-8 shrink-0 border border-white/15 flex items-center justify-center group-hover:border-[#D94826] transition-colors"
+                            style={{ color: 'var(--accent)' }}
+                          >
+                            <Icon className="w-4 h-4" />
+                          </span>
+                          <div>
+                            <div className="text-sm font-medium text-white group-hover:text-[#D94826] transition-colors">
+                              {item.title}
+                            </div>
+                            <div className="text-xs text-white/55 leading-snug mt-0.5">
+                              {item.desc}
+                            </div>
+                          </div>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Right Editorial Spotlight Preview Card */}
+                <div className="col-span-4 border border-white/10 bg-[#121110] p-4 flex flex-col justify-between">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-black mb-3.5">
+                    <img
+                      src="/images/ecell-workshop.png"
+                      alt="ORIGIN School Pilot Preview"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                    <span
+                      className="absolute bottom-2.5 left-3 font-mono text-[9px] uppercase tracking-[0.18em] px-2 py-0.5"
+                      style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+                    >
+                      FIRST 90-DAY PILOT
+                    </span>
+                  </div>
+                  <div>
+                    <div className="font-serif text-2xl text-white mb-1">
+                      Bring ORIGIN to Your School
+                    </div>
+                    <p className="text-xs text-white/60 leading-relaxed mb-4">
+                      10–15 founding students, one Faculty Coordinator, zero specialist equipment,
+                      and 100% student-owned IP.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMegaOpen(false);
+                        onOpenModal('school');
+                      }}
+                      className="w-full py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] flex items-center justify-center gap-1.5"
+                      style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+                    >
+                      <span>Start School Conversation</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
-      {/* Aldena Studio Bottom-Center Compact Square Menu (Clean, Demo Switcher Removed!) */}
+      {/* Compact Aldena Bottom-Center Menu Square */}
       <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50">
         <AnimatePresence>
           {drawerOpen && (
