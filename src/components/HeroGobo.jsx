@@ -280,31 +280,58 @@ export default function HeroGobo({ theme, onOpenModal }) {
           </div>
         </div>
 
-        {/* Bottom-Center Mouse-Reactive 3D Wireframe Cube (Gobo Signature) */}
+        {/* Bottom-Center Mouse-Reactive 3D Rotating ORIGIN "O" Emblem */}
         <div className="lg:col-span-2 flex justify-center items-center py-1">
           <div
             className="relative flex items-center justify-center transition-transform duration-300 ease-out"
             style={{
-              transform: `rotateX(${cubeTilt.rx}deg) rotateY(${cubeTilt.ry}deg)`,
+              transform: `perspective(520px) rotateX(${cubeTilt.rx}deg) rotateY(${cubeTilt.ry}deg)`,
               transformStyle: 'preserve-3d',
             }}
+            aria-label="Rotating 3D Origin O emblem"
           >
+            {/* Soft Ambient Theme Glow */}
             <div
-              className="absolute w-20 h-20 rounded-full blur-2xl"
+              className="absolute w-24 h-24 rounded-full blur-2xl opacity-75"
               style={{ backgroundColor: 'var(--cube-glow)' }}
             />
-            <div className="cube-scene">
-              <div className="cube-3d-auto">
-                <div className="cube-face cube-front" />
-                <div className="cube-face cube-back" />
-                <div className="cube-face cube-right" />
-                <div className="cube-face cube-left" />
-                <div className="cube-face cube-top" />
-                <div className="cube-face cube-bottom" />
+
+            {/* Delicate Counter-Rotating Outer Orbital Hairline Ring */}
+            <div
+              className="absolute w-[104px] h-[104px] rounded-full border border-dashed opacity-35 origin-orbit-spin"
+              style={{ borderColor: 'var(--hero-text)' }}
+            >
+              <span
+                className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full"
+                style={{ backgroundColor: 'var(--accent)' }}
+              />
+            </div>
+
+            {/* Extruded 3D Rotating Sculptural "O" Monolith */}
+            <div className="origin-o-scene">
+              <div className="origin-o-3d">
+                {[-9, -6, -3, 0, 3, 6, 9].map((z, layerIdx) => {
+                  const isFrontOrBack = layerIdx === 0 || layerIdx === 6;
+                  return (
+                    <span
+                      key={z}
+                      className="origin-o-slice font-serif select-none"
+                      style={{
+                        transform: `translateZ(${z}px)`,
+                        color: isFrontOrBack ? 'var(--hero-text)' : 'var(--accent)',
+                        opacity: isFrontOrBack ? 1 : 0.45,
+                      }}
+                    >
+                      O
+                    </span>
+                  );
+                })}
               </div>
             </div>
+
+            {/* Tiny Centered Accent Core Dot */}
             <div
-              className="absolute w-3.5 h-3.5 rounded-full shadow-lg"
+              className="absolute w-2 h-2 rounded-full"
               style={{ backgroundColor: 'var(--accent)' }}
             />
           </div>
