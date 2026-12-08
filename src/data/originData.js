@@ -98,7 +98,7 @@ export const HERO_CARDS = [
     code: 'FND // 5K',
     accent: '#D97706',
     frameBg: '#78350F',
-    image: '/images/venture-sprint.png',
+    image: '/images/prestartup-fund.png',
     summary:
       'Proposed INR 4,000–5,000 school-custodian micro-fund per E-Cell for early prototyping materials and validation research.',
     bullets: [
@@ -114,7 +114,7 @@ export const HERO_CARDS = [
     code: 'IP // 100%',
     accent: '#E5E7EB',
     frameBg: '#27272A',
-    image: '/images/ecell-workshop.png',
+    image: '/images/safeguarding-ip.png',
     summary:
       'Designed for minors from day one: school-approved channels, role-based data protection, and ironclad 100% student IP ownership.',
     bullets: [
