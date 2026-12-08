@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import Lenis from 'lenis';
-import Preloader from './components/Preloader';
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import HeroAldena from './components/HeroAldena';
 import ManifestoScrub from './components/ManifestoScrub';
 import HeroGobo from './components/HeroGobo';
 import CorsoSpotlight from './components/CorsoSpotlight';
-import MarqueeShowcase from './components/MarqueeShowcase';
+import PrincipalBriefRubric from './components/PrincipalBriefRubric';
+import OpportunityBoard from './components/OpportunityBoard';
 import SprintAccordion from './components/SprintAccordion';
 import StackingGovernance from './components/StackingGovernance';
 import JoinAndFaq from './components/JoinAndFaq';
@@ -15,12 +15,12 @@ import ClosingCtaFooter from './components/ClosingCtaFooter';
 import RegistrationModal from './components/RegistrationModal';
 
 export default function App() {
-  const [theme, setTheme] = useState('atelier-noir');
   const [modalState, setModalState] = useState({ open: false, tab: 'school' });
 
+  // Lock ORIGIN's signature Atelier Noir identity (Pitch Ink + Gallery Bone + Origin Vermilion)
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
+    document.documentElement.setAttribute('data-theme', 'atelier-noir');
+  }, []);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -47,36 +47,38 @@ export default function App() {
 
   return (
     <div className="min-h-screen selection:bg-white selection:text-black">
-      <Preloader />
       <CustomCursor />
-      <Navbar theme={theme} setTheme={setTheme} onOpenModal={openModal} />
+      <Navbar onOpenModal={openModal} />
 
       <main>
-        {/* Page 1: 1:1 Aldena Studio Hero with Interactive Particle-Shatter "Origin Studio" */}
-        <HeroAldena theme={theme} onOpenModal={openModal} />
+        {/* 1. Full-Bleed Particle-Shatter Official ORIGIN Hero (Instant 0ms paint!) */}
+        <HeroAldena theme="atelier-noir" onOpenModal={openModal} />
 
-        {/* Section 2: Aldena Word-by-Word Scroll-Scrubbed Manifesto */}
+        {/* 2. Word-by-Word Scroll-Scrubbed Manifesto & 6 Operating Principles */}
         <ManifestoScrub onOpenModal={openModal} />
 
-        {/* Section 3: 3D Center-Focused Cards + Rotating 3D Extruded "O" Emblem */}
-        <HeroGobo theme={theme} onOpenModal={openModal} />
+        {/* 3. Spector 2x3 Expanding Photo Grid + 3D Rotating Official Slashed-O Mark */}
+        <HeroGobo onOpenModal={openModal} />
 
-        {/* Section 4: Corso Full-Bleed Vertical Spotlight + White Monograph */}
+        {/* 4. Corso 8-Stage ORIGIN Pathway (Problem -> Venture) + Full-Screen Monographs */}
         <CorsoSpotlight onOpenModal={openModal} />
 
-        {/* Section 5: Aldena Giant Running Serif Marquee Showcases */}
-        <MarqueeShowcase />
+        {/* 5. For Principals: What Schools Give vs. Get + Interactive Appendix B 8-Point Rubric */}
+        <PrincipalBriefRubric onOpenModal={openModal} />
 
-        {/* Section 6: Aldena 12-Week Sprint Process Accordion */}
+        {/* 6. Live Filterable Curated Student Opportunity Noticeboard (Section 7H) */}
+        <OpportunityBoard onOpenModal={openModal} />
+
+        {/* 7. First 90-Day Pilot Design Accordion (Weeks 1–13) */}
         <SprintAccordion />
 
-        {/* Section 7: Infinite Department Marquee + Sticky Stacking Governance Deck */}
+        {/* 8. Governance Decision Rights, Rubric & Safeguarding Stacking Deck */}
         <StackingGovernance />
 
-        {/* Section 8: Aldena 3-Column Hover Cards + FAQ */}
+        {/* 9. Join the Network Cards & Official FAQ (Section 20) */}
         <JoinAndFaq onOpenModal={openModal} />
 
-        {/* Section 9: Aldena Converging Split-Text Closing CTA + Ghosted Footer */}
+        {/* 10. Converging Split-Text Closing CTA + Document Control Footer */}
         <ClosingCtaFooter onOpenModal={openModal} />
       </main>
 

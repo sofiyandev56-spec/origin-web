@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
-import { HERO_CARDS, HERO_SPOTLIGHT_TICKS } from '../data/originData';
+import { HERO_CARDS } from '../data/originData';
 import { OriginMark } from './OriginLogo';
+import { RollButton } from './Navbar';
 
 const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#×';
 
@@ -41,18 +42,10 @@ function ScrambleText({ text }) {
 // expands its row height while sibling cards compress smoothly and the title
 // glides up over a cinematic bottom scrim.
 // =========================================================================
-export default function HeroGobo({ theme, onOpenModal }) {
+export default function HeroGobo({ onOpenModal }) {
   const [hoveredId, setHoveredId] = useState(HERO_CARDS[2].id);
   const [selectedCard, setSelectedCard] = useState(null);
-  const [tickIdx, setTickIdx] = useState(0);
   const [oTilt, setOTilt] = useState({ rx: 0, ry: 0 });
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTickIdx((prev) => (prev + 1) % HERO_SPOTLIGHT_TICKS.length);
-    }, 4200);
-    return () => clearInterval(timer);
-  }, []);
 
   const handleMouseMove = (e) => {
     const { innerWidth, innerHeight } = window;
@@ -71,7 +64,6 @@ export default function HeroGobo({ theme, onOpenModal }) {
     : 0;
 
   const activeCard = HERO_CARDS.find((c) => c.id === hoveredId) || HERO_CARDS[0];
-  const currentTick = HERO_SPOTLIGHT_TICKS[tickIdx];
 
   const renderRow = (cards, rowNum) => {
     const isRowActive = hoveredRow === rowNum;
@@ -217,18 +209,18 @@ export default function HeroGobo({ theme, onOpenModal }) {
         {renderRow(row2, 2)}
       </div>
 
-      {/* Bottom Architectural Band: Statement + Extruded 3D Rotating "O" Emblem + Cycling Card */}
-      <div className="relative z-10 max-w-[1480px] w-full mx-auto px-5 md:px-10 pt-14 grid grid-cols-1 lg:grid-cols-12 items-end gap-6">
+      {/* Bottom Architectural Band: Statement + Extruded 3D Rotating Official Mark + Direct CTA */}
+      <div className="relative z-10 max-w-[1480px] w-full mx-auto px-5 md:px-10 pt-14 grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
         <div className="lg:col-span-5">
           <div
             className="font-mono text-[10px] uppercase tracking-[0.22em] mb-2"
             style={{ color: 'var(--hero-muted)' }}
           >
-            YOUTH VENTURE ECOSYSTEM · DELHI, INDIA
+            YOUTH ENTREPRENEURSHIP & INNOVATION NETWORK
           </div>
-          <h3 className="font-sans font-medium text-2xl sm:text-3xl md:text-[38px] tracking-[-0.03em] leading-[1.06]">
-            We turn school students{' '}
-            <span className="opacity-40 font-normal">into real builders.</span>
+          <h3 className="font-sans font-medium text-2xl sm:text-3xl md:text-[36px] tracking-[-0.03em] leading-[1.08]">
+            Turn real problems{' '}
+            <span className="opacity-45 font-normal">into tested projects.</span>
           </h3>
           <div className="mt-3 font-mono text-xs tracking-[0.16em] uppercase opacity-70">
             <ScrambleText text={`${activeCard.code}  //  ${activeCard.title}`} />
@@ -236,7 +228,7 @@ export default function HeroGobo({ theme, onOpenModal }) {
         </div>
 
         {/* Bottom-Center Mouse-Reactive 3D Rotating Official ORIGIN Slashed-O Emblem */}
-        <div className="lg:col-span-2 flex justify-center items-center py-1">
+        <div className="lg:col-span-2 flex justify-center items-center py-2">
           <div
             className="relative flex items-center justify-center transition-transform duration-300 ease-out"
             style={{
@@ -281,49 +273,26 @@ export default function HeroGobo({ theme, onOpenModal }) {
           </div>
         </div>
 
-        {/* Bottom-Right Cycling Pillar Card */}
-        <div className="lg:col-span-5 flex lg:justify-end">
-          <div
-            className="w-full max-w-[340px] p-4 sm:p-5 border backdrop-blur-md"
-            style={{
-              backgroundColor:
-                theme === 'corso-film' ? 'rgba(22, 20, 18, 0.94)' : 'rgba(14, 14, 14, 0.86)',
-              borderColor: 'rgba(255,255,255,0.14)',
-              color: '#f3efea',
-            }}
+        {/* Bottom-Right Clean Direct Action (Removed Duplicate 01/04 Card!) */}
+        <div className="lg:col-span-5 flex flex-col lg:items-end justify-center gap-3">
+          <p
+            className="text-xs sm:text-sm lg:text-right max-w-sm leading-relaxed"
+            style={{ color: 'var(--hero-muted)' }}
           >
-            <div className="flex items-center justify-between gap-3 mb-3">
-              <div className="flex-1 h-[1px] bg-white/15 overflow-hidden">
-                <motion.div
-                  key={tickIdx}
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 4.2, ease: 'linear' }}
-                  style={{
-                    transformOrigin: 'left',
-                    backgroundColor: 'var(--accent)',
-                  }}
-                  className="h-full w-full"
-                />
-              </div>
-              <span className="font-mono text-[10px] tracking-[0.18em] text-white/65 shrink-0">
-                {currentTick.num}
-              </span>
-            </div>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={tickIdx}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.28 }}
-              >
-                <div className="font-sans font-medium text-sm mb-1">{currentTick.title}</div>
-                <p className="text-xs leading-relaxed text-white/65">{currentTick.copy}</p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+            Click any tile above to inspect ORIGIN’s school operating framework, or jump straight
+            to our Principal Briefing below.
+          </p>
+          <RollButton
+            onClick={() => onOpenModal('school')}
+            className="px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap"
+            style={{
+              backgroundColor: 'var(--accent)',
+              color: 'var(--accent-ink)',
+            }}
+            icon={<ArrowUpRight className="w-3.5 h-3.5" />}
+          >
+            Start an ORIGIN Club
+          </RollButton>
         </div>
       </div>
 

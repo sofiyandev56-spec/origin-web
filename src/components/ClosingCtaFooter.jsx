@@ -113,9 +113,10 @@ export default function ClosingCtaFooter({ onOpenModal }) {
               ['Manifesto & Principles', '#manifesto'],
               ['Selected Pillars', '#models'],
               ['8-Stage ORIGIN Pathway', '#cycle'],
-              ['Club & 5-Phase Growth', '#showcase'],
+              ['For Schools & Rubric', '#schools'],
+              ['Opportunity Noticeboard', '#opportunities'],
               ['First 90-Day Pilot', '#sprint'],
-              ['Governance, Rubric & IP', '#governance'],
+              ['Governance & IP', '#governance'],
               ['Join & Official FAQ', '#join'],
             ].map(([label, href]) => (
               <div key={href}>

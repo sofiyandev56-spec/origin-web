@@ -104,20 +104,32 @@ export default function RegistrationModal({ isOpen, initialTab = 'school', onClo
                   <p className="text-sm text-white/70 max-w-sm mx-auto leading-relaxed">
                     Thank you, <strong>{form.name || 'Builder'}</strong>. Your{' '}
                     {tab === 'school'
-                      ? 'School E-Cell registration'
+                      ? 'ORIGIN Club pilot enquiry'
                       : tab === 'student'
-                      ? 'Student Builder application'
-                      : 'Contributor / Partner enquiry'}{' '}
-                    has been recorded for the ORIGIN Delhi Pilot team.
+                      ? 'Student interest note'
+                      : 'Mentor / Collaborator enquiry'}{' '}
+                    is ready to send directly to the ORIGIN team.
                   </p>
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="px-6 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em]"
-                    style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
-                  >
-                    Done
-                  </button>
+                  <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                    <a
+                      href={`mailto:hello@originnetwork.in?subject=${encodeURIComponent(
+                        `ORIGIN ${tab.toUpperCase()} Enquiry — ${form.name}`
+                      )}&body=${encodeURIComponent(
+                        `Name: ${form.name}\nEmail: ${form.email}\nOrganisation/School: ${form.org}\nCity: ${form.city}\nNotes: ${form.notes}`
+                      )}`}
+                      className="px-5 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em]"
+                      style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+                    >
+                      Open in Email App →
+                    </a>
+                    <button
+                      type="button"
+                      onClick={onClose}
+                      className="px-5 py-2.5 border border-white/20 font-mono text-[10px] uppercase tracking-[0.16em] text-white/80 hover:text-white"
+                    >
+                      Close
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3.5">

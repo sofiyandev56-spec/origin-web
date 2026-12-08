@@ -7,7 +7,7 @@
    (No generic SaaS navy/blue/orange templates!)
    ========================================================= */
 
-/* 1. ATELIER NOIR — Aldena-inspired Pitch Ink, Gallery Bone & Deep Editorial Vermilion */
+/* 1. ATELIER NOIR — ORIGIN Signature Identity: Pitch Ink, Gallery Bone & Origin Vermilion */
 :root,
 [data-theme='atelier-noir'] {
   --bg-hero: #080808;
@@ -22,13 +22,13 @@
   --text-muted-dark: #8c857d;
   --text-on-light: #11100f;
   --text-muted-light: #5c564f;
-  --accent: #c43124;
+  --accent: #d94826;
   --accent-ink: #faf7f2;
-  --accent-soft: rgba(196, 49, 36, 0.14);
+  --accent-soft: rgba(217, 72, 38, 0.14);
   --border-dark: rgba(243, 239, 234, 0.11);
   --border-light: rgba(17, 16, 15, 0.13);
   --cube-stroke: rgba(243, 239, 234, 0.42);
-  --cube-glow: rgba(196, 49, 36, 0.34);
+  --cube-glow: rgba(217, 72, 38, 0.34);
 }
 
 /* 2. SOLAR CHROME — Gobo-inspired Pure Pitch Black, Swiss Paper & Precision Acid Chartreuse */

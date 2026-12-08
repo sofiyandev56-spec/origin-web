@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { THEMES } from '../data/originData';
 import { OriginWordmark } from './OriginLogo';
 
 export function RollButton({
@@ -39,7 +38,7 @@ export function RollButton({
   );
 }
 
-export default function Navbar({ theme, setTheme, onOpenModal }) {
+export default function Navbar({ onOpenModal }) {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -51,10 +50,11 @@ export default function Navbar({ theme, setTheme, onOpenModal }) {
 
   const navLinks = [
     { label: 'Home', href: '#top' },
-    { label: 'Manifesto', href: '#manifesto' },
-    { label: 'Models', href: '#models' },
-    { label: 'Cycle', href: '#cycle' },
-    { label: 'Sprint', href: '#sprint' },
+    { label: 'Pillars', href: '#models' },
+    { label: 'Pathway', href: '#cycle' },
+    { label: 'For Schools', href: '#schools' },
+    { label: 'Opportunities', href: '#opportunities' },
+    { label: 'Pilot', href: '#sprint' },
     { label: 'Join', href: '#join' },
   ];
 
@@ -64,38 +64,35 @@ export default function Navbar({ theme, setTheme, onOpenModal }) {
       <header
         className="fixed top-0 left-0 right-0 z-50 theme-transition"
         style={{
-          backgroundColor: scrolled ? 'rgba(8, 8, 8, 0.84)' : 'transparent',
+          backgroundColor: scrolled ? 'rgba(8, 8, 8, 0.88)' : 'transparent',
           backdropFilter: scrolled ? 'blur(14px)' : 'none',
           borderBottom: scrolled ? '1px solid rgba(255,255,255,0.08)' : '1px solid transparent',
         }}
       >
         <div className="max-w-[1480px] mx-auto px-5 md:px-10 h-16 flex items-center justify-center relative">
-          {/* Official Slashed-O ORIGIN Logo appears cleanly left after scrolling past Hero */}
           {scrolled && (
             <a href="#top" className="hidden lg:inline-flex items-center absolute left-10">
               <OriginWordmark className="h-6 text-base" color="#ffffff" />
             </a>
           )}
 
-          {/* Centered Aldena Minimal Links */}
-          <nav className="flex items-center gap-5 sm:gap-7 md:gap-9">
+          <nav className="flex items-center gap-4 sm:gap-6 md:gap-7">
             {navLinks.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-white/85 hover:text-white transition-opacity whitespace-nowrap"
+                className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/85 hover:text-white transition-opacity whitespace-nowrap"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          {/* Subtle Top-Right CTA appears cleanly after scrolling past Hero */}
           {scrolled && (
             <button
               type="button"
               onClick={() => onOpenModal('school')}
-              className="hidden lg:inline-flex items-center gap-1.5 absolute right-10 font-mono text-[10px] uppercase tracking-[0.18em] px-3.5 py-1.5 border border-white/25 text-white hover:bg-white hover:text-black transition-colors whitespace-nowrap"
+              className="hidden xl:inline-flex items-center gap-1.5 absolute right-10 font-mono text-[10px] uppercase tracking-[0.18em] px-3.5 py-1.5 border border-white/25 text-white hover:bg-white hover:text-black transition-colors whitespace-nowrap"
             >
               <span>Start an ORIGIN Club</span>
               <ArrowUpRight className="w-3 h-3" />
@@ -104,8 +101,8 @@ export default function Navbar({ theme, setTheme, onOpenModal }) {
         </div>
       </header>
 
-      {/* Aldena Studio Bottom-Center Compact Square Menu + Whisper-Clean 3-Palette Switcher */}
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2">
+      {/* Aldena Studio Bottom-Center Compact Square Menu (Clean, Demo Switcher Removed!) */}
+      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50">
         <AnimatePresence>
           {drawerOpen && (
             <motion.div
@@ -113,15 +110,18 @@ export default function Navbar({ theme, setTheme, onOpenModal }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute bottom-14 left-1/2 -translate-x-1/2 w-[310px] p-4 border shadow-2xl backdrop-blur-xl"
+              className="absolute bottom-14 left-1/2 -translate-x-1/2 w-[300px] p-4 border shadow-2xl backdrop-blur-xl"
               style={{
-                backgroundColor: 'rgba(10, 10, 10, 0.94)',
+                backgroundColor: 'rgba(10, 10, 10, 0.95)',
                 borderColor: 'rgba(255, 255, 255, 0.14)',
                 color: '#f3efea',
               }}
             >
-              <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/45 mb-2.5">
-                Jump to Section
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+                <OriginWordmark className="h-5 text-sm" color="#ffffff" />
+                <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/45">
+                  INDEX
+                </span>
               </div>
               <div className="grid grid-cols-2 gap-1 mb-4">
                 {navLinks.map((l) => (
@@ -129,58 +129,28 @@ export default function Navbar({ theme, setTheme, onOpenModal }) {
                     key={l.href}
                     href={l.href}
                     onClick={() => setDrawerOpen(false)}
-                    className="px-2.5 py-1.5 text-xs text-white/80 hover:text-white hover:bg-white/10 transition-colors flex items-center justify-between"
+                    className="px-2.5 py-2 text-xs text-white/80 hover:text-white hover:bg-white/10 transition-colors flex items-center justify-between"
                   >
                     <span>{l.label}</span>
                     <ArrowUpRight className="w-3 h-3 opacity-40" />
                   </a>
                 ))}
               </div>
-
-              <div className="pt-3 border-t border-white/10">
-                <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/45 mb-2">
-                  Live Studio Palette
-                </div>
-                <div className="space-y-1.5">
-                  {THEMES.map((t) => {
-                    const active = theme === t.id;
-                    return (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => setTheme(t.id)}
-                        className="w-full px-3 py-2 text-left border transition-colors flex items-center justify-between"
-                        style={{
-                          borderColor: active ? t.accent : 'rgba(255,255,255,0.1)',
-                          backgroundColor: active ? 'rgba(255,255,255,0.08)' : 'transparent',
-                        }}
-                      >
-                        <div>
-                          <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-white">
-                            {t.num} · {t.label}
-                          </div>
-                          <div className="text-[10px] text-white/50">{t.desc}</div>
-                        </div>
-                        <span className="flex items-center gap-1">
-                          <span
-                            className="w-3 h-3 border border-white/25"
-                            style={{ backgroundColor: t.swatch }}
-                          />
-                          <span
-                            className="w-3 h-3 border border-white/25"
-                            style={{ backgroundColor: t.accent }}
-                          />
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setDrawerOpen(false);
+                  onOpenModal('school');
+                }}
+                className="w-full py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em]"
+                style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+              >
+                Start an ORIGIN Club →
+              </button>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Aldena Iconic Compact Center Dark Menu Square */}
         <button
           type="button"
           onClick={() => setDrawerOpen((v) => !v)}
@@ -190,8 +160,7 @@ export default function Navbar({ theme, setTheme, onOpenModal }) {
             borderColor: 'rgba(255, 255, 255, 0.16)',
             color: '#f3efea',
           }}
-          aria-label="Open navigation and theme switcher"
-          title="Menu & Live Palette Switcher"
+          aria-label="Toggle quick navigation"
         >
           {drawerOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
         </button>
