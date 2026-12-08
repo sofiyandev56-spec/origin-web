@@ -102,12 +102,13 @@ export default function HeroGobo({ theme, onOpenModal }) {
 
   return (
     <section
-      id="top"
+      id="models"
       onMouseMove={handleHeroMouseMove}
-      className="relative min-h-screen flex flex-col justify-between pt-20 pb-20 overflow-hidden theme-transition film-grain"
+      className="relative scroll-mt-16 min-h-screen flex flex-col justify-between py-24 overflow-hidden theme-transition film-grain border-t"
       style={{
         backgroundColor: 'var(--bg-hero)',
         color: 'var(--hero-text)',
+        borderColor: 'var(--hero-border)',
       }}
     >
       {/* Subtle studio ambient vignette */}

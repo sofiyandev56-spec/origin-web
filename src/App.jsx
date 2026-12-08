@@ -3,8 +3,9 @@ import Lenis from 'lenis';
 import Preloader from './components/Preloader';
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
-import HeroGobo from './components/HeroGobo';
+import HeroAldena from './components/HeroAldena';
 import ManifestoScrub from './components/ManifestoScrub';
+import HeroGobo from './components/HeroGobo';
 import CorsoSpotlight from './components/CorsoSpotlight';
 import MarqueeShowcase from './components/MarqueeShowcase';
 import SprintAccordion from './components/SprintAccordion';
@@ -51,13 +52,31 @@ export default function App() {
       <Navbar theme={theme} setTheme={setTheme} onOpenModal={openModal} />
 
       <main>
-        <HeroGobo theme={theme} onOpenModal={openModal} />
+        {/* Page 1: 1:1 Aldena Studio Hero with Interactive Particle-Shatter "Origin Studio" */}
+        <HeroAldena theme={theme} onOpenModal={openModal} />
+
+        {/* Section 2: Aldena Word-by-Word Scroll-Scrubbed Manifesto */}
         <ManifestoScrub onOpenModal={openModal} />
+
+        {/* Section 3: 3D Center-Focused Cards + Rotating 3D Extruded "O" Emblem */}
+        <HeroGobo theme={theme} onOpenModal={openModal} />
+
+        {/* Section 4: Corso Full-Bleed Vertical Spotlight + White Monograph */}
         <CorsoSpotlight onOpenModal={openModal} />
+
+        {/* Section 5: Aldena Giant Running Serif Marquee Showcases */}
         <MarqueeShowcase />
+
+        {/* Section 6: Aldena 12-Week Sprint Process Accordion */}
         <SprintAccordion />
+
+        {/* Section 7: Infinite Department Marquee + Sticky Stacking Governance Deck */}
         <StackingGovernance />
+
+        {/* Section 8: Aldena 3-Column Hover Cards + FAQ */}
         <JoinAndFaq onOpenModal={openModal} />
+
+        {/* Section 9: Aldena Converging Split-Text Closing CTA + Ghosted Footer */}
         <ClosingCtaFooter onOpenModal={openModal} />
       </main>
 

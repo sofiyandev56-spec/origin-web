@@ -38,124 +38,66 @@ export function RollButton({
   );
 }
 
-const TICKER_ITEMS = [
-  'DELHI PILOT 2026',
-  'SCHOOL E-CELLS',
-  '12-WEEK VENTURE SPRINT',
-  '100% STUDENT IP',
-  'TEACHER SUPERVISED',
-];
-
 export default function Navbar({ theme, setTheme, onOpenModal }) {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => setScrolled(window.scrollY > 560);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const navLinks = [
+    { label: 'Home', href: '#top' },
     { label: 'Manifesto', href: '#manifesto' },
+    { label: 'Models', href: '#models' },
     { label: 'Cycle', href: '#cycle' },
-    { label: 'E-Cells', href: '#showcase' },
     { label: 'Sprint', href: '#sprint' },
-    { label: 'Charter', href: '#governance' },
+    { label: 'Join', href: '#join' },
   ];
-
-  const isLightHeader = theme === 'corso-film';
 
   return (
     <>
-      {/* Gobo + Aldena Ultra-Minimal Razor-Clean Header */}
+      {/* Exact Aldena Studio Centered Minimal Top Nav */}
       <header
         className="fixed top-0 left-0 right-0 z-50 theme-transition"
         style={{
-          backgroundColor: scrolled
-            ? isLightHeader
-              ? 'rgba(239, 236, 230, 0.88)'
-              : 'rgba(8, 8, 8, 0.82)'
-            : 'transparent',
+          backgroundColor: scrolled ? 'rgba(8, 8, 8, 0.84)' : 'transparent',
           backdropFilter: scrolled ? 'blur(14px)' : 'none',
-          borderBottom: scrolled
-            ? `1px solid ${isLightHeader ? 'rgba(22,20,18,0.1)' : 'rgba(255,255,255,0.08)'}`
-            : '1px solid transparent',
+          borderBottom: scrolled ? '1px solid rgba(255,255,255,0.08)' : '1px solid transparent',
         }}
       >
-        <div className="max-w-[1480px] mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-6">
-          {/* Left Wordmark */}
-          <a
-            href="#top"
-            className="flex items-center gap-2.5 shrink-0"
-            style={{ color: isLightHeader ? 'var(--hero-text)' : '#f3efea' }}
-          >
-            <span className="font-display font-extrabold tracking-[-0.05em] text-2xl leading-none">
-              Origin
-            </span>
-            <span
-              className="w-1.5 h-1.5 rounded-full"
-              style={{ backgroundColor: 'var(--accent)' }}
-            />
-          </a>
+        <div className="max-w-[1480px] mx-auto px-5 md:px-10 h-16 flex items-center justify-center relative">
+          {/* Centered Aldena Minimal Links */}
+          <nav className="flex items-center gap-5 sm:gap-7 md:gap-9">
+            {navLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-white/85 hover:text-white transition-opacity whitespace-nowrap"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
 
-          {/* Center-Left Gobo-Style Micro Running Ticker */}
-          <div
-            className="hidden xl:flex items-center w-64 overflow-hidden opacity-55"
-            style={{
-              color: isLightHeader ? 'var(--hero-text)' : '#f3efea',
-              maskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)',
-              WebkitMaskImage:
-                'linear-gradient(to right, transparent, black 15%, black 85%, transparent)',
-            }}
-          >
-            <div className="animate-marquee-micro flex items-center gap-5 font-mono text-[10px] tracking-[0.18em] uppercase whitespace-nowrap">
-              {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, i) => (
-                <span key={`${item}-${i}`} className="flex items-center gap-5">
-                  <span>{item}</span>
-                  <span className="opacity-40">/</span>
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Minimal Swiss Nav + Bracketed Gobo CTA */}
-          <div className="flex items-center gap-6 md:gap-8">
-            <nav className="hidden lg:flex items-center gap-7">
-              {navLinks.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="font-mono text-[10px] uppercase tracking-[0.18em] opacity-65 hover:opacity-100 transition-opacity"
-                  style={{ color: isLightHeader ? 'var(--hero-text)' : '#f3efea' }}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-
-            <RollButton
+          {/* Subtle Top-Right CTA appears cleanly after scrolling past Hero */}
+          {scrolled && (
+            <button
+              type="button"
               onClick={() => onOpenModal('school')}
-              className="font-mono text-[10px] md:text-[11px] font-medium uppercase tracking-[0.18em] px-3.5 py-2 border transition-colors"
-              style={{
-                borderColor: isLightHeader ? 'rgba(22,20,18,0.28)' : 'rgba(255,255,255,0.24)',
-                color: isLightHeader ? 'var(--hero-text)' : '#f3efea',
-              }}
-              icon={
-                <span
-                  className="inline-block w-1.5 h-1.5 ml-1"
-                  style={{ backgroundColor: 'var(--accent)' }}
-                />
-              }
+              className="hidden lg:inline-flex items-center gap-1.5 absolute right-10 font-mono text-[10px] uppercase tracking-[0.18em] px-3.5 py-1.5 border border-white/25 text-white hover:bg-white hover:text-black transition-colors whitespace-nowrap"
             >
-              [ Start an E-Cell ]
-            </RollButton>
-          </div>
+              <span>Start an E-Cell</span>
+              <ArrowUpRight className="w-3 h-3" />
+            </button>
+          )}
         </div>
       </header>
 
-      {/* Aldena-Style Floating Compact Bottom-Right Dock + Bespoke 3-Palette Live Switcher */}
-      <div className="fixed bottom-4 right-5 z-50 flex items-center gap-2">
+      {/* Aldena Studio Bottom-Center Compact Square Menu + Whisper-Clean 3-Palette Switcher */}
+      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2">
         <AnimatePresence>
           {drawerOpen && (
             <motion.div
@@ -163,7 +105,7 @@ export default function Navbar({ theme, setTheme, onOpenModal }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute bottom-14 right-0 w-[310px] p-4 border shadow-2xl backdrop-blur-xl"
+              className="absolute bottom-14 left-1/2 -translate-x-1/2 w-[310px] p-4 border shadow-2xl backdrop-blur-xl"
               style={{
                 backgroundColor: 'rgba(10, 10, 10, 0.94)',
                 borderColor: 'rgba(255, 255, 255, 0.14)',
@@ -171,10 +113,10 @@ export default function Navbar({ theme, setTheme, onOpenModal }) {
               }}
             >
               <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/45 mb-2.5">
-                Sections
+                Jump to Section
               </div>
               <div className="grid grid-cols-2 gap-1 mb-4">
-                {[...navLinks, { label: 'Join & FAQ', href: '#join' }].map((l) => (
+                {navLinks.map((l) => (
                   <a
                     key={l.href}
                     href={l.href}
@@ -189,7 +131,7 @@ export default function Navbar({ theme, setTheme, onOpenModal }) {
 
               <div className="pt-3 border-t border-white/10">
                 <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/45 mb-2">
-                  Art Direction Palette (Live)
+                  Live Studio Palette
                 </div>
                 <div className="space-y-1.5">
                   {THEMES.map((t) => {
@@ -230,7 +172,7 @@ export default function Navbar({ theme, setTheme, onOpenModal }) {
           )}
         </AnimatePresence>
 
-        {/* Compact Aldena Menu Square */}
+        {/* Aldena Iconic Compact Center Dark Menu Square */}
         <button
           type="button"
           onClick={() => setDrawerOpen((v) => !v)}
@@ -240,49 +182,11 @@ export default function Navbar({ theme, setTheme, onOpenModal }) {
             borderColor: 'rgba(255, 255, 255, 0.16)',
             color: '#f3efea',
           }}
-          aria-label="Open navigation menu"
+          aria-label="Open navigation and theme switcher"
+          title="Menu & Live Palette Switcher"
         >
           {drawerOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
         </button>
-
-        {/* Whisper-Quiet Inline 3-Palette Switcher Bar */}
-        <div
-          className="h-10 px-1.5 border backdrop-blur-xl shadow-2xl flex items-center gap-1"
-          style={{
-            backgroundColor: 'rgba(12, 12, 12, 0.88)',
-            borderColor: 'rgba(255, 255, 255, 0.16)',
-          }}
-        >
-          {THEMES.map((t) => {
-            const active = theme === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setTheme(t.id)}
-                className="relative h-7 px-2.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em] flex items-center gap-1.5 transition-colors"
-                style={{
-                  color: active ? 'var(--accent-ink)' : 'rgba(255,255,255,0.68)',
-                }}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="dock-theme-indicator"
-                    className="absolute inset-0"
-                    style={{ backgroundColor: 'var(--accent)' }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                  />
-                )}
-                <span
-                  className="relative z-10 w-1.5 h-1.5 rounded-full"
-                  style={{ backgroundColor: active ? 'var(--accent-ink)' : t.accent }}
-                />
-                <span className="relative z-10 hidden sm:inline">{t.label}</span>
-                <span className="relative z-10 sm:hidden">{t.num}</span>
-              </button>
-            );
-          })}
-        </div>
       </div>
     </>
   );
