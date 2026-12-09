@@ -245,9 +245,9 @@ export default function Navbar({ onOpenModal }) {
                         setMegaOpen(false);
                         onOpenModal('school');
                       }}
-                      className="w-full py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] flex items-center justify-center gap-1.5"
-                      style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+                      className="w-full py-2.5 bg-white text-black font-mono text-[10px] font-semibold uppercase tracking-[0.18em] flex items-center justify-center gap-1.5 hover:bg-white/90 transition-colors"
                     >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#e63926]" />
                       <span>Start School Conversation</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
@@ -300,8 +300,7 @@ export default function Navbar({ onOpenModal }) {
                   setDrawerOpen(false);
                   onOpenModal('school');
                 }}
-                className="w-full py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em]"
-                style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+                className="w-full py-2.5 bg-white text-black font-mono text-[10px] font-semibold uppercase tracking-[0.18em] hover:bg-white/90 transition-colors"
               >
                 Start an ORIGIN Club →
               </button>

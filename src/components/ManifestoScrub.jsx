@@ -51,7 +51,7 @@ export default function ManifestoScrub({ onOpenModal }) {
             <img
               src="/images/hero-builders.png"
               alt="ORIGIN student founders building together"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover grayscale contrast-[1.12]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />
             <div className="absolute inset-0 flex items-center justify-center">

@@ -82,7 +82,7 @@ export default function CorsoSpotlight({ onOpenModal }) {
             <img
               src={current.image}
               alt={current.title}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover grayscale-[70%] contrast-[1.08]"
             />
             <div
               className="absolute inset-0"

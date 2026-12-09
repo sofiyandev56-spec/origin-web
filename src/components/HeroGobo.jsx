@@ -101,14 +101,15 @@ export default function HeroGobo({ onOpenModal }) {
                     : '355px',
               }}
             >
-              {/* Full-Bleed Crisp Editorial Photograph */}
+              {/* Monochrome at rest -> blooms into crisp color smoothly on hover! */}
               <img
                 src={card.image}
                 alt={card.title}
                 draggable={false}
-                className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{
                   transform: isHovered ? 'scale(1.05)' : 'scale(1.0)',
+                  filter: isHovered ? 'grayscale(0%) contrast(1.04)' : 'grayscale(100%) contrast(1.08)',
                 }}
               />
 
@@ -117,28 +118,26 @@ export default function HeroGobo({ onOpenModal }) {
                 className="absolute inset-0 transition-opacity duration-500"
                 style={{
                   background:
-                    'linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0.78) 100%)',
-                  opacity: isHovered ? 1 : 0.35,
+                    'linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.14) 45%, rgba(0,0,0,0.82) 100%)',
+                  opacity: isHovered ? 1 : 0.4,
                 }}
               />
 
-              {/* Top-Left Subtle Code Stamp on Hover */}
+              {/* Top-Left Subtle Code Stamp + Tiny Basic-Color Detail Dot on Hover */}
               <div
-                className="absolute top-4 left-5 right-5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-white/85 transition-all duration-500"
+                className="absolute top-4 left-5 right-5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-white/90 transition-all duration-500"
                 style={{
                   opacity: isHovered ? 1 : 0,
                   transform: isHovered ? 'translateY(0px)' : 'translateY(-8px)',
                 }}
               >
                 <span>{card.code}</span>
-                <span
-                  className="px-2.5 py-0.5 text-[9px] font-semibold"
-                  style={{
-                    backgroundColor: 'var(--accent)',
-                    color: 'var(--accent-ink)',
-                  }}
-                >
-                  {card.tag}
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-black/75 border border-white/20 text-[9px] text-white">
+                  <span
+                    className="w-1.5 h-1.5 rounded-full"
+                    style={{ backgroundColor: card.accent }}
+                  />
+                  <span>{card.tag}</span>
                 </span>
               </div>
 
@@ -284,13 +283,10 @@ export default function HeroGobo({ onOpenModal }) {
           </p>
           <RollButton
             onClick={() => onOpenModal('school')}
-            className="px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap"
-            style={{
-              backgroundColor: 'var(--accent)',
-              color: 'var(--accent-ink)',
-            }}
+            className="px-6 py-3 bg-white text-black font-mono text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap hover:bg-white/90 transition-colors"
             icon={<ArrowUpRight className="w-3.5 h-3.5" />}
           >
+            <span className="w-1.5 h-1.5 rounded-full bg-[#e63926] mr-1" />
             Start an ORIGIN Club
           </RollButton>
         </div>

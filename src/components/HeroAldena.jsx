@@ -221,9 +221,9 @@ function ParticleOriginLogo() {
 
       if (mouse.active) {
         ctx.globalAlpha = 0.95;
-        ctx.fillStyle = '#38bdf8';
+        ctx.fillStyle = '#e63926';
         ctx.beginPath();
-        ctx.arc(mouse.x, mouse.y, 5, 0, Math.PI * 2);
+        ctx.arc(mouse.x, mouse.y, 4.5, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -265,34 +265,28 @@ export default function HeroAldena({ theme, onOpenModal }) {
 
   const currentTick = HERO_SPOTLIGHT_TICKS[tickIdx];
 
-  const heroGlaze =
-    theme === 'solar-chrome'
-      ? 'linear-gradient(125deg, rgba(10,12,10,0.68) 0%, rgba(16,24,12,0.52) 48%, rgba(4,4,4,0.82) 100%)'
-      : theme === 'corso-film'
-      ? 'linear-gradient(125deg, rgba(44,34,26,0.52) 0%, rgba(47,82,65,0.44) 50%, rgba(22,20,18,0.72) 100%)'
-      : 'linear-gradient(125deg, rgba(145,28,22,0.72) 0%, rgba(168,36,24,0.58) 45%, rgba(62,12,10,0.82) 100%)';
-
   return (
     <section
       id="top"
-      className="relative h-screen min-h-[620px] w-full overflow-hidden flex flex-col justify-between text-white film-grain"
-      style={{ backgroundColor: '#1a0908' }}
+      className="relative h-screen min-h-[620px] w-full overflow-hidden flex flex-col justify-between text-white film-grain bg-[#060606]"
     >
-      {/* Full-Bleed Editorial Hero Photography + Studio Glaze */}
+      {/* Minimal Monochrome Black & White Hero Backdrop */}
       <div className="absolute inset-0">
         <motion.img
-          initial={{ scale: 1.08 }}
+          initial={{ scale: 1.07 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
           src="/images/hero-builders.png"
           alt="ORIGIN Youth Entrepreneurship & Innovation Network"
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-center grayscale contrast-[1.12] brightness-[0.42]"
         />
         <div
-          className="absolute inset-0 transition-all duration-700"
-          style={{ background: heroGlaze }}
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(6,6,6,0.55) 0%, rgba(6,6,6,0.28) 45%, rgba(6,6,6,0.88) 100%)',
+          }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30" />
       </div>
 
       <div className="h-20 relative z-10" />
@@ -315,10 +309,10 @@ export default function HeroAldena({ theme, onOpenModal }) {
           </div>
         </div>
 
-        {/* Exact Aldena Dark 01/04 Cycling Card */}
+        {/* Minimal B&W 01/04 Cycling Card with Crisp Basic Red Micro-Tick */}
         <div
-          className="w-full max-w-[360px] p-5 sm:p-6 backdrop-blur-md border border-white/10 shadow-2xl"
-          style={{ backgroundColor: 'rgba(12, 10, 10, 0.86)' }}
+          className="w-full max-w-[360px] p-5 sm:p-6 backdrop-blur-md border border-white/15 shadow-2xl"
+          style={{ backgroundColor: 'rgba(8, 8, 8, 0.88)' }}
         >
           <div className="w-full h-[1px] bg-white/15 overflow-hidden mb-3.5">
             <motion.div
@@ -326,7 +320,7 @@ export default function HeroAldena({ theme, onOpenModal }) {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 4.5, ease: 'linear' }}
-              style={{ transformOrigin: 'left', backgroundColor: '#ffffff' }}
+              style={{ transformOrigin: 'left', backgroundColor: 'var(--accent)' }}
               className="h-full w-full"
             />
           </div>

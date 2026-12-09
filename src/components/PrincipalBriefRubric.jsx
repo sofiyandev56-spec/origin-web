@@ -282,13 +282,10 @@ export default function PrincipalBriefRubric({ onOpenModal }) {
                   </button>
                   <RollButton
                     onClick={() => onOpenModal('school')}
-                    className="px-5 py-3 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] whitespace-nowrap"
-                    style={{
-                      backgroundColor: 'var(--accent)',
-                      color: 'var(--accent-ink)',
-                    }}
+                    className="px-5 py-3 bg-black text-white font-mono text-[10px] font-semibold uppercase tracking-[0.16em] whitespace-nowrap hover:bg-black/85 transition-colors"
                     icon={<ArrowUpRight className="w-3.5 h-3.5" />}
                   >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#e63926] mr-1" />
                     Discuss a Pilot
                   </RollButton>
                 </div>

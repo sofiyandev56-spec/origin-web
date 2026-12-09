@@ -73,6 +73,13 @@ const OPPORTUNITIES = [
   },
 ];
 
+const CATEGORY_DOTS = {
+  National: '#2563eb',
+  Hackathons: '#e63926',
+  Global: '#16a34a',
+  'Girls in STEM': '#d97706',
+};
+
 export default function OpportunityBoard({ onOpenModal }) {
   const [filter, setFilter] = useState('All');
 
@@ -112,23 +119,30 @@ export default function OpportunityBoard({ onOpenModal }) {
             </p>
           </div>
 
-          {/* Crisp Category Filter Bar */}
+          {/* Crisp Minimal Monochrome Category Filter Bar */}
           <div className="flex flex-wrap items-center gap-1.5">
             {CATEGORIES.map((cat) => {
               const active = filter === cat;
+              const dotColor = CATEGORY_DOTS[cat];
               return (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setFilter(cat)}
-                  className="px-3.5 py-2 border font-mono text-[10px] uppercase tracking-[0.16em] transition-colors whitespace-nowrap"
+                  className="px-3.5 py-2 border font-mono text-[10px] uppercase tracking-[0.16em] transition-colors whitespace-nowrap inline-flex items-center gap-1.5"
                   style={{
-                    backgroundColor: active ? 'var(--accent)' : 'transparent',
-                    color: active ? 'var(--accent-ink)' : 'rgba(243,239,234,0.72)',
-                    borderColor: active ? 'var(--accent)' : 'var(--border-dark)',
+                    backgroundColor: active ? '#ffffff' : 'transparent',
+                    color: active ? '#080808' : 'rgba(255,255,255,0.72)',
+                    borderColor: active ? '#ffffff' : 'var(--border-dark)',
                   }}
                 >
-                  {cat}
+                  {dotColor && (
+                    <span
+                      className="w-1.5 h-1.5 rounded-full"
+                      style={{ backgroundColor: dotColor }}
+                    />
+                  )}
+                  <span>{cat}</span>
                 </button>
               );
             })}
@@ -154,8 +168,14 @@ export default function OpportunityBoard({ onOpenModal }) {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.18em] mb-4">
-                    <span style={{ color: 'var(--accent)' }}>{opp.category}</span>
-                    <span className="text-white/55">{opp.window}</span>
+                    <span className="inline-flex items-center gap-1.5 text-white/85">
+                      <span
+                        className="w-1.5 h-1.5 rounded-full"
+                        style={{ backgroundColor: CATEGORY_DOTS[opp.category] || '#e63926' }}
+                      />
+                      <span>{opp.category}</span>
+                    </span>
+                    <span className="text-white/50">{opp.window}</span>
                   </div>
 
                   <h3 className="font-sans font-semibold text-lg sm:text-xl leading-snug mb-2.5 text-white">

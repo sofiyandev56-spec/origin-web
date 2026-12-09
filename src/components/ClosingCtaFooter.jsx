@@ -39,7 +39,7 @@ export default function ClosingCtaFooter({ onOpenModal }) {
             <img
               src="/images/delhi-pilot.png"
               alt="ORIGIN School Pilot"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover grayscale contrast-[1.1]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
           </motion.div>
@@ -67,14 +67,10 @@ export default function ClosingCtaFooter({ onOpenModal }) {
 
           <RollButton
             onClick={() => onOpenModal('school')}
-            className="px-6 py-3 border font-mono text-[11px] font-medium uppercase tracking-[0.18em] whitespace-nowrap"
-            style={{
-              borderColor: 'var(--accent)',
-              backgroundColor: 'var(--accent)',
-              color: 'var(--accent-ink)',
-            }}
+            className="px-6 py-3 bg-white text-black font-mono text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap hover:bg-white/90 transition-colors"
             icon={<ArrowUpRight className="w-3.5 h-3.5 shrink-0" />}
           >
+            <span className="w-1.5 h-1.5 rounded-full bg-[#e63926] mr-1" />
             Start an ORIGIN Club
           </RollButton>
 

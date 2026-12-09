@@ -80,11 +80,11 @@ export default function RegistrationModal({ isOpen, initialTab = 'school', onClo
                     setSubmitted(false);
                   }}
                   className="py-2 px-2 font-mono text-[10px] uppercase tracking-[0.14em] border transition-colors whitespace-nowrap"
-                  style={{
-                    backgroundColor: tab === t.id ? 'var(--accent)' : 'transparent',
-                    color: tab === t.id ? 'var(--accent-ink)' : 'rgba(255,255,255,0.72)',
-                    borderColor: tab === t.id ? 'var(--accent)' : 'rgba(255,255,255,0.12)',
-                  }}
+                    style={{
+                      backgroundColor: tab === t.id ? '#ffffff' : 'transparent',
+                      color: tab === t.id ? '#080808' : 'rgba(255,255,255,0.72)',
+                      borderColor: tab === t.id ? '#ffffff' : 'rgba(255,255,255,0.12)',
+                    }}
                 >
                   {t.label}
                 </button>
@@ -230,8 +230,7 @@ export default function RegistrationModal({ isOpen, initialTab = 'school', onClo
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] transition-opacity hover:opacity-90"
-                    style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+                    className="w-full py-3.5 bg-white text-black font-mono text-xs font-semibold uppercase tracking-[0.18em] hover:bg-white/90 transition-colors"
                   >
                     Submit to ORIGIN Team
                   </button>

@@ -8,6 +8,7 @@ const RADIAL_NODES = [
   {
     id: 'n1',
     code: '01',
+    dot: '#e63926',
     label: 'YOUTH-LED NETWORK',
     sub: 'Independent · Student-Driven',
     targetX: -320,
@@ -17,6 +18,7 @@ const RADIAL_NODES = [
   {
     id: 'n2',
     code: '02',
+    dot: '#2563eb',
     label: 'SCHOOL-TO-NETWORK',
     sub: 'ORIGIN Clubs + Inter-School',
     targetX: 315,
@@ -26,6 +28,7 @@ const RADIAL_NODES = [
   {
     id: 'n3',
     code: '03',
+    dot: '#16a34a',
     label: '8-STAGE PATHWAY',
     sub: 'Problem → Venture',
     targetX: -365,
@@ -35,6 +38,7 @@ const RADIAL_NODES = [
   {
     id: 'n4',
     code: '04',
+    dot: '#d97706',
     label: '100% STUDENT IP',
     sub: 'Creators Keep Ownership',
     targetX: 365,
@@ -44,6 +48,7 @@ const RADIAL_NODES = [
   {
     id: 'n5',
     code: '05',
+    dot: '#2563eb',
     label: 'FIRST 90-DAY PILOT',
     sub: '13-Week Validated Rhythm',
     targetX: -285,
@@ -53,6 +58,7 @@ const RADIAL_NODES = [
   {
     id: 'n6',
     code: '06',
+    dot: '#e63926',
     label: 'EST. DEC 2026',
     sub: 'Evidence Over Claims',
     targetX: 285,
@@ -83,19 +89,18 @@ function RadialCallout({ node, scrollYProgress, index }) {
   return (
     <motion.div
       style={{ x, y, opacity, scale }}
-      className="hidden lg:flex absolute z-20 items-center gap-3 px-4 py-2.5 bg-[#FAF8F4] border border-black/15 shadow-[0_14px_34px_rgba(0,0,0,0.08)]"
+      className="hidden lg:flex absolute z-20 items-center gap-3 px-4 py-2.5 bg-white border border-black/15 shadow-[0_12px_30px_rgba(0,0,0,0.06)]"
     >
       <span
-        className="font-mono text-[10px] font-semibold px-1.5 py-0.5"
-        style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
-      >
-        {node.code}
-      </span>
+        className="w-2 h-2 rounded-full shrink-0"
+        style={{ backgroundColor: node.dot }}
+      />
       <div className="leading-tight">
-        <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#11100F] whitespace-nowrap">
+        <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] whitespace-nowrap">
+          <span className="opacity-45 mr-1.5">{node.code}</span>
           {node.label}
         </div>
-        <div className="text-[11px] text-[#5C564F] whitespace-nowrap">{node.sub}</div>
+        <div className="text-[11px] text-[#5C5C5C] whitespace-nowrap">{node.sub}</div>
       </div>
     </motion.div>
   );
@@ -133,7 +138,7 @@ export default function OriginGenesis() {
     <section
       id="story"
       ref={trackRef}
-      className="relative h-[290vh] bg-[#F3EFEA] text-[#11100F] border-t border-black/10"
+      className="relative h-[290vh] bg-white text-[#0A0A0A] border-t border-black/10"
     >
       {/* Sticky Full-Viewport Architectural Blueprint Stage */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
@@ -248,21 +253,24 @@ export default function OriginGenesis() {
           style={{ opacity: framesOpacity }}
           className="pointer-events-none absolute inset-0 max-w-[1380px] mx-auto px-5 md:px-12 flex items-center justify-between z-20"
         >
-          {/* Left Crisp Editorial Film Frame */}
+          {/* Left Crisp Minimal Monochrome Film Frame */}
           <motion.div
             style={{ x: leftFrameX, y: leftFrameY }}
-            className="hidden md:block w-[290px] lg:w-[340px] bg-white p-2.5 border border-black/15 shadow-[0_24px_65px_rgba(0,0,0,0.12)]"
+            className="hidden md:block w-[290px] lg:w-[340px] bg-white p-2.5 border border-black/15 shadow-[0_24px_65px_rgba(0,0,0,0.08)]"
           >
             <div className="aspect-[4/3.1] overflow-hidden bg-black">
               <img
                 src="/images/ecell-workshop.png"
                 alt="Campus ORIGIN Club session"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover grayscale contrast-[1.08]"
               />
             </div>
             <div className="pt-2.5 px-1 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-black/60">
               <span>FRAME 01 · CAMPUS CLUB</span>
-              <span className="text-[#D94826]">PROBLEM → IDEA</span>
+              <span className="inline-flex items-center gap-1.5 text-black">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2563eb]" />
+                PROBLEM → IDEA
+              </span>
             </div>
           </motion.div>
 
@@ -270,19 +278,20 @@ export default function OriginGenesis() {
           <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-8 pt-20">
             <motion.div
               style={{ scaleY: spineScaleY, transformOrigin: 'top' }}
-              className="w-[2px] h-24 sm:h-28 bg-[#D94826] mb-5"
+              className="w-[1.5px] h-24 sm:h-28 bg-[#0A0A0A] mb-5"
             />
             <motion.div
               style={{ opacity: thesisOpacity, y: thesisY }}
-              className="text-center max-w-lg bg-[#F3EFEA]/92 backdrop-blur-sm px-6 py-5 border border-black/10"
+              className="text-center max-w-lg bg-white/95 backdrop-blur-sm px-6 py-5 border border-black/15"
             >
-              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#D94826] mb-2">
-                A FIRST PROBLEM · ONE CONTINUOUS LINE
+              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-black/55 mb-2 flex items-center justify-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#e63926]" />
+                <span>A FIRST PROBLEM · ONE CONTINUOUS LINE</span>
               </div>
-              <h3 className="font-serif text-3xl sm:text-4xl md:text-[42px] leading-[1.06] text-[#11100F] mb-3">
+              <h3 className="font-serif text-3xl sm:text-4xl md:text-[42px] leading-[1.06] text-[#0A0A0A] mb-3">
                 Not another isolated weekend event.
               </h3>
-              <p className="text-xs sm:text-sm text-[#5C564F] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#5C5C5C] leading-relaxed">
                 ORIGIN connects school-level clubs, structured challenges, milestone reviews,
                 mentors, and verified external opportunities into one repeatable student journey.
               </p>
@@ -294,7 +303,7 @@ export default function OriginGenesis() {
                     key={num}
                     className="font-mono text-[9px] uppercase tracking-[0.14em] px-2 py-1 border border-black/15 bg-white text-black/75"
                   >
-                    <strong className="text-[#D94826] mr-1">{num}</strong>
+                    <strong className="text-[#e63926] mr-1">{num}</strong>
                     {label}
                   </span>
                 ))}
@@ -302,21 +311,24 @@ export default function OriginGenesis() {
             </motion.div>
           </div>
 
-          {/* Right Crisp Editorial Film Frame */}
+          {/* Right Crisp Minimal Monochrome Film Frame */}
           <motion.div
             style={{ x: rightFrameX, y: rightFrameY }}
-            className="hidden md:block w-[290px] lg:w-[340px] bg-white p-2.5 border border-black/15 shadow-[0_24px_65px_rgba(0,0,0,0.12)]"
+            className="hidden md:block w-[290px] lg:w-[340px] bg-white p-2.5 border border-black/15 shadow-[0_24px_65px_rgba(0,0,0,0.08)]"
           >
             <div className="aspect-[4/3.1] overflow-hidden bg-black">
               <img
                 src="/images/venture-sprint.png"
                 alt="Student prototype iteration"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover grayscale contrast-[1.08]"
               />
             </div>
             <div className="pt-2.5 px-1 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-black/60">
               <span>FRAME 02 · PROTOTYPE</span>
-              <span className="text-[#D94826]">BUILD → TEST</span>
+              <span className="inline-flex items-center gap-1.5 text-black">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#16a34a]" />
+                BUILD → TEST
+              </span>
             </div>
           </motion.div>
         </motion.div>
