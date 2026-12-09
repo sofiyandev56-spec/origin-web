@@ -88,7 +88,7 @@ const MEGA_ITEMS = [
   },
 ];
 
-export default function Navbar({ onOpenModal }) {
+export default function Navbar({ onOpenModal, onOpenHiring }) {
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -152,6 +152,17 @@ export default function Navbar({ onOpenModal }) {
                 {item.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMegaOpen(false);
+                if (onOpenHiring) onOpenHiring();
+              }}
+              className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white hover:opacity-80 transition-opacity whitespace-nowrap"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#e63926]" />
+              <span>Hiring</span>
+            </button>
           </nav>
 
           {scrolled && (
@@ -293,6 +304,20 @@ export default function Navbar({ onOpenModal }) {
                     <ArrowUpRight className="w-3 h-3 opacity-40" />
                   </a>
                 ))}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrawerOpen(false);
+                    if (onOpenHiring) onOpenHiring();
+                  }}
+                  className="col-span-2 px-2.5 py-2 text-xs text-white hover:bg-white/10 transition-colors flex items-center justify-between border-t border-white/10 mt-1 pt-2.5"
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#e63926]" />
+                    <span>Intern Hiring</span>
+                  </span>
+                  <ArrowUpRight className="w-3 h-3 opacity-70" />
+                </button>
               </div>
               <button
                 type="button"

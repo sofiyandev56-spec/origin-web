@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import HeroAldena from './components/HeroAldena';
@@ -13,12 +13,50 @@ import JoinAndFaq from './components/JoinAndFaq';
 import ClosingCtaFooter from './components/ClosingCtaFooter';
 import RegistrationModal from './components/RegistrationModal';
 import PrivacyNoticeModal from './components/PrivacyNoticeModal';
+import HiringPage from './components/HiringPage';
+
+function isHiringRoute() {
+  if (typeof window === 'undefined') return false;
+  return (
+    window.location.hash === '#/hiring' ||
+    window.location.hash === '#hiring' ||
+    window.location.pathname === '/hiring'
+  );
+}
 
 export default function App() {
+  const [page, setPage] = useState(() => (isHiringRoute() ? 'hiring' : 'home'));
   const [modalState, setModalState] = useState({ open: false, tab: 'school' });
   const [privacyOpen, setPrivacyOpen] = useState(false);
 
+  // Sync browser back/forward & direct #/hiring links
   useEffect(() => {
+    const syncRoute = () => setPage(isHiringRoute() ? 'hiring' : 'home');
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => {
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
+    };
+  }, []);
+
+  const openHiring = useCallback(() => {
+    window.location.hash = '#/hiring';
+    setPage('hiring');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
+  const openHome = useCallback(() => {
+    if (window.location.hash === '#/hiring' || window.location.hash === '#hiring') {
+      window.history.pushState(null, '', window.location.pathname || '/');
+    }
+    setPage('home');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
+  // Smooth scrolling on main showcase page
+  useEffect(() => {
+    if (page !== 'home') return;
     const lenis = new Lenis({
       duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -36,14 +74,29 @@ export default function App() {
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, []);
+  }, [page]);
 
   const openModal = (tab = 'school') => setModalState({ open: true, tab });
   const closeModal = () => setModalState((s) => ({ ...s, open: false }));
 
+  if (page === 'hiring') {
+    return (
+      <>
+        <HiringPage
+          onBack={openHome}
+          onOpenPrivacy={() => setPrivacyOpen(true)}
+        />
+        <PrivacyNoticeModal
+          isOpen={privacyOpen}
+          onClose={() => setPrivacyOpen(false)}
+        />
+      </>
+    );
+  }
+
   return (
     <div className="min-h-screen selection:bg-white selection:text-black">
-      <Navbar onOpenModal={openModal} />
+      <Navbar onOpenModal={openModal} onOpenHiring={openHiring} />
 
       <main>
         {/* 1. Particle-Shatter Official ORIGIN Hero */}
@@ -77,6 +130,7 @@ export default function App() {
         <ClosingCtaFooter
           onOpenModal={openModal}
           onOpenPrivacy={() => setPrivacyOpen(true)}
+          onOpenHiring={openHiring}
         />
       </main>
 

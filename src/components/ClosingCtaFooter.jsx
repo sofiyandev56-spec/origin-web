@@ -227,7 +227,7 @@ function BlockbusterOriginFooterMark() {
   );
 }
 
-export default function ClosingCtaFooter({ onOpenModal, onOpenPrivacy }) {
+export default function ClosingCtaFooter({ onOpenModal, onOpenPrivacy, onOpenHiring }) {
   const activeSocials = SITE_CONFIG.socials.filter((s) => Boolean(s.url && s.url.trim()));
 
   return (
@@ -291,6 +291,16 @@ export default function ClosingCtaFooter({ onOpenModal, onOpenPrivacy }) {
                 </a>
               </div>
             ))}
+            <div>
+              <button
+                type="button"
+                onClick={onOpenHiring}
+                className="inline-flex items-center gap-1.5 font-medium hover:underline"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#e63926]" />
+                <span>Intern Hiring (Apply)</span>
+              </button>
+            </div>
           </div>
 
           <div className="md:col-span-4 space-y-3">

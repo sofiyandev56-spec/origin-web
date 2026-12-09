@@ -31,4 +31,4 @@ Every submission from **"Connect with Origin"** (`ORIGIN Club`, `Student`, and `
    ```
 3. When deploying to **Vercel** or **Netlify**, add those same environment variables in **Project Settings → Environment Variables** and redeploy.
 
-That's it — the script automatically creates three cleanly formatted tabs (`Schools`, `Students`, `Mentors_Partners`) on the first submission!
+That's it — the script automatically creates four cleanly formatted tabs (`Schools`, `Students`, `Mentors_Partners`, and `Interns`) on the first submission!
