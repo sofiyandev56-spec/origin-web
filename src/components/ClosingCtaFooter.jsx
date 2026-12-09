@@ -1,8 +1,236 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { RollButton } from './Navbar';
 import { OriginWordmark } from './OriginLogo';
+
+// =========================================================================
+// BLOCKBUSTER FOOTER FINALE:
+// As you scroll to the bottom of the page:
+// 1. A sharp vermilion spark dot drops from the top onto the giant uncut "O"
+// 2. Impact ripple bursts at the contact point
+// 3. The dot transforms into ORIGIN's diagonal blade, slicing cleanly through
+//    the giant "O" from top-right to bottom-left while the two arcs recoil apart
+// 4. "R I G I N" illuminates sequentially into bold black lock-up!
+// =========================================================================
+function BlockbusterOriginFooterMark() {
+  const stageRef = useRef(null);
+  const [replayKey, setReplayKey] = useState(0);
+
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ['start 0.95', 'end end'],
+  });
+
+  // Smooth spring-damped progress so the drop + slash feels weighty & cinematic
+  const p = useSpring(scrollYProgress, { stiffness: 130, damping: 24, mass: 0.6 });
+
+  // BEAT 1 (0.05 -> 0.46): Red spark dot drops from top (y = -115) straight onto top-right of O (x = 186, y = 44)
+  const dotY = useTransform(p, [0.04, 0.46], [-110, 44]);
+  const dotScale = useTransform(p, [0.04, 0.38, 0.46, 0.56], [0.7, 1.15, 1.45, 0]);
+  const dotOpacity = useTransform(p, [0.02, 0.1, 0.48, 0.56], [0, 1, 1, 0]);
+  const trailHeight = useTransform(p, [0.05, 0.32, 0.46], [0, 74, 0]);
+  const trailOpacity = useTransform(p, [0.05, 0.25, 0.46], [0, 0.75, 0]);
+
+  // BEAT 2 (0.45 -> 0.62): Impact shockwave ring at (186, 44)
+  const rippleScale = useTransform(p, [0.44, 0.62], [0.2, 2.8]);
+  const rippleOpacity = useTransform(p, [0.44, 0.49, 0.64], [0, 0.9, 0]);
+
+  // BEAT 3 (0.46 -> 0.80): Diagonal razor blade slices from top-right (196, 34) to bottom-left (34, 196)
+  // Animated cleanly via clipPath / pathLength on the diagonal cut channel + tapered blade
+  const slashProgress = useTransform(p, [0.46, 0.8], [0, 1]);
+  const bladeClip = useTransform(
+    slashProgress,
+    (v) => `inset(0% 0% ${Math.max(0, (1 - v) * 100).toFixed(1)}% ${Math.max(0, (1 - v) * 100).toFixed(1)}%)`
+  );
+
+  // Two severed halves of the giant O physically recoil apart slightly right as the blade slices through!
+  const topHalfShift = useTransform(p, [0.54, 0.82], [0, -5]);
+  const bottomHalfShift = useTransform(p, [0.54, 0.82], [0, 5]);
+
+  // Giant O ink deepens from subtle ghost to commanding solid black right on impact
+  const oInkOpacity = useTransform(p, [0.0, 0.44, 0.62], [0.15, 0.45, 1]);
+
+  // Blade color flash: bright vermilion laser glow during cut, settling into crisp black with red energy tip
+  const redBladeOpacity = useTransform(p, [0.46, 0.74, 0.94], [0, 1, 0.92]);
+
+  // BEAT 4 (0.68 -> 0.98): Staggered kinetic illumination of R - I - G - I - N
+  const rOpacity = useTransform(p, [0.64, 0.78], [0.1, 1]);
+  const i1Opacity = useTransform(p, [0.7, 0.84], [0.1, 1]);
+  const gOpacity = useTransform(p, [0.75, 0.89], [0.1, 1]);
+  const i2Opacity = useTransform(p, [0.8, 0.94], [0.1, 1]);
+  const nOpacity = useTransform(p, [0.84, 0.98], [0.1, 1]);
+
+  const rY = useTransform(p, [0.64, 0.78], [14, 0]);
+  const i1Y = useTransform(p, [0.7, 0.84], [14, 0]);
+  const gY = useTransform(p, [0.75, 0.89], [14, 0]);
+  const i2Y = useTransform(p, [0.8, 0.94], [14, 0]);
+  const nY = useTransform(p, [0.84, 0.98], [14, 0]);
+
+  const letters = [
+    { ch: 'R', x: 315, opacity: rOpacity, y: rY },
+    { ch: 'I', x: 515, opacity: i1Opacity, y: i1Y },
+    { ch: 'G', x: 645, opacity: gOpacity, y: gY },
+    { ch: 'I', x: 865, opacity: i2Opacity, y: i2Y },
+    { ch: 'N', x: 995, opacity: nOpacity, y: nY },
+  ];
+
+  return (
+    <div
+      ref={stageRef}
+      key={replayKey}
+      className="relative w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-24 pb-10 select-none"
+    >
+      {/* Subtle Architectural Cue Above Giant Finale */}
+      <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.22em] text-black/40 mb-2">
+        <span>ORIGIN · FINAL MARK</span>
+        <button
+          type="button"
+          onClick={() => {
+            window.scrollTo({ top: document.body.scrollHeight - window.innerHeight * 1.45, behavior: 'smooth' });
+            setTimeout(() => {
+              window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }, 420);
+            setReplayKey((k) => k + 1);
+          }}
+          className="hover:text-black transition-colors cursor-pointer"
+        >
+          ↻ REPLAY CUT
+        </button>
+      </div>
+
+      {/* Blockbuster Responsive Full-Width SVG Wordmark */}
+      <div className="relative w-full overflow-visible">
+        <svg
+          viewBox="0 -115 1190 365"
+          className="w-full h-auto overflow-visible"
+          role="img"
+          aria-label="ORIGIN Official Animated Logo Finale"
+        >
+          <defs>
+            {/* Dynamic white diagonal cut mask that grows strictly as the blade slices through */}
+            <mask id="origin-o-cut-mask">
+              <rect x="-40" y="-40" width="320" height="320" fill="white" />
+              <motion.line
+                x1="205"
+                y1="25"
+                x2="25"
+                y2="205"
+                stroke="black"
+                strokeWidth="26"
+                strokeLinecap="butt"
+                style={{ pathLength: slashProgress }}
+              />
+            </mask>
+          </defs>
+
+          {/* BEAT 1: Vertical Kinetic Drop Trail + Falling Red Spark Dot */}
+          <motion.rect
+            x="184.5"
+            y={useTransform(dotY, (v) => v - 74)}
+            width="3"
+            style={{
+              height: trailHeight,
+              opacity: trailOpacity,
+            }}
+            fill="url(#drop-trail-grad)"
+          />
+          <defs>
+            <linearGradient id="drop-trail-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#e63926" stopOpacity="0" />
+              <stop offset="100%" stopColor="#e63926" stopOpacity="0.95" />
+            </linearGradient>
+          </defs>
+
+          <motion.circle
+            cx="186"
+            cy={dotY}
+            r="11"
+            fill="#e63926"
+            style={{
+              scale: dotScale,
+              opacity: dotOpacity,
+              transformOrigin: '186px 44px',
+            }}
+          />
+
+          {/* BEAT 2: Impact Shockwave Ring right at the strike point (186, 44) */}
+          <motion.circle
+            cx="186"
+            cy="44"
+            r="16"
+            fill="none"
+            stroke="#e63926"
+            strokeWidth="2.5"
+            style={{
+              scale: rippleScale,
+              opacity: rippleOpacity,
+              transformOrigin: '186px 44px',
+            }}
+          />
+
+          {/* GIANT ARCHITECTURAL "O" — Starts whole, then splits diagonally with micro-recoil! */}
+          <motion.g style={{ opacity: oInkOpacity }} mask="url(#origin-o-cut-mask)">
+            {/* Top-left half of the giant O (recoils gently up-left as blade cuts through) */}
+            <motion.path
+              d="M 176 54 A 86 86 0 1 0 54 176"
+              fill="none"
+              stroke="#0A0A0A"
+              strokeWidth="31"
+              strokeLinecap="butt"
+              style={{ x: topHalfShift, y: topHalfShift }}
+            />
+            {/* Bottom-right half of the giant O (recoils gently down-right as blade cuts through) */}
+            <motion.path
+              d="M 54 176 A 86 86 0 1 0 176 54"
+              fill="none"
+              stroke="#0A0A0A"
+              strokeWidth="31"
+              strokeLinecap="butt"
+              style={{ x: bottomHalfShift, y: bottomHalfShift }}
+            />
+          </motion.g>
+
+          {/* BEAT 3: The Razor-Tapered Official ORIGIN Diagonal Blade slicing from top-right to bottom-left */}
+          <motion.g style={{ clipPath: bladeClip }}>
+            {/* Solid jet-black official blade */}
+            <polygon points="220,10 112,126 10,220 118,104" fill="#0A0A0A" />
+            {/* Thin razor vermilion edge highlight along the slice */}
+            <motion.line
+              x1="216"
+              y1="14"
+              x2="14"
+              y2="216"
+              stroke="#e63926"
+              strokeWidth="3"
+              style={{ opacity: redBladeOpacity }}
+            />
+          </motion.g>
+
+          {/* BEAT 4: Giant Staggered "R I G I N" Wordmark locking into stark pitch black */}
+          {letters.map((item) => (
+            <motion.text
+              key={`${item.ch}-${item.x}`}
+              x={item.x}
+              y="196"
+              fill="#0A0A0A"
+              fontFamily="'Inter', 'Syne', sans-serif"
+              fontWeight="700"
+              fontSize="218"
+              letterSpacing="0.04em"
+              style={{
+                opacity: item.opacity,
+                y: item.y,
+              }}
+            >
+              {item.ch}
+            </motion.text>
+          ))}
+        </svg>
+      </div>
+    </div>
+  );
+}
 
 export default function ClosingCtaFooter({ onOpenModal }) {
   const ctaRef = useRef(null);
@@ -17,7 +245,7 @@ export default function ClosingCtaFooter({ onOpenModal }) {
 
   return (
     <>
-      {/* Aldena Converging Split-Text Closing Banner */}
+      {/* Converging Split-Text Closing Banner */}
       <section
         ref={ctaRef}
         className="relative py-28 md:py-36 overflow-hidden theme-transition"
@@ -80,16 +308,16 @@ export default function ClosingCtaFooter({ onOpenModal }) {
         </div>
       </section>
 
-      {/* Editorial Footer + Official Logo & Document Control Transparency Notice */}
+      {/* Pure White Editorial Footer + Blockbuster Dot-Drop & Diagonal O-Slash Finale */}
       <footer
-        className="relative pt-20 pb-24 overflow-hidden theme-transition border-t"
+        className="relative pt-20 pb-16 overflow-hidden theme-transition border-t"
         style={{
           backgroundColor: 'var(--bg-light)',
           color: 'var(--text-on-light)',
           borderColor: 'var(--border-light)',
         }}
       >
-        <div className="max-w-[1380px] mx-auto px-5 md:px-10 grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
+        <div className="max-w-[1380px] mx-auto px-5 md:px-10 grid grid-cols-1 md:grid-cols-12 gap-12 mb-6">
           <div className="md:col-span-5 space-y-4">
             <OriginWordmark className="h-7 text-lg" color="var(--text-on-light)" />
             <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-muted-light)' }}>
@@ -106,13 +334,13 @@ export default function ClosingCtaFooter({ onOpenModal }) {
 
           <div className="md:col-span-3 space-y-2 text-sm">
             {[
+              ['The Origin Story', '#story'],
               ['Manifesto & Principles', '#manifesto'],
               ['Selected Pillars', '#models'],
               ['8-Stage ORIGIN Pathway', '#cycle'],
               ['For Schools & Rubric', '#schools'],
               ['Opportunity Noticeboard', '#opportunities'],
               ['First 90-Day Pilot', '#sprint'],
-              ['Governance & IP', '#governance'],
               ['Join & Official FAQ', '#join'],
             ].map(([label, href]) => (
               <div key={href}>
@@ -143,15 +371,8 @@ export default function ClosingCtaFooter({ onOpenModal }) {
           </div>
         </div>
 
-        {/* Giant Edge-to-Edge Ghosted ORIGIN Wordmark */}
-        <div className="pointer-events-none select-none w-full overflow-hidden flex justify-center">
-          <span
-            className="font-sans font-bold uppercase text-[23vw] leading-[0.82] tracking-[0.12em] opacity-[0.075]"
-            style={{ color: 'var(--text-on-light)' }}
-          >
-            ORIGIN
-          </span>
-        </div>
+        {/* BLOCKBUSTER SCROLL-DRIVEN DOT-DROP & DIAGONAL O-SLASH FINALE */}
+        <BlockbusterOriginFooterMark />
       </footer>
     </>
   );
