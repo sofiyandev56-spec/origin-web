@@ -1,5 +1,6 @@
 import React from 'react';
 import { NINE_DEPARTMENTS, STACKING_CARDS } from '../data/originData';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 export default function StackingGovernance() {
   return (
@@ -123,7 +124,11 @@ export default function StackingGovernance() {
                 {/* Aldena Bottom Attribution Row (Name Left + Monogram Tile Right) */}
                 <div className="flex items-end justify-between gap-4">
                   <div>
-                    <div className="font-sans font-semibold text-sm">{card.author}</div>
+                    <div className="font-sans font-semibold text-sm">
+                      {card.id === 'governance'
+                        ? `${SITE_CONFIG.founder.name} · ${SITE_CONFIG.founder.role}`
+                        : card.author}
+                    </div>
                     <div className="text-xs" style={{ color: 'var(--text-muted-light)' }}>
                       {card.role}
                     </div>

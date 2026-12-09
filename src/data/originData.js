@@ -66,7 +66,7 @@ export const HERO_CARDS = [
     code: 'NET // 03',
     accent: '#E59A1A',
     frameBg: '#18181B',
-    image: '/images/hero-builders.png',
+    image: '/images/pathway-blueprint.png',
     summary:
       'More than a club or isolated event: ORIGIN links campus projects with inter-school peer reviews, bounded mentor feedback, and verified opportunity pathways.',
     bullets: [
@@ -114,7 +114,7 @@ export const HERO_CARDS = [
     code: 'IP // 100%',
     accent: '#E5E7EB',
     frameBg: '#27272A',
-    image: '/images/safeguarding-ip.png',
+    image: '/images/safeguarding-charter.png',
     summary:
       'Safeguarding is a core operating requirement, not an appendix. Students retain full ownership of their ideas, prototypes, code, designs, and research.',
     bullets: [
@@ -166,7 +166,7 @@ export const BUILDER_CYCLE = [
     cadence: 'Weeks 5–6',
     supervision: 'Faculty Coordinator & School Ambassador',
     image: '/images/ecell-workshop.png',
-    secondaryImage: '/images/hero-builders.png',
+    secondaryImage: '/images/pathway-blueprint.png',
     tint: 'rgba(10, 10, 10, 0.56)',
   },
   {
@@ -183,7 +183,7 @@ export const BUILDER_CYCLE = [
     artifact: 'Idea Note & Feasibility Check',
     cadence: 'Weeks 7–8',
     supervision: 'Project Lead & Faculty Coordinator',
-    image: '/images/hero-builders.png',
+    image: '/images/pathway-blueprint.png',
     secondaryImage: '/images/venture-sprint.png',
     tint: 'rgba(14, 12, 11, 0.58)',
   },
@@ -220,7 +220,7 @@ export const BUILDER_CYCLE = [
     cadence: 'Weeks 11–12',
     supervision: 'Faculty Coordinator & Reviewers',
     image: '/images/prestartup-fund.png',
-    secondaryImage: '/images/hero-builders.png',
+    secondaryImage: '/images/pathway-blueprint.png',
     tint: 'rgba(16, 12, 10, 0.58)',
   },
   {
@@ -256,7 +256,7 @@ export const BUILDER_CYCLE = [
     cadence: 'Inter-School Network',
     supervision: 'School & ORIGIN Coordination',
     image: '/images/ecell-workshop.png',
-    secondaryImage: '/images/safeguarding-ip.png',
+    secondaryImage: '/images/safeguarding-charter.png',
     tint: 'rgba(12, 14, 13, 0.58)',
   },
   {
@@ -273,7 +273,7 @@ export const BUILDER_CYCLE = [
     artifact: 'Opportunity Plan & Submissions',
     cadence: 'Ongoing Pathway',
     supervision: 'Mentor & Opportunity Coordination',
-    image: '/images/safeguarding-ip.png',
+    image: '/images/safeguarding-charter.png',
     secondaryImage: '/images/delhi-pilot.png',
     tint: 'rgba(13, 14, 12, 0.6)',
   },
@@ -503,7 +503,7 @@ export const JOIN_TRACKS = [
     title: 'Move from curiosity to tested projects',
     hoverText:
       'No existing startup idea or expensive kit needed. Bring curiosity in research, design, tech, or communication and ship real evidence-backed prototypes.',
-    image: '/images/hero-builders.png',
+    image: '/images/pathway-blueprint.png',
     cta: 'Express Student Interest',
   },
   {

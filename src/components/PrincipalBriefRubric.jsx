@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, ShieldCheck, ArrowUpRight, Printer, Sparkles } from 'lucide-react';
+import { Check, ShieldCheck, ArrowUpRight, FileDown, Sparkles } from 'lucide-react';
 import { RollButton } from './Navbar';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 const SCHOOL_GIVES = [
   'One named Faculty Coordinator as campus point of contact',
@@ -81,43 +82,6 @@ const RUBRIC_CRITERIA = [
 export default function PrincipalBriefRubric({ onOpenModal }) {
   const [activeTab, setActiveTab] = useState('schools');
   const [selectedRubric, setSelectedRubric] = useState(0);
-
-  const handleDownloadBrief = () => {
-    const content = [
-      'ORIGIN — YOUTH ENTREPRENEURSHIP & INNOVATION NETWORK',
-      'SCHOOL PILOT OVERVIEW BRIEF (SECTION 19 & APPENDIX B)',
-      '======================================================',
-      '',
-      'CORE JOURNEY:',
-      'Problem -> Idea -> Build -> Test -> Pitch -> Connect -> Opportunity -> Venture',
-      '',
-      'SUGGESTED PILOT COMPOSITION (FIRST 90 DAYS / 13 WEEKS):',
-      '- Founding Cohort: ~10–15 students organised into 3–5 student squads',
-      '- Schedule: 1 regular session every 1–2 weeks adapted to school timetable',
-      '- Supervision: Named Faculty Coordinator appointed by school administration',
-      '- Cost & Tools: Existing classrooms and low-cost local/digital tools (no special equipment)',
-      '',
-      'WHAT THE SCHOOL PROVIDES:',
-      ...SCHOOL_GIVES.map((item, i) => `${i + 1}. ${item}`),
-      '',
-      'WHAT ORIGIN PROVIDES:',
-      ...ORIGIN_PROVIDES.map((item, i) => `${i + 1}. ${item}`),
-      '',
-      'SAFEGUARDING & STUDENT IP GUARANTEE:',
-      '- School policies take precedence on campus.',
-      '- Zero private one-to-one adult-minor mentor contact.',
-      '- Students retain 100% ownership of original ideas, code, designs, and prototypes.',
-      '- Working institutional proposal: no unconfirmed claims or informal fee collection.',
-    ].join('\n');
-
-    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'ORIGIN_School_Pilot_Brief.txt';
-    a.click();
-    URL.revokeObjectURL(url);
-  };
 
   const currentCriterion = RUBRIC_CRITERIA[selectedRubric];
 
@@ -271,15 +235,17 @@ export default function PrincipalBriefRubric({ onOpenModal }) {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
-                  <button
-                    type="button"
-                    onClick={handleDownloadBrief}
+                  <a
+                    href={SITE_CONFIG.principalBriefPdfPath}
+                    download="ORIGIN_Principal_Summary.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-3 border font-mono text-[10px] uppercase tracking-[0.16em] hover:bg-black hover:text-white transition-colors whitespace-nowrap"
                     style={{ borderColor: 'var(--border-light)' }}
                   >
-                    <Printer className="w-3.5 h-3.5" />
-                    <span>Download Pilot Brief</span>
-                  </button>
+                    <FileDown className="w-3.5 h-3.5" />
+                    <span>2-Page Principal Brief (PDF)</span>
+                  </a>
                   <RollButton
                     onClick={() => onOpenModal('school')}
                     className="px-5 py-3 bg-black text-white font-mono text-[10px] font-semibold uppercase tracking-[0.16em] whitespace-nowrap hover:bg-black/85 transition-colors"
@@ -390,12 +356,18 @@ export default function PrincipalBriefRubric({ onOpenModal }) {
                           backgroundColor: 'rgba(255,255,255,0.03)',
                         }}
                       >
-                        <div
-                          className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] mb-2"
-                          style={{ color: 'var(--accent)' }}
-                        >
-                          <Sparkles className="w-3.5 h-3.5" />
-                          <span>Example Written Review Note</span>
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                          <div
+                            className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em]"
+                            style={{ color: 'var(--accent)' }}
+                          >
+                            <Sparkles className="w-3.5 h-3.5" />
+                            <span>Sample Written Review Format</span>
+                          </div>
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 border border-white/15 font-mono text-[9px] uppercase tracking-[0.16em] text-white/75">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#d97706]" />
+                            <span>Illustrative Example · Not a Completed Pilot</span>
+                          </span>
                         </div>
                         <p className="font-serif italic text-lg sm:text-xl text-white/90 leading-snug">
                           {currentCriterion.feedback}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" fill="#080808"/>
+  <defs>
+    <mask id="o-cut">
+      <rect width="64" height="64" fill="white"/>
+      <line x1="12" y1="52" x2="52" y2="12" stroke="black" stroke-width="8.5"/>
+    </mask>
+  </defs>
+  <circle cx="32" cy="32" r="18" stroke="#FFFFFF" stroke-width="6.5" mask="url(#o-cut)"/>
+  <polygon points="52,12 34,34 12,52 30,30" fill="#FFFFFF"/>
+  <line x1="51" y1="13" x2="13" y2="51" stroke="#E63926" stroke-width="1.35"/>
+</svg>

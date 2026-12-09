@@ -1,8 +1,9 @@
 import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Mail, ShieldCheck, FileDown } from 'lucide-react';
 import { RollButton } from './Navbar';
 import { OriginWordmark } from './OriginLogo';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 // =========================================================================
 // BLOCKBUSTER FOOTER FINALE:
@@ -250,7 +251,8 @@ function BlockbusterOriginFooterMark() {
   );
 }
 
-export default function ClosingCtaFooter({ onOpenModal }) {
+export default function ClosingCtaFooter({ onOpenModal, onOpenPrivacy }) {
+  const activeSocials = SITE_CONFIG.socials.filter((s) => Boolean(s.url && s.url.trim()));
   const ctaRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ctaRef,
@@ -345,8 +347,28 @@ export default function ClosingCtaFooter({ onOpenModal }) {
               network unless separately documented. All school activities operate strictly with
               written school approval, faculty supervision, and safeguarding compliance.
             </p>
-            <div className="font-mono text-[10px] uppercase tracking-[0.16em] opacity-55 pt-1">
-              DOCUMENT OWNER: ORIGIN · LEADERSHIP DESIGNATION: FOUNDER & CEO
+            <div className="font-mono text-[10px] uppercase tracking-[0.16em] opacity-65 pt-1">
+              DOCUMENT OWNER: {SITE_CONFIG.brandName} · LEADERSHIP: {SITE_CONFIG.founder.name.toUpperCase()} ({SITE_CONFIG.founder.role.toUpperCase()})
+            </div>
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <button
+                type="button"
+                onClick={onOpenPrivacy}
+                className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] underline hover:opacity-70 transition-opacity"
+              >
+                <ShieldCheck className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
+                <span>Data, Privacy &amp; Safeguarding Notice</span>
+              </button>
+              <a
+                href={SITE_CONFIG.principalBriefPdfPath}
+                download="ORIGIN_Principal_Summary.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] underline hover:opacity-70 transition-opacity"
+              >
+                <FileDown className="w-3.5 h-3.5" />
+                <span>Principal Summary PDF</span>
+              </a>
             </div>
           </div>
 
@@ -369,22 +391,47 @@ export default function ClosingCtaFooter({ onOpenModal }) {
             ))}
           </div>
 
-          <div className="md:col-span-4 space-y-2">
+          <div className="md:col-span-4 space-y-3">
             <div
               className="font-mono text-[10px] uppercase tracking-[0.2em]"
               style={{ color: 'var(--accent)' }}
             >
-              Institutional Discussions & Pilots
+              Institutional Discussions &amp; Pilots
             </div>
             <button
               type="button"
               onClick={() => onOpenModal('school')}
-              className="text-left font-sans font-semibold text-2xl sm:text-3xl tracking-[-0.03em] hover:opacity-70 transition-opacity"
+              className="text-left font-sans font-semibold text-2xl sm:text-3xl tracking-[-0.03em] hover:opacity-70 transition-opacity block"
             >
               Start a Conversation →
             </button>
+            <a
+              href={`mailto:${SITE_CONFIG.contactEmail}`}
+              className="inline-flex items-center gap-2 font-mono text-xs hover:underline opacity-85"
+            >
+              <Mail className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
+              <span>{SITE_CONFIG.contactEmail}</span>
+            </a>
+
+            {activeSocials.length > 0 && (
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                {activeSocials.map((soc) => (
+                  <a
+                    key={soc.id}
+                    href={soc.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.16em] px-2.5 py-1 border border-black/15 hover:bg-black hover:text-white transition-colors"
+                  >
+                    <span>{soc.label}</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                ))}
+              </div>
+            )}
+
             <div className="text-xs pt-2" style={{ color: 'var(--text-muted-light)' }}>
-              © {new Date().getFullYear()} ORIGIN — Youth Entrepreneurship & Innovation Network.
+              © {new Date().getFullYear()} ORIGIN — Youth Entrepreneurship &amp; Innovation Network.
             </div>
           </div>
         </div>

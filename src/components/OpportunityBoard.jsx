@@ -1,81 +1,189 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Info } from 'lucide-react';
+import { ArrowUpRight, Info, Calendar } from 'lucide-react';
 
-const CATEGORIES = ['All', 'National', 'Hackathons', 'Global', 'Girls in STEM'];
+const CATEGORIES = [
+  'All',
+  'Upcoming 2027',
+  'National (India)',
+  'Global',
+  'Girls in STEM',
+];
 
+// Verified Real Youth Innovation Programmes & Upcoming 2026–2027 Deadlines
+// Section 7H Standard: Every listing cites verified eligibility, cost, organiser & official source.
 const OPPORTUNITIES = [
   {
-    id: 'sih-junior',
-    title: 'Smart India Hackathon — Junior Edition',
-    category: 'Hackathons',
-    eligibility: 'Classes 6–12 · School Teams',
-    cost: 'Free',
-    organiser: 'Ministry of Education Innovation Cell (MoE / AICTE)',
-    window: 'Annual · Aug–Nov',
-    summary: 'National hardware & software problem-solving challenge tackling real civic and industry statements.',
-    url: 'https://www.sih.gov.in/',
+    id: 'conrad-challenge',
+    title: 'The Conrad Challenge (2026–2027)',
+    category: 'Global',
+    upcoming2027: true,
+    statusLabel: 'DEADLINE · JAN 7, 2027',
+    statusColor: '#e63926',
+    eligibility: 'Ages 13–18 · Teams of 2–5 Students',
+    cost: 'Activation stage fee (waivers available)',
+    organiser: 'Conrad Foundation & Space Center Houston',
+    window: 'Plan Due Jan 7, 2027 · Summit Apr 21–24, 2027',
+    summary:
+      'Global STEM & entrepreneurship challenge tackling aerospace, cyber-tech, energy, health, and sustainability with real business plans and prototypes.',
+    url: 'https://www.conradchallenge.org/',
   },
   {
-    id: 'inspire-manak',
-    title: 'INSPIRE Awards — MANAK',
-    category: 'National',
-    eligibility: 'Classes 6–10 · Ages 10–15',
-    cost: 'Free (₹10,000 prototype grant for selected ideas)',
-    organiser: 'DST, Govt. of India & NIF India',
-    window: 'Annual · Jun–Sep',
-    summary: 'Original science and societal innovation ideas nominated via school portals for district, state, and national showcases.',
-    url: 'https://www.inspireawards-dst.gov.in/',
+    id: 'diamond-challenge',
+    title: 'Diamond Challenge — High School Entrepreneurship',
+    category: 'Global',
+    upcoming2027: true,
+    statusLabel: 'DEADLINE · JAN 14, 2027',
+    statusColor: '#e63926',
+    eligibility: 'High School Students (Ages 14–18) · Teams of 2–4',
+    cost: 'Free',
+    organiser: 'Horn Entrepreneurship, University of Delaware',
+    window: 'Submit by Jan 14, 2027 · Finals Apr 29–30, 2027',
+    summary:
+      'Premier global high school business & social innovation competition offering written pitch feedback, virtual semifinals, and Limitless World Summit finals.',
+    url: 'https://diamondchallenge.org/',
+  },
+  {
+    id: 'blue-ocean-pitch',
+    title: 'Blue Ocean Student Entrepreneur Competition',
+    category: 'Global',
+    upcoming2027: true,
+    statusLabel: 'DEADLINE · FEB 21, 2027',
+    statusColor: '#d97706',
+    eligibility: 'High School / Grades 9–12 · Individual or Teams up to 5',
+    cost: 'Free',
+    organiser: 'Blue Ocean Student Entrepreneur Competition',
+    window: 'Video Pitch Due Feb 21, 2027 · Winners May 13, 2027',
+    summary:
+      'Fully virtual global pitch competition focused on value innovation — includes a free mini-course and a 3–5 minute video pitch reviewed by experienced entrepreneurs.',
+    url: 'https://blueoceancompetition.org/',
+  },
+  {
+    id: 'technovation-girls',
+    title: 'Technovation Girls Global Challenge (2026–2027)',
+    category: 'Girls in STEM',
+    upcoming2027: true,
+    statusLabel: 'REG. CLOSES · MAR 11, 2027',
+    statusColor: '#16a34a',
+    eligibility: 'Girls Ages 8–18 · Teams of 1–5',
+    cost: 'Free',
+    organiser: 'Technovation Global',
+    window: 'Register by Mar 11, 2027 · Submit May 5, 2027',
+    summary:
+      '12-week global tech entrepreneurship programme where girls build real mobile or AI applications addressing local community problems aligned with UN SDGs.',
+    url: 'https://technovationchallenge.org/',
   },
   {
     id: 'atl-marathon',
     title: 'ATL Marathon — National Innovation Challenge',
-    category: 'National',
-    eligibility: 'School Students (ATL & Non-ATL Schools)',
+    category: 'National (India)',
+    upcoming2027: true,
+    statusLabel: 'ANNUAL CYCLE · AIM',
+    statusColor: '#2563eb',
+    eligibility: 'Classes 6–12 · ATL & Non-ATL Schools',
     cost: 'Free',
     organiser: 'Atal Innovation Mission, NITI Aayog',
-    window: 'Annual · Oct–Feb',
-    summary: 'Student squads identify local community problems and ship functional prototypes across themes like climate, health, and education.',
+    window: 'Annual National Cycle · Check AIM / MyGov Portal',
+    summary:
+      'Flagship national innovation challenge where student squads identify local community problems and build working prototypes or MVPs, with top teams earning Student Innovator Internships.',
     url: 'https://aim.gov.in/',
   },
   {
+    id: 'inspire-manak',
+    title: 'INSPIRE Awards — MANAK',
+    category: 'National (India)',
+    upcoming2027: false,
+    statusLabel: 'ANNUAL · SUMMER–FALL',
+    statusColor: '#2563eb',
+    eligibility: 'Classes 6–12 · Ages 10–17 (School-Nominated)',
+    cost: 'Free (₹10,000 DBT prototype grant for selected ideas)',
+    organiser: 'Dept. of Science & Technology (DST) & NIF India',
+    window: 'Annual School Nomination Window',
+    summary:
+      'Original science and societal innovation ideas nominated via school portals for district, state, and national exhibitions with direct prototype support.',
+    url: 'https://inspireawards-dst.gov.in/',
+  },
+  {
     id: 'iris-fair',
-    title: 'IRIS National Science & Innovation Fair',
-    category: 'National',
+    title: 'IRIS National Science & Engineering Fair',
+    category: 'National (India)',
+    upcoming2027: false,
+    statusLabel: 'ANNUAL · ISEF FEEDER',
+    statusColor: '#2563eb',
     eligibility: 'Classes 5–12 · Individual or 2-Student Teams',
     cost: 'Free',
     organiser: 'EXSTEMPLAR Education Linkers Foundation',
-    window: 'Annual · Jul–Oct',
-    summary: 'India’s premier research and engineering fair with progression pathway to the International Science & Engineering Fair (ISEF).',
+    window: 'Annual Research Cycle · Check Official Portal',
+    summary:
+      'India’s official pre-college STEM research competition serving as the national feeder selecting Team India for the Regeneron International Science & Engineering Fair (ISEF).',
     url: 'https://www.irisnationalfair.org/',
   },
   {
-    id: 'technovation',
-    title: 'Technovation Girls Global Challenge',
-    category: 'Girls in STEM',
-    eligibility: 'Girls Ages 8–18 · Teams of 1–5',
+    id: 'sih-junior',
+    title: 'Smart India Hackathon — Junior Edition',
+    category: 'National (India)',
+    upcoming2027: false,
+    statusLabel: 'ANNUAL · NATIONAL',
+    statusColor: '#2563eb',
+    eligibility: 'Classes 6–12 · School Teams',
     cost: 'Free',
-    organiser: 'Technovation Global',
-    window: 'Annual · Oct–Apr',
-    summary: '12-week global technology entrepreneurship programme where girls build real mobile or AI apps addressing UN SDG problems.',
-    url: 'https://technovationchallenge.org/',
+    organiser: 'Ministry of Education Innovation Cell (MIC) & AICTE',
+    window: 'Annual National Hackathon Cycle',
+    summary:
+      'Nationwide hardware and software innovation challenge inviting school teams to design practical prototypes addressing real ministry and civic problem statements.',
+    url: 'https://www.sih.gov.in/',
   },
   {
-    id: 'imagine-cup-jr',
-    title: 'Microsoft Imagine Cup Junior',
-    category: 'Global',
-    eligibility: 'Students Ages 5–18 · Educator-Led Teams',
+    id: 'eureka-junior',
+    title: 'Eureka! Junior — IIT Bombay E-Cell',
+    category: 'National (India)',
+    upcoming2027: false,
+    statusLabel: 'ANNUAL · JUL–DEC',
+    statusColor: '#2563eb',
+    eligibility: 'Classes 6–12 · School Students Across India',
     cost: 'Free',
-    organiser: 'Microsoft Education',
-    window: 'Annual · Jan–May',
-    summary: 'Global AI-for-Good student challenge introducing responsible AI, sustainability, and accessibility concepts.',
-    url: 'https://imaginecup.microsoft.com/',
+    organiser: 'Entrepreneurship Cell (E-Cell), IIT Bombay',
+    window: 'Annual Cycle · Opens Mid-Summer (Finals Dec)',
+    summary:
+      'One of Asia’s largest school business-model and entrepreneurship competitions featuring workshops, mentorship, and an offline national finale at IIT Bombay.',
+    url: 'https://www.ecell.in/eurekajunior/',
+  },
+];
+
+const UPCOMING_TIMELINE = [
+  {
+    date: 'JAN 7, 2027',
+    event: 'Conrad Challenge',
+    action: 'Innovation & Business Plan Due',
+    dot: '#e63926',
+    url: 'https://www.conradchallenge.org/',
+  },
+  {
+    date: 'JAN 14, 2027',
+    event: 'Diamond Challenge',
+    action: 'High School Pitch Submission Closes',
+    dot: '#e63926',
+    url: 'https://diamondchallenge.org/',
+  },
+  {
+    date: 'FEB 21, 2027',
+    event: 'Blue Ocean Pitch',
+    action: 'Virtual Video Pitch Deadline',
+    dot: '#d97706',
+    url: 'https://blueoceancompetition.org/',
+  },
+  {
+    date: 'MAR 11, 2027',
+    event: 'Technovation Girls',
+    action: 'Team Registration Closes (Submit May 5)',
+    dot: '#16a34a',
+    url: 'https://technovationchallenge.org/',
   },
 ];
 
 const CATEGORY_DOTS = {
-  National: '#2563eb',
-  Hackathons: '#e63926',
+  'Upcoming 2027': '#e63926',
+  'National (India)': '#2563eb',
   Global: '#16a34a',
   'Girls in STEM': '#d97706',
 };
@@ -84,7 +192,11 @@ export default function OpportunityBoard({ onOpenModal }) {
   const [filter, setFilter] = useState('All');
 
   const visible =
-    filter === 'All' ? OPPORTUNITIES : OPPORTUNITIES.filter((item) => item.category === filter);
+    filter === 'All'
+      ? OPPORTUNITIES
+      : filter === 'Upcoming 2027'
+      ? OPPORTUNITIES.filter((item) => item.upcoming2027)
+      : OPPORTUNITIES.filter((item) => item.category === filter);
 
   return (
     <section
@@ -98,7 +210,7 @@ export default function OpportunityBoard({ onOpenModal }) {
     >
       <div className="max-w-[1360px] mx-auto px-5 md:px-10">
         {/* Header Row */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
           <div className="max-w-2xl">
             <div
               className="font-mono text-[10px] uppercase tracking-[0.24em] mb-3"
@@ -107,15 +219,15 @@ export default function OpportunityBoard({ onOpenModal }) {
               SECTION 7H · CURATED OPPORTUNITY NOTICEBOARD
             </div>
             <h2 className="font-serif text-4xl sm:text-5xl md:text-[62px] leading-[1.02] tracking-[-0.025em]">
-              Verified pathways beyond campus walls.
+              Verified pathways &amp; upcoming real events.
             </h2>
             <p
               className="mt-4 text-sm sm:text-base leading-relaxed"
               style={{ color: 'var(--text-muted-dark)' }}
             >
-              Opportunity shouldn’t depend on who you know. Every listing displays clear
-              eligibility, organiser, cost, and official source — helping ORIGIN Club teams take
-              tested projects further.
+              Opportunity shouldn’t depend on who you know. Every listing cites verified
+              eligibility, organiser, cost, and the official portal so ORIGIN Club squads can
+              prepare for real national and global deadlines.
             </p>
           </div>
 
@@ -149,6 +261,52 @@ export default function OpportunityBoard({ onOpenModal }) {
           </div>
         </div>
 
+        {/* Verified Upcoming Early-2027 Deadlines Strip */}
+        <div
+          className="mb-10 border p-5 sm:p-6"
+          style={{
+            borderColor: 'var(--border-dark)',
+            backgroundColor: 'rgba(255,255,255,0.02)',
+          }}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-white/85">
+              <Calendar className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
+              <span>VERIFIED UPCOMING DEADLINES · EARLY 2027 CYCLE</span>
+            </div>
+            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/45">
+              ALWAYS CONFIRM EXACT CUT-OFF TIMES ON OFFICIAL PORTALS
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {UPCOMING_TIMELINE.map((ev) => (
+              <a
+                key={ev.event}
+                href={ev.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3.5 border border-white/10 hover:border-white/35 bg-[#0b0b0b] transition-colors group"
+              >
+                <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] mb-1.5">
+                  <span className="inline-flex items-center gap-1.5 text-white/90">
+                    <span
+                      className="w-1.5 h-1.5 rounded-full"
+                      style={{ backgroundColor: ev.dot }}
+                    />
+                    <span>{ev.date}</span>
+                  </span>
+                  <ArrowUpRight className="w-3 h-3 text-white/40 group-hover:text-white transition-colors" />
+                </div>
+                <div className="font-sans font-semibold text-sm text-white group-hover:underline">
+                  {ev.event}
+                </div>
+                <div className="text-[11px] text-white/60 mt-0.5">{ev.action}</div>
+              </a>
+            ))}
+          </div>
+        </div>
+
         {/* Filterable Opportunity Cards Grid */}
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           <AnimatePresence mode="popLayout">
@@ -171,11 +329,11 @@ export default function OpportunityBoard({ onOpenModal }) {
                     <span className="inline-flex items-center gap-1.5 text-white/85">
                       <span
                         className="w-1.5 h-1.5 rounded-full"
-                        style={{ backgroundColor: CATEGORY_DOTS[opp.category] || '#e63926' }}
+                        style={{ backgroundColor: opp.statusColor }}
                       />
-                      <span>{opp.category}</span>
+                      <span>{opp.statusLabel}</span>
                     </span>
-                    <span className="text-white/50">{opp.window}</span>
+                    <span className="text-white/45">{opp.category}</span>
                   </div>
 
                   <h3 className="font-sans font-semibold text-lg sm:text-xl leading-snug mb-2.5 text-white">
@@ -206,6 +364,12 @@ export default function OpportunityBoard({ onOpenModal }) {
                   </div>
                   <div className="text-[11px]">
                     <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/45">
+                      Timeline:{' '}
+                    </span>
+                    <span className="text-white/80">{opp.window}</span>
+                  </div>
+                  <div className="text-[11px]">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/45">
                       Organiser:{' '}
                     </span>
                     <span className="text-white/75">{opp.organiser}</span>
@@ -218,7 +382,7 @@ export default function OpportunityBoard({ onOpenModal }) {
                     className="mt-2 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white group-hover:underline"
                     style={{ color: 'var(--accent)' }}
                   >
-                    <span>Official Source</span>
+                    <span>Official Portal</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 </div>

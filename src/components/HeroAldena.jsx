@@ -270,21 +270,21 @@ export default function HeroAldena({ theme, onOpenModal }) {
       id="top"
       className="relative h-screen min-h-[620px] w-full overflow-hidden flex flex-col justify-between text-white film-grain bg-[#060606]"
     >
-      {/* Minimal Monochrome Black & White Hero Backdrop */}
+      {/* Minimal Monochrome Black & White Architectural Studio Backdrop (Zero AI Faces) */}
       <div className="absolute inset-0">
         <motion.img
-          initial={{ scale: 1.07 }}
+          initial={{ scale: 1.05 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-          src="/images/hero-builders.png"
-          alt="ORIGIN Youth Entrepreneurship & Innovation Network"
-          className="w-full h-full object-cover object-center grayscale contrast-[1.12] brightness-[0.42]"
+          src="/images/hero-architectural.png"
+          alt="ORIGIN Youth Entrepreneurship & Innovation Network architectural coordinate canvas"
+          className="w-full h-full object-cover object-center opacity-95"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(6,6,6,0.55) 0%, rgba(6,6,6,0.28) 45%, rgba(6,6,6,0.88) 100%)',
+              'linear-gradient(180deg, rgba(6,6,6,0.45) 0%, rgba(6,6,6,0.18) 45%, rgba(6,6,6,0.82) 100%)',
           }}
         />
       </div>

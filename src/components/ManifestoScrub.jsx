@@ -49,11 +49,11 @@ export default function ManifestoScrub({ onOpenModal }) {
             style={{ borderColor: 'var(--border-dark)' }}
           >
             <img
-              src="/images/hero-builders.png"
-              alt="ORIGIN student founders building together"
-              className="w-full h-full object-cover grayscale contrast-[1.12]"
+              src="/images/pathway-blueprint.png"
+              alt="ORIGIN 8-Stage Youth Innovation Pathway Architectural Blueprint"
+              className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25" />
             <div className="absolute inset-0 flex items-center justify-center">
               <OriginWordmark className="h-9 text-xl drop-shadow-lg" color="#ffffff" />
             </div>

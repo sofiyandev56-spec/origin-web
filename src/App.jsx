@@ -14,9 +14,11 @@ import StackingGovernance from './components/StackingGovernance';
 import JoinAndFaq from './components/JoinAndFaq';
 import ClosingCtaFooter from './components/ClosingCtaFooter';
 import RegistrationModal from './components/RegistrationModal';
+import PrivacyNoticeModal from './components/PrivacyNoticeModal';
 
 export default function App() {
   const [modalState, setModalState] = useState({ open: false, tab: 'school' });
+  const [privacyOpen, setPrivacyOpen] = useState(false);
 
   // Lock ORIGIN's signature Atelier Noir identity (Pitch Ink + Gallery Bone + Origin Vermilion)
   useEffect(() => {
@@ -83,13 +85,22 @@ export default function App() {
         <JoinAndFaq onOpenModal={openModal} />
 
         {/* 10. Converging Split-Text Closing CTA + Document Control Footer */}
-        <ClosingCtaFooter onOpenModal={openModal} />
+        <ClosingCtaFooter
+          onOpenModal={openModal}
+          onOpenPrivacy={() => setPrivacyOpen(true)}
+        />
       </main>
 
       <RegistrationModal
         isOpen={modalState.open}
         initialTab={modalState.tab}
         onClose={closeModal}
+        onOpenPrivacy={() => setPrivacyOpen(true)}
+      />
+
+      <PrivacyNoticeModal
+        isOpen={privacyOpen}
+        onClose={() => setPrivacyOpen(false)}
       />
     </div>
   );
