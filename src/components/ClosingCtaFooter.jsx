@@ -1,7 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { ArrowUpRight, Mail, ShieldCheck, FileDown } from 'lucide-react';
-import { RollButton } from './Navbar';
 import { OriginWordmark } from './OriginLogo';
 import { SITE_CONFIG } from '../config/siteConfig';
 
@@ -17,7 +16,6 @@ import { SITE_CONFIG } from '../config/siteConfig';
 // =========================================================================
 function BlockbusterOriginFooterMark() {
   const stageRef = useRef(null);
-  const [replayKey, setReplayKey] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
@@ -88,30 +86,8 @@ function BlockbusterOriginFooterMark() {
   return (
     <div
       ref={stageRef}
-      key={replayKey}
-      className="relative w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-24 pb-10 select-none"
+      className="relative w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-20 pb-8 select-none"
     >
-      {/* Subtle Architectural Cue Above Giant Finale */}
-      <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.22em] text-black/40 mb-2">
-        <span>ORIGIN · FINAL MARK</span>
-        <button
-          type="button"
-          onClick={() => {
-            window.scrollTo({
-              top: document.body.scrollHeight - window.innerHeight * 1.45,
-              behavior: 'smooth',
-            });
-            setTimeout(() => {
-              window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-            }, 420);
-            setReplayKey((k) => k + 1);
-          }}
-          className="hover:text-black transition-colors cursor-pointer"
-        >
-          ↻ REPLAY CUT
-        </button>
-      </div>
-
       {/* Blockbuster Responsive Full-Width SVG Wordmark */}
       <div className="relative w-full overflow-visible">
         <svg
@@ -253,90 +229,16 @@ function BlockbusterOriginFooterMark() {
 
 export default function ClosingCtaFooter({ onOpenModal, onOpenPrivacy }) {
   const activeSocials = SITE_CONFIG.socials.filter((s) => Boolean(s.url && s.url.trim()));
-  const ctaRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ctaRef,
-    offset: ['start end', 'center center'],
-  });
-
-  const leftX = useTransform(scrollYProgress, [0, 1], ['-34%', '0%']);
-  const rightX = useTransform(scrollYProgress, [0, 1], ['34%', '0%']);
-  const imgScale = useTransform(scrollYProgress, [0, 1], [0.86, 1]);
 
   return (
-    <>
-      {/* Converging Split-Text Closing Banner */}
-      <section
-        ref={ctaRef}
-        className="relative py-28 md:py-36 overflow-hidden theme-transition"
-        style={{
-          backgroundColor: 'var(--bg-dark)',
-          color: 'var(--text-on-dark)',
-        }}
-      >
-        <div className="max-w-[1380px] mx-auto px-5 md:px-10 mb-12 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] opacity-55">
-          <span>PILOT PLANNING · DEC 2026</span>
-          <span>YOUTH ENTREPRENEURSHIP & INNOVATION NETWORK</span>
-        </div>
-
-        <div className="relative max-w-[1440px] mx-auto px-5 md:px-10 flex items-center justify-center min-h-[360px] md:min-h-[460px]">
-          <motion.div
-            style={{ scale: imgScale }}
-            className="relative w-[260px] sm:w-[340px] md:w-[390px] aspect-[4/4.3] overflow-hidden shadow-2xl border border-white/15 bg-black"
-          >
-            <img
-              src="/images/delhi-pilot.png"
-              alt="ORIGIN School Pilot"
-              className="w-full h-full object-cover grayscale contrast-[1.1]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-          </motion.div>
-
-          <div className="pointer-events-none absolute inset-0 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-10 md:gap-14 px-4">
-            <motion.span
-              style={{ x: leftX }}
-              className="font-serif text-6xl sm:text-7xl md:text-[112px] leading-none text-white drop-shadow-[0_14px_32px_rgba(0,0,0,0.85)] whitespace-nowrap"
-            >
-              Real Work
-            </motion.span>
-            <motion.span
-              style={{ x: rightX }}
-              className="font-serif text-6xl sm:text-7xl md:text-[112px] leading-none text-white drop-shadow-[0_14px_32px_rgba(0,0,0,0.85)] whitespace-nowrap"
-            >
-              Starts Here
-            </motion.span>
-          </div>
-        </div>
-
-        <div className="max-w-[1380px] mx-auto px-5 md:px-10 mt-14 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-55">
-            FIRST 90-DAY SCHOOL PILOT · 13 WEEKS
-          </div>
-
-          <RollButton
-            onClick={() => onOpenModal('school')}
-            className="px-6 py-3 bg-white text-black font-mono text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap hover:bg-white/90 transition-colors"
-            icon={<ArrowUpRight className="w-3.5 h-3.5 shrink-0" />}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#e63926] mr-1" />
-            Start an ORIGIN Club
-          </RollButton>
-
-          <div className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-55">
-            BEGIN SMALL · LEARN RIGOROUSLY
-          </div>
-        </div>
-      </section>
-
-      {/* Pure White Editorial Footer + Blockbuster Dot-Drop & Diagonal O-Slash Finale */}
-      <footer
-        className="relative pt-20 pb-16 overflow-hidden theme-transition border-t"
-        style={{
-          backgroundColor: 'var(--bg-light)',
-          color: 'var(--text-on-light)',
-          borderColor: 'var(--border-light)',
-        }}
-      >
+    <footer
+      className="relative pt-20 pb-14 overflow-hidden theme-transition border-t"
+      style={{
+        backgroundColor: 'var(--bg-light)',
+        color: 'var(--text-on-light)',
+        borderColor: 'var(--border-light)',
+      }}
+    >
         <div className="max-w-[1380px] mx-auto px-5 md:px-10 grid grid-cols-1 md:grid-cols-12 gap-12 mb-6">
           <div className="md:col-span-5 space-y-4">
             <OriginWordmark className="h-7 text-lg" color="var(--text-on-light)" />
@@ -439,6 +341,5 @@ export default function ClosingCtaFooter({ onOpenModal, onOpenPrivacy }) {
         {/* BLOCKBUSTER SCROLL-DRIVEN DOT-DROP & DIAGONAL O-SLASH FINALE */}
         <BlockbusterOriginFooterMark />
       </footer>
-    </>
   );
 }

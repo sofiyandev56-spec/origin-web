@@ -1,35 +1,11 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence, useScroll } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { BUILDER_CYCLE } from '../data/originData';
-
-// Subtle Web Audio API studio chime (zero external audio files needed — Corso signature!)
-function playSubtleChime(stepIndex) {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    const freqs = [261.6, 293.7, 329.6, 349.2, 392.0, 440.0, 493.9, 523.3];
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freqs[stepIndex % freqs.length], ctx.currentTime);
-    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.035, ctx.currentTime + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.24);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.26);
-  } catch {
-    // Ignore audio context restrictions
-  }
-}
 
 export default function CorsoSpotlight({ onOpenModal }) {
   const containerRef = useRef(null);
   const [activeIdx, setActiveIdx] = useState(0);
-  const [soundOn, setSoundOn] = useState(false);
   const [monographStage, setMonographStage] = useState(null);
   const prevIdxRef = useRef(0);
 
@@ -47,26 +23,21 @@ export default function CorsoSpotlight({ onOpenModal }) {
       if (idx !== prevIdxRef.current) {
         prevIdxRef.current = idx;
         setActiveIdx(idx);
-        if (soundOn) playSubtleChime(idx);
       }
     });
     return () => unsubscribe();
-  }, [scrollYProgress, soundOn]);
+  }, [scrollYProgress]);
 
-  const handleSelectStage = useCallback(
-    (idx, openSheet = false) => {
-      setActiveIdx(idx);
-      prevIdxRef.current = idx;
-      if (soundOn) playSubtleChime(idx);
-      if (openSheet) setMonographStage(BUILDER_CYCLE[idx]);
-    },
-    [soundOn]
-  );
+  const handleSelectStage = useCallback((idx, openSheet = false) => {
+    setActiveIdx(idx);
+    prevIdxRef.current = idx;
+    if (openSheet) setMonographStage(BUILDER_CYCLE[idx]);
+  }, []);
 
   const current = BUILDER_CYCLE[activeIdx];
 
   return (
-    <section id="cycle" ref={containerRef} className="relative scroll-mt-16 h-[340vh] bg-black text-white">
+    <section id="cycle" ref={containerRef} className="relative scroll-mt-16 h-[310vh] bg-black text-white">
       {/* Sticky Full-Viewport Corso Gallery Stage */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center">
         {/* Cross-Fading Full-Bleed Film Photography */}
@@ -150,7 +121,6 @@ export default function CorsoSpotlight({ onOpenModal }) {
                     <motion.button
                       key={stage.id}
                       type="button"
-                      data-cursor={isActive ? 'explore' : 'pointer'}
                       onClick={() => handleSelectStage(idx, isActive)}
                       animate={{ y: yOffset, opacity, scale }}
                       transition={{ type: 'spring', stiffness: 225, damping: 28 }}
@@ -182,20 +152,11 @@ export default function CorsoSpotlight({ onOpenModal }) {
           </div>
         </div>
 
-        {/* Bottom-Left Corso Ambient Sound Toggle + Thin Progress Rail */}
-        <div className="absolute bottom-20 left-5 right-5 md:left-10 md:right-10 z-20 flex items-center justify-between gap-6">
-          <button
-            type="button"
-            onClick={() => {
-              const next = !soundOn;
-              setSoundOn(next);
-              if (next) playSubtleChime(activeIdx);
-            }}
-            className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/75 hover:text-white transition-colors shrink-0 whitespace-nowrap"
-          >
-            {soundOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-            <span>{soundOn ? 'Sound On' : 'Enable Sound'}</span>
-          </button>
+        {/* Bottom Stage Indicator & Thin Progress Rail */}
+        <div className="absolute bottom-14 left-5 right-5 md:left-10 md:right-10 z-20 flex items-center justify-between gap-6">
+          <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/60 shrink-0 whitespace-nowrap">
+            {current.num} / 08 · {current.title}
+          </div>
 
           <div className="flex-1 max-w-md flex items-center gap-1.5">
             {BUILDER_CYCLE.map((stage, idx) => (
@@ -306,7 +267,7 @@ export default function CorsoSpotlight({ onOpenModal }) {
                   </div>
                   <div className="p-8 sm:p-10 bg-[#141312] text-[#F3EFEA] flex flex-col justify-between">
                     <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/50">
-                      E-CELL DELIVERABLE STANDARD
+                      ORIGIN CLUB DELIVERABLE STANDARD
                     </div>
                     <div className="my-6">
                       <div className="font-serif text-3xl sm:text-4xl leading-snug mb-3">

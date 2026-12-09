@@ -138,7 +138,7 @@ export default function OriginGenesis() {
     <section
       id="story"
       ref={trackRef}
-      className="relative h-[290vh] bg-white text-[#0A0A0A] border-t border-black/10"
+      className="relative h-[255vh] bg-white text-[#0A0A0A] border-t border-black/10"
     >
       {/* Sticky Full-Viewport Architectural Blueprint Stage */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
@@ -339,7 +339,7 @@ export default function OriginGenesis() {
             <OriginMark className="w-3.5 h-3.5" color="#11100F" />
             <span>ORIGIN ARCHITECTURE</span>
           </span>
-          <span>SECTION 01–18 · INSTITUTIONAL PACKAGE</span>
+          <span>FIRST 90-DAY PILOT ARCHITECTURE</span>
         </div>
       </div>
     </section>

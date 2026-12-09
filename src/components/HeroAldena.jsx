@@ -253,7 +253,7 @@ function ParticleOriginLogo() {
   );
 }
 
-export default function HeroAldena({ theme, onOpenModal }) {
+export default function HeroAldena({ onOpenModal }) {
   const [tickIdx, setTickIdx] = useState(0);
 
   useEffect(() => {

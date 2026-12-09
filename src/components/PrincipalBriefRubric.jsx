@@ -103,7 +103,7 @@ export default function PrincipalBriefRubric({ onOpenModal }) {
               className="font-mono text-[10px] uppercase tracking-[0.24em] mb-3"
               style={{ color: 'var(--accent)' }}
             >
-              BUILT FOR PRINCIPALS & EDUCATORS · SECTIONS 19 & APPENDIX B
+              FOR PRINCIPALS & EDUCATORS · PILOT OVERVIEW & RUBRIC
             </div>
             <h2 className="font-serif text-4xl sm:text-5xl md:text-[62px] leading-[1.02] tracking-[-0.025em]">
               Zero hype. Complete institutional clarity.
@@ -321,7 +321,7 @@ export default function PrincipalBriefRubric({ onOpenModal }) {
                   >
                     <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
                       <span style={{ color: 'var(--accent)' }}>
-                        APPENDIX B · CRITERION {currentCriterion.num} / 08
+                        REVIEW STANDARD · CRITERION {currentCriterion.num} / 08
                       </span>
                       <span className="text-white/50">WRITTEN FEEDBACK STANDARD</span>
                     </div>

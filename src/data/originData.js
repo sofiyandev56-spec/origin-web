@@ -1,31 +1,4 @@
-export const THEMES = [
-  {
-    id: 'atelier-noir',
-    num: '01',
-    label: 'Atelier Noir',
-    swatch: '#080808',
-    accent: '#D94826',
-    desc: 'Pitch Ink · Gallery Bone · Origin Vermilion',
-  },
-  {
-    id: 'solar-chrome',
-    num: '02',
-    label: 'Solar Chrome',
-    swatch: '#030303',
-    accent: '#D4FF00',
-    desc: 'Pure Pitch · Swiss Paper · Acid Chartreuse',
-  },
-  {
-    id: 'corso-film',
-    num: '03',
-    label: 'Corso Film',
-    swatch: '#EFECE6',
-    accent: '#2F5241',
-    desc: 'Warm Alabaster · Deep Espresso · Moss',
-  },
-];
-
-// 6 Core Pillars for the Spector 2x3 Expanding Hover Photo Grid (aligned with ORIGIN Dec 2026 Package)
+// 6 Core Pillars for the 2x3 Expanding Hover Grid (aligned with ORIGIN Dec 2026 Package)
 export const HERO_CARDS = [
   {
     id: 'clubs',
@@ -297,55 +270,7 @@ export const BUILDER_CYCLE = [
   },
 ];
 
-export const MARQUEE_SHOWCASES = [
-  {
-    id: 'origin-club',
-    marquee: 'ORIGIN CLUBS   ·   SCHOOL-TO-NETWORK   ·   ',
-    label: 'SECTION 06 · CAMPUS UNIT',
-    year: '10–15 STUDENTS',
-    title: 'The ORIGIN Club Model',
-    subtitle:
-      'Established only with school permission under a named Faculty Coordinator. Founding cohorts of 10–15 students collaborate in 3–5 person project squads with functional roles—not status hierarchies.',
-    image: '/images/ecell-workshop.png',
-    stats: [
-      { k: 'Founding Cohort', v: '10–15 Students · 3–5 / Squad' },
-      { k: 'Schedule', v: '1 Session Every 1–2 Weeks' },
-      { k: 'Oversight', v: 'Named Faculty Coordinator' },
-    ],
-  },
-  {
-    id: 'school-engagement',
-    marquee: 'INSTITUTIONAL RESPECT   ·   MODEST RESOURCES   ·   ',
-    label: 'SECTION 19 · FOR SCHOOLS',
-    year: 'ZERO HYPE',
-    title: 'What ORIGIN Asks — And Provides',
-    subtitle:
-      'Schools provide a faculty point of contact, approved space, timetable alignment, and safeguarding guidance. ORIGIN provides the club framework, challenge briefs, project templates, review rubrics, and pilot evaluation report.',
-    image: '/images/prestartup-fund.png',
-    stats: [
-      { k: 'Equipment', v: 'Classrooms & Low-Cost Tools' },
-      { k: 'Authority', v: 'School Policies Take Precedence' },
-      { k: 'Commitment', v: 'No Unverified Funding Claims' },
-    ],
-  },
-  {
-    id: 'expansion-phases',
-    marquee: 'VALIDATE   ·   STANDARDISE   ·   NETWORK   ·   SCALE   ·   ',
-    label: 'SECTION 18 · 5-PHASE STRATEGY',
-    year: 'EVIDENCE-GATED',
-    title: 'Five-Phase Responsible Growth',
-    subtitle:
-      'Phase 1: Validate in willing pilot schools → Phase 2: Standardise handbooks & rubrics → Phase 3: Build the Inter-School Network → Phase 4: Opportunity Pathways → Phase 5: Responsible Regional Scale.',
-    image: '/images/delhi-pilot.png',
-    stats: [
-      { k: 'Phase 1–2', v: 'Validate Pilot & Standardise' },
-      { k: 'Phase 3–4', v: 'Inter-School & Opportunities' },
-      { k: 'Phase 5', v: 'Scale Only on Documented Proof' },
-    ],
-  },
-];
-
-// Official First 90-Day Pilot Design (Section 10, Page 8 — Exact Weeks 1–13 Table!)
+// Official First 90-Day Pilot Design (Weeks 1–13)
 export const SPRINT_PHASES = [
   {
     num: '001',
@@ -395,93 +320,6 @@ export const SPRINT_PHASES = [
     duration: 'WEEK 13',
     desc: 'Host an internal showcase and rubric-based review, compile the full pilot evaluation report with school feedback, and jointly decide to continue, revise, or pause.',
     deliverable: 'Student project portfolios, pilot evaluation & next-phase plan',
-  },
-];
-
-// Official 7 Pilot Functions + 8 Project Review Rubric Criteria (Section 17 & Appendix B)
-export const NINE_DEPARTMENTS = [
-  'Problem → Idea → Build → Test',
-  'Pitch → Connect → Opportunity → Venture',
-  'Founder & CEO',
-  'Programme Operations',
-  'School Relations',
-  'Project & Challenge Design',
-  'Technology & Digital Systems',
-  'Communications & Creative',
-  'Mentor & Opportunity Coordination',
-];
-
-export const STACKING_CARDS = [
-  {
-    id: 'governance',
-    index: '01 / OPERATING MODEL & DECISION RIGHTS',
-    title: 'Clear Boundaries. Schools Keep Authority.',
-    quote:
-      'ORIGIN supports schools rather than replacing their authority. School policies take precedence on campus, and student leaders coordinate peers strictly under adult supervision.',
-    author: 'ORIGIN Governance Model',
-    role: 'Section 8 & 17 — Proposed Pilot Responsibilities',
-    monogram: 'O',
-    tag: 'DECISION RIGHTS MATRIX',
-    items: [
-      {
-        label: 'Participating School',
-        role: 'Controls student selection, campus access, faculty coordination, safeguarding & parent consent.',
-      },
-      {
-        label: 'ORIGIN Central Team',
-        role: 'Maintains framework, challenge briefs, templates, rubric standards & verified opportunity listings.',
-      },
-      {
-        label: 'Student Squads',
-        role: 'Own project direction and builds within school-approved boundaries—never signing contracts or holding money.',
-      },
-    ],
-  },
-  {
-    id: 'rubric',
-    index: '02 / MEASUREMENT & REVIEW RUBRIC',
-    title: 'Evidence Over Vanity Reach. 8 Review Criteria.',
-    quote:
-      'Participation counts and certificates never prove students built or learned anything. Every review gives written feedback and a next-step path—never using a score as a proxy for a student’s worth.',
-    author: 'Appendix B — Review Standard',
-    role: 'Section 11 — Meaningful Progression Indicators',
-    monogram: '08',
-    tag: '8 PROJECT REVIEW CRITERIA',
-    departments: [
-      'Problem Definition',
-      'User Understanding',
-      'Solution Relevance',
-      'Feasibility',
-      'Prototype & Evidence',
-      'Iteration Quality',
-      'Ethics & Safety',
-      'Clear Communication',
-    ],
-  },
-  {
-    id: 'safeguarding',
-    index: '03 / SAFEGUARDING, ETHICS & STUDENT IP',
-    title: 'Minor-Safe Operations. 100% Student Ownership.',
-    quote:
-      'Safeguarding is a core operating requirement, not a policy appendix. Students retain ownership of their original ideas, prototypes, code, and designs—with zero pressure to disclose confidential details publicly.',
-    author: 'Sections 9 & 15 — Protection Charter',
-    role: 'Safeguarding, Privacy & Intellectual Property',
-    monogram: 'IP',
-    tag: 'CORE PROTECTION STANDARD',
-    items: [
-      {
-        label: 'Safe Supervision',
-        role: 'Written school approval, named faculty contact, parent consent & zero private 1-on-1 adult-minor DMs.',
-      },
-      {
-        label: 'Risk & Privacy Controls',
-        role: 'Project risk screening before testing, minimum data collection, restricted access & clear incident escalation.',
-      },
-      {
-        label: 'Zero Overpromising',
-        role: 'No unconfirmed partnerships, no informal fee collection, and no guaranteed funding or competition promises.',
-      },
-    ],
   },
 ];
 

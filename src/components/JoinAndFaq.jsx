@@ -32,7 +32,6 @@ export default function JoinAndFaq({ onOpenModal }) {
           {JOIN_TRACKS.map((track) => (
             <article
               key={track.id}
-              data-cursor="lens"
               onClick={() => onOpenModal(track.id)}
               className="group cursor-pointer flex flex-col"
             >
@@ -85,8 +84,8 @@ export default function JoinAndFaq({ onOpenModal }) {
               Honest answers before you commit.
             </h3>
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted-light)' }}>
-              Directly from Section 20 of ORIGIN’s Institutional Package — distinguishing working
-              pilot proposals from confirmed outcomes.
+              Clear, transparent answers distinguishing our working pilot proposal from confirmed
+              outcomes — zero hype, zero hidden commitments.
             </p>
           </div>
 

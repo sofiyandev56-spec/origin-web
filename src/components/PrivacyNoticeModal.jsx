@@ -30,7 +30,7 @@ export default function PrivacyNoticeModal({ isOpen, onClose }) {
                   className="font-mono text-[10px] uppercase tracking-[0.22em] mb-1"
                   style={{ color: 'var(--accent)' }}
                 >
-                  SECTION 09 · SAFEGUARDING & PRIVACY CHARTER
+                  SAFEGUARDING &amp; PRIVACY CHARTER
                 </div>
                 <h3 className="font-serif text-3xl text-white">
                   Data, Privacy & Minor Safeguarding Notice

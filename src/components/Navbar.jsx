@@ -53,7 +53,7 @@ const MEGA_ITEMS = [
   {
     icon: Sparkles,
     title: 'The Origin Story',
-    desc: 'Coordinate (0, 0) scroll choreography & 5-phase strategy',
+    desc: 'Coordinate (0, 0) network overview & 5-phase growth strategy',
     href: '#story',
   },
   {
@@ -65,25 +65,25 @@ const MEGA_ITEMS = [
   {
     icon: Layers,
     title: 'Selected Pillars',
-    desc: 'Clubs, sprints, network & safeguarding archive',
+    desc: 'ORIGIN Clubs, sprints, continuity network & 100% student IP',
     href: '#models',
   },
   {
     icon: Award,
-    title: 'For Principals & Rubric',
-    desc: 'What schools give vs. get + Appendix B 8-point rubric',
+    title: 'For Schools & Rubric',
+    desc: '2-page Principal PDF, school fit & 8-criterion review rubric',
     href: '#schools',
   },
   {
     icon: Calendar,
     title: 'First 90-Day Pilot',
-    desc: 'Weeks 1–13 validation schedule & deliverables',
+    desc: 'Weeks 1–13 validation schedule & concrete deliverables',
     href: '#sprint',
   },
   {
     icon: ShieldCheck,
-    title: 'Opportunity Board & FAQ',
-    desc: 'Verified student competitions & transparency charter',
+    title: 'Opportunity Board & Events',
+    desc: 'Verified national & global student competitions for 2027',
     href: '#opportunities',
   },
 ];
@@ -259,8 +259,8 @@ export default function Navbar({ onOpenModal }) {
         </AnimatePresence>
       </header>
 
-      {/* Compact Aldena Bottom-Center Menu Square */}
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50">
+      {/* Mobile-Only Compact Bottom-Center Menu Square (Hidden on Desktop) */}
+      <div className="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50">
         <AnimatePresence>
           {drawerOpen && (
             <motion.div

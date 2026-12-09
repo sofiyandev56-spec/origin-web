@@ -84,7 +84,6 @@ export default function HeroGobo({ onOpenModal }) {
           return (
             <div
               key={card.id}
-              data-cursor="open"
               onMouseEnter={() => setHoveredId(card.id)}
               onClick={() => setSelectedCard(card)}
               className="relative overflow-hidden rounded-[12px] cursor-pointer group bg-black transition-[flex-grow,height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] min-h-[260px]"
@@ -153,7 +152,7 @@ export default function HeroGobo({ onOpenModal }) {
                   {card.title}
                 </h3>
                 <div className="mt-1 font-sans text-xs sm:text-sm text-white/75 tracking-wide">
-                  {card.tag} · Origin Studio
+                  {card.tag} · ORIGIN Network
                 </div>
               </div>
             </div>

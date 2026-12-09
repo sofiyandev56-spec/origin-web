@@ -216,7 +216,7 @@ export default function OpportunityBoard({ onOpenModal }) {
               className="font-mono text-[10px] uppercase tracking-[0.24em] mb-3"
               style={{ color: 'var(--accent)' }}
             >
-              SECTION 7H · CURATED OPPORTUNITY NOTICEBOARD
+              CURATED OPPORTUNITY NOTICEBOARD · REAL 2027 EVENTS
             </div>
             <h2 className="font-serif text-4xl sm:text-5xl md:text-[62px] leading-[1.02] tracking-[-0.025em]">
               Verified pathways &amp; upcoming real events.
