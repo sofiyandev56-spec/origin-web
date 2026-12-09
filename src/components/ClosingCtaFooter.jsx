@@ -7,11 +7,12 @@ import { OriginWordmark } from './OriginLogo';
 // =========================================================================
 // BLOCKBUSTER FOOTER FINALE:
 // As you scroll to the bottom of the page:
-// 1. A sharp vermilion spark dot drops from the top onto the giant uncut "O"
-// 2. Impact ripple bursts at the contact point
-// 3. The dot transforms into ORIGIN's diagonal blade, slicing cleanly through
+// 1. A crisp red dot resting on top of the "I" launches upward in a clean
+//    parabolic arc over the "R" straight onto the top-right edge of "O"
+// 2. Impact ripple bursts at the strike point
+// 3. The dot ignites into ORIGIN's diagonal blade, slicing cleanly through
 //    the giant "O" from top-right to bottom-left while the two arcs recoil apart
-// 4. "R I G I N" illuminates sequentially into bold black lock-up!
+// 4. "R I G I N" illuminates sequentially into stark pitch-black lock-up!
 // =========================================================================
 function BlockbusterOriginFooterMark() {
   const stageRef = useRef(null);
@@ -22,54 +23,62 @@ function BlockbusterOriginFooterMark() {
     offset: ['start 0.95', 'end end'],
   });
 
-  // Smooth spring-damped progress so the drop + slash feels weighty & cinematic
-  const p = useSpring(scrollYProgress, { stiffness: 130, damping: 24, mass: 0.6 });
+  // Smooth spring-damped progress so the arc flight + slash feels weighty & cinematic
+  const p = useSpring(scrollYProgress, { stiffness: 125, damping: 24, mass: 0.65 });
 
-  // BEAT 1 (0.05 -> 0.46): Red spark dot drops from top (y = -115) straight onto top-right of O (x = 186, y = 44)
-  const dotY = useTransform(p, [0.04, 0.46], [-110, 44]);
-  const dotScale = useTransform(p, [0.04, 0.38, 0.46, 0.56], [0.7, 1.15, 1.45, 0]);
-  const dotOpacity = useTransform(p, [0.02, 0.1, 0.48, 0.56], [0, 1, 1, 0]);
-  const trailHeight = useTransform(p, [0.05, 0.32, 0.46], [0, 74, 0]);
-  const trailOpacity = useTransform(p, [0.05, 0.25, 0.46], [0, 0.75, 0]);
+  // Normalized flight parameter t in [0, 1] as dot arcs from above the "I" (546, 16) -> over "R" -> into "O" (186, 44)
+  const flightT = useTransform(p, [0.06, 0.48], [0, 1]);
 
-  // BEAT 2 (0.45 -> 0.62): Impact shockwave ring at (186, 44)
-  const rippleScale = useTransform(p, [0.44, 0.62], [0.2, 2.8]);
-  const rippleOpacity = useTransform(p, [0.44, 0.49, 0.64], [0, 0.9, 0]);
+  // Exact Quadratic Bezier trajectory: P0=(546,16), P1=(366,-155), P2=(186,44)
+  const dotX = useTransform(flightT, (t) => {
+    const u = 1 - t;
+    return u * u * 546 + 2 * u * t * 366 + t * t * 186;
+  });
+  const dotY = useTransform(flightT, (t) => {
+    const u = 1 - t;
+    return u * u * 16 + 2 * u * t * -155 + t * t * 44;
+  });
 
-  // BEAT 3 (0.46 -> 0.80): Diagonal razor blade slices from top-right (196, 34) to bottom-left (34, 196)
-  // Animated cleanly via clipPath / pathLength on the diagonal cut channel + tapered blade
-  const slashProgress = useTransform(p, [0.46, 0.8], [0, 1]);
+  const dotScale = useTransform(p, [0.0, 0.08, 0.28, 0.47, 0.56], [1, 1.15, 1.3, 1.5, 0]);
+  const dotOpacity = useTransform(p, [0.0, 0.05, 0.48, 0.56], [0.95, 1, 1, 0]);
+  const arcTrailOpacity = useTransform(p, [0.06, 0.16, 0.52, 0.68], [0, 0.6, 0.55, 0]);
+
+  // Subtle highlight on the first "I" right as the dot sits on it & launches off
+  const i1LaunchOpacity = useTransform(p, [0.0, 0.12, 0.7, 0.84], [0.35, 0.55, 0.25, 1]);
+
+  // BEAT 2 (0.46 -> 0.64): Impact shockwave ring at (186, 44)
+  const rippleScale = useTransform(p, [0.46, 0.64], [0.2, 2.9]);
+  const rippleOpacity = useTransform(p, [0.46, 0.51, 0.66], [0, 0.92, 0]);
+
+  // BEAT 3 (0.48 -> 0.80): Diagonal razor blade slices from top-right to bottom-left
+  const slashProgress = useTransform(p, [0.48, 0.8], [0, 1]);
   const bladeClip = useTransform(
     slashProgress,
     (v) => `inset(0% 0% ${Math.max(0, (1 - v) * 100).toFixed(1)}% ${Math.max(0, (1 - v) * 100).toFixed(1)}%)`
   );
 
-  // Two severed halves of the giant O physically recoil apart slightly right as the blade slices through!
-  const topHalfShift = useTransform(p, [0.54, 0.82], [0, -5]);
-  const bottomHalfShift = useTransform(p, [0.54, 0.82], [0, 5]);
+  // Two severed halves of the giant O recoil cleanly apart on slice
+  const topHalfShift = useTransform(p, [0.55, 0.82], [0, -5]);
+  const bottomHalfShift = useTransform(p, [0.55, 0.82], [0, 5]);
 
-  // Giant O ink deepens from subtle ghost to commanding solid black right on impact
-  const oInkOpacity = useTransform(p, [0.0, 0.44, 0.62], [0.15, 0.45, 1]);
+  const oInkOpacity = useTransform(p, [0.0, 0.46, 0.62], [0.16, 0.45, 1]);
+  const redBladeOpacity = useTransform(p, [0.48, 0.74, 0.94], [0, 1, 0.92]);
 
-  // Blade color flash: bright vermilion laser glow during cut, settling into crisp black with red energy tip
-  const redBladeOpacity = useTransform(p, [0.46, 0.74, 0.94], [0, 1, 0.92]);
+  // BEAT 4 (0.64 -> 0.98): Staggered illumination of R - I - G - I - N
+  const rOpacity = useTransform(p, [0.64, 0.78], [0.12, 1]);
+  const gOpacity = useTransform(p, [0.75, 0.89], [0.12, 1]);
+  const i2Opacity = useTransform(p, [0.8, 0.94], [0.12, 1]);
+  const nOpacity = useTransform(p, [0.84, 0.98], [0.12, 1]);
 
-  // BEAT 4 (0.68 -> 0.98): Staggered kinetic illumination of R - I - G - I - N
-  const rOpacity = useTransform(p, [0.64, 0.78], [0.1, 1]);
-  const i1Opacity = useTransform(p, [0.7, 0.84], [0.1, 1]);
-  const gOpacity = useTransform(p, [0.75, 0.89], [0.1, 1]);
-  const i2Opacity = useTransform(p, [0.8, 0.94], [0.1, 1]);
-  const nOpacity = useTransform(p, [0.84, 0.98], [0.1, 1]);
-
-  const rY = useTransform(p, [0.64, 0.78], [14, 0]);
-  const i1Y = useTransform(p, [0.7, 0.84], [14, 0]);
-  const gY = useTransform(p, [0.75, 0.89], [14, 0]);
-  const i2Y = useTransform(p, [0.8, 0.94], [14, 0]);
-  const nY = useTransform(p, [0.84, 0.98], [14, 0]);
+  const rY = useTransform(p, [0.64, 0.78], [12, 0]);
+  const i1Y = useTransform(p, [0.7, 0.84], [12, 0]);
+  const gY = useTransform(p, [0.75, 0.89], [12, 0]);
+  const i2Y = useTransform(p, [0.8, 0.94], [12, 0]);
+  const nY = useTransform(p, [0.84, 0.98], [12, 0]);
 
   const letters = [
     { ch: 'R', x: 315, opacity: rOpacity, y: rY },
-    { ch: 'I', x: 515, opacity: i1Opacity, y: i1Y },
+    { ch: 'I', x: 515, opacity: i1LaunchOpacity, y: i1Y },
     { ch: 'G', x: 645, opacity: gOpacity, y: gY },
     { ch: 'I', x: 865, opacity: i2Opacity, y: i2Y },
     { ch: 'N', x: 995, opacity: nOpacity, y: nY },
@@ -87,7 +96,10 @@ function BlockbusterOriginFooterMark() {
         <button
           type="button"
           onClick={() => {
-            window.scrollTo({ top: document.body.scrollHeight - window.innerHeight * 1.45, behavior: 'smooth' });
+            window.scrollTo({
+              top: document.body.scrollHeight - window.innerHeight * 1.45,
+              behavior: 'smooth',
+            });
             setTimeout(() => {
               window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
             }, 420);
@@ -108,7 +120,7 @@ function BlockbusterOriginFooterMark() {
           aria-label="ORIGIN Official Animated Logo Finale"
         >
           <defs>
-            {/* Dynamic white diagonal cut mask that grows strictly as the blade slices through */}
+            {/* Dynamic white diagonal cut mask growing right behind the slicing blade */}
             <mask id="origin-o-cut-mask">
               <rect x="-40" y="-40" width="320" height="320" fill="white" />
               <motion.line
@@ -124,33 +136,39 @@ function BlockbusterOriginFooterMark() {
             </mask>
           </defs>
 
-          {/* BEAT 1: Vertical Kinetic Drop Trail + Falling Red Spark Dot */}
-          <motion.rect
-            x="184.5"
-            y={useTransform(dotY, (v) => v - 74)}
-            width="3"
+          {/* BEAT 1: Curved Parabolic Flight Arc Trail from top of "I" (546,16) over "R" to "O" (186,44) */}
+          <motion.path
+            d="M 546 16 Q 366 -155 186 44"
+            fill="none"
+            stroke="#e63926"
+            strokeWidth="2.5"
+            strokeDasharray="6 7"
             style={{
-              height: trailHeight,
-              opacity: trailOpacity,
+              pathLength: flightT,
+              opacity: arcTrailOpacity,
             }}
-            fill="url(#drop-trail-grad)"
           />
-          <defs>
-            <linearGradient id="drop-trail-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#e63926" stopOpacity="0" />
-              <stop offset="100%" stopColor="#e63926" stopOpacity="0.95" />
-            </linearGradient>
-          </defs>
 
+          {/* Tiny subtle origin anchor ring left behind above the "I" after dot leaps off */}
           <motion.circle
-            cx="186"
+            cx="546"
+            cy="16"
+            r="5"
+            fill="none"
+            stroke="#e63926"
+            strokeWidth="1.5"
+            style={{ opacity: arcTrailOpacity }}
+          />
+
+          {/* The Flying Red Dot launching off the "I" and striking the "O" */}
+          <motion.circle
+            cx={dotX}
             cy={dotY}
-            r="11"
+            r="11.5"
             fill="#e63926"
             style={{
               scale: dotScale,
               opacity: dotOpacity,
-              transformOrigin: '186px 44px',
             }}
           />
 
