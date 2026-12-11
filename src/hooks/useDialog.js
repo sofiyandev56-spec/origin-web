@@ -35,7 +35,10 @@ function handleKeyDown(e) {
   if (e.key !== 'Tab') return;
 
   const { node } = top;
-  const items = [...node.querySelectorAll(FOCUSABLE)].filter((el) => el.getClientRects().length);
+  // Skip what Tab cannot land on: hidden, tabindex -1, or disabled by a fieldset
+  const items = [...node.querySelectorAll(FOCUSABLE)].filter(
+    (el) => el.getClientRects().length && el.tabIndex >= 0 && !el.matches(':disabled')
+  );
   const first = items[0];
   const last = items[items.length - 1];
   const active = document.activeElement;

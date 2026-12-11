@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle2, Shield, Loader2, Mail, AlertCircle } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import useDialog from '../hooks/useDialog';
+import useFormSubmit, { FIELD_LIMITS, focusOnMount } from '../hooks/useFormSubmit';
+import Honeypot, { HONEYPOT_NAME } from './Honeypot';
 
 const TABS = [
   { id: 'school', label: 'ORIGIN Club' },
@@ -17,8 +19,8 @@ export default function RegistrationModal({
   onOpenPrivacy,
 }) {
   const [tab, setTab] = useState(initialTab);
-  const [status, setStatus] = useState('idle'); // idle | submitting | synced | mailto_ready | error
-  const [errorMsg, setErrorMsg] = useState('');
+  const { status, errorMsg, submit, reset } = useFormSubmit();
+  const sending = status === 'submitting';
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -28,13 +30,23 @@ export default function RegistrationModal({
     consent: false,
   });
 
+  // A send can finish while the pop-up is shut, so reopening keeps its result
   useEffect(() => {
+    if (!isOpen || status === 'submitting' || status === 'synced') return;
     setTab(initialTab || 'school');
-    setStatus('idle');
-    setErrorMsg('');
+    if (status === 'mailto_ready') reset();
   }, [initialTab, isOpen]);
 
-  const dialogRef = useDialog(isOpen, onClose);
+  const resetAndClose = () => {
+    setForm({ name: '', email: '', org: '', city: '', notes: '', consent: false });
+    reset();
+    onClose();
+  };
+
+  // Once saved, any way of closing clears the form; otherwise what was typed stays
+  const handleClose = status === 'synced' ? resetAndClose : onClose;
+
+  const dialogRef = useDialog(isOpen, handleClose);
 
   const mailtoHref = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
     `ORIGIN ${tab.toUpperCase()} Enquiry — ${form.name}`
@@ -50,54 +62,19 @@ export default function RegistrationModal({
     ].join('\n')
   )}`;
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setErrorMsg('');
-
-    const webhookUrl = (SITE_CONFIG.sheetsWebhookUrl || '').trim();
-    if (!webhookUrl) {
-      // Honest fallback when Google Sheets webhook isn't configured yet
-      setStatus('mailto_ready');
-      return;
-    }
-
-    setStatus('submitting');
-    try {
-      const payload = {
-        track: tab,
-        name: form.name.trim(),
-        email: form.email.trim(),
-        org: form.org.trim(),
-        city: form.city.trim(),
-        notes: form.notes.trim(),
-        consent: form.consent,
-        submittedAt: new Date().toISOString(),
-      };
-
-      // Standard Google Apps Script Web App cross-origin POST (avoids CORS preflight block)
-      await fetch(webhookUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8',
-        },
-        body: JSON.stringify(payload),
-      });
-
-      setStatus('synced');
-    } catch (err) {
-      setErrorMsg(
-        'Could not reach the Google Sheets desk right now. You can send your enquiry directly via email below.'
-      );
-      setStatus('error');
-    }
-  };
-
-  const resetAndClose = () => {
-    setForm({ name: '', email: '', org: '', city: '', notes: '', consent: false });
-    setStatus('idle');
-    setErrorMsg('');
-    onClose();
+    submit({
+      track: tab,
+      name: form.name.trim(),
+      email: form.email.trim(),
+      org: form.org.trim(),
+      city: form.city.trim(),
+      notes: form.notes.trim(),
+      consent: form.consent,
+      hp: new FormData(e.currentTarget).get(HONEYPOT_NAME),
+      submittedAt: new Date().toISOString(),
+    });
   };
 
   return (
@@ -107,7 +84,7 @@ export default function RegistrationModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          onClick={onClose}
+          onClick={handleClose}
           className="fixed inset-0 z-[110] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
         >
           <motion.div
@@ -138,7 +115,7 @@ export default function RegistrationModal({
               </div>
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleClose}
                 className="w-9 h-9 border border-white/15 flex items-center justify-center hover:bg-white hover:text-black transition-colors"
                 aria-label="Close registration modal"
               >
@@ -152,10 +129,10 @@ export default function RegistrationModal({
                 <button
                   key={t.id}
                   type="button"
+                  disabled={sending}
                   onClick={() => {
                     setTab(t.id);
-                    setStatus('idle');
-                    setErrorMsg('');
+                    reset();
                   }}
                   className="py-2 px-2 font-mono text-[10px] uppercase tracking-[0.14em] border transition-colors whitespace-nowrap"
                   style={{
@@ -186,7 +163,7 @@ export default function RegistrationModal({
                     )}
                   </div>
 
-                  <h4 className="font-serif text-3xl text-white">
+                  <h4 ref={focusOnMount} tabIndex={-1} className="font-serif text-3xl text-white focus:outline-none">
                     {status === 'synced'
                       ? 'Enquiry Recorded'
                       : 'Enquiry Draft Ready to Send'}
@@ -239,158 +216,171 @@ export default function RegistrationModal({
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3.5">
-                  {status === 'error' && errorMsg && (
-                    <div className="p-3 border border-[#e63926]/50 bg-[#e63926]/10 text-xs text-white/85 flex items-start gap-2.5">
-                      <AlertCircle className="w-4 h-4 text-[#e63926] shrink-0 mt-0.5" />
-                      <div className="space-y-1.5">
-                        <p>{errorMsg}</p>
-                        <a href={mailtoHref} className="underline font-mono text-[10px] uppercase">
-                          Send directly to {SITE_CONFIG.contactEmail} →
-                        </a>
+                  <fieldset disabled={sending} className="min-w-0 space-y-3.5">
+                    {status === 'error' && errorMsg && (
+                      <div
+                        ref={focusOnMount}
+                        role="alert"
+                        tabIndex={-1}
+                        className="p-3 border border-[#e63926]/50 bg-[#e63926]/10 text-xs text-white/85 flex items-start gap-2.5 focus:outline-none"
+                      >
+                        <AlertCircle className="w-4 h-4 text-[#e63926] shrink-0 mt-0.5" />
+                        <div className="space-y-1.5">
+                          <p>{errorMsg}</p>
+                          <a href={mailtoHref} className="underline font-mono text-[10px] uppercase">
+                            Send directly to {SITE_CONFIG.contactEmail} →
+                          </a>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div>
+                        <label htmlFor="reg-name" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
+                          Full Name *
+                        </label>
+                        <input
+                          id="reg-name"
+                          maxLength={FIELD_LIMITS.name}
+                          required
+                          value={form.name}
+                          onChange={(e) => setForm({ ...form, name: e.target.value })}
+                          placeholder="Your full name"
+                          className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="reg-email" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
+                          Email Address *
+                        </label>
+                        <input
+                          id="reg-email"
+                          maxLength={FIELD_LIMITS.email}
+                          required
+                          type="email"
+                          value={form.email}
+                          onChange={(e) => setForm({ ...form, email: e.target.value })}
+                          placeholder="name@school.edu.in"
+                          className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
+                        />
                       </div>
                     </div>
-                  )}
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
-                      <label htmlFor="reg-name" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
-                        Full Name *
-                      </label>
-                      <input
-                        id="reg-name"
-                        required
-                        value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        placeholder="Your full name"
-                        className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
-                      />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div>
+                        <label htmlFor="reg-org" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
+                          {tab === 'school'
+                            ? 'School Name *'
+                            : tab === 'student'
+                            ? 'School & Class *'
+                            : 'Organisation / Domain *'}
+                        </label>
+                        <input
+                          id="reg-org"
+                          maxLength={FIELD_LIMITS.org}
+                          required
+                          value={form.org}
+                          onChange={(e) => setForm({ ...form, org: e.target.value })}
+                          placeholder={
+                            tab === 'school'
+                              ? 'School name'
+                              : tab === 'student'
+                              ? 'Class & School name'
+                              : 'Domain / Organisation'
+                          }
+                          className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="reg-city" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
+                          City *
+                        </label>
+                        <input
+                          id="reg-city"
+                          maxLength={FIELD_LIMITS.city}
+                          required
+                          value={form.city}
+                          onChange={(e) => setForm({ ...form, city: e.target.value })}
+                          placeholder="e.g. New Delhi"
+                          className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
+                        />
+                      </div>
                     </div>
-                    <div>
-                      <label htmlFor="reg-email" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
-                        Email Address *
-                      </label>
-                      <input
-                        id="reg-email"
-                        required
-                        type="email"
-                        value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        placeholder="name@school.edu.in"
-                        className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
-                      />
-                    </div>
-                  </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label htmlFor="reg-org" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
-                        {tab === 'school'
-                          ? 'School Name *'
-                          : tab === 'student'
-                          ? 'School & Class *'
-                          : 'Organisation / Domain *'}
+                      <label htmlFor="reg-notes" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
+                        Notes
                       </label>
-                      <input
-                        id="reg-org"
-                        required
-                        value={form.org}
-                        onChange={(e) => setForm({ ...form, org: e.target.value })}
+                      <textarea
+                        id="reg-notes"
+                        maxLength={FIELD_LIMITS.notes}
+                        rows={3}
+                        value={form.notes}
+                        onChange={(e) => setForm({ ...form, notes: e.target.value })}
                         placeholder={
                           tab === 'school'
-                            ? 'School name'
+                            ? 'Preferred pilot window or Faculty Coordinator contact...'
                             : tab === 'student'
-                            ? 'Class & School name'
-                            : 'Domain / Organisation'
+                            ? 'A campus/community problem you want to explore or build...'
+                            : 'Mentorship domain, opportunity tip, or collaboration notes...'
                         }
                         className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
                       />
                     </div>
-                    <div>
-                      <label htmlFor="reg-city" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
-                        City *
-                      </label>
+
+                    <Honeypot />
+
+                    {/* Required Safeguarding & Privacy Acknowledgement */}
+                    <label className="flex items-start gap-2.5 p-3 border border-white/10 bg-white/[0.02] text-[11px] text-white/70 cursor-pointer">
                       <input
-                        id="reg-city"
+                        type="checkbox"
                         required
-                        value={form.city}
-                        onChange={(e) => setForm({ ...form, city: e.target.value })}
-                        placeholder="e.g. New Delhi"
-                        className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
+                        checked={form.consent}
+                        onChange={(e) => setForm({ ...form, consent: e.target.checked })}
+                        className="mt-0.5 accent-white shrink-0"
                       />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="reg-notes" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
-                      Notes
-                    </label>
-                    <textarea
-                      id="reg-notes"
-                      rows={3}
-                      value={form.notes}
-                      onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                      placeholder={
-                        tab === 'school'
-                          ? 'Preferred pilot window or Faculty Coordinator contact...'
-                          : tab === 'student'
-                          ? 'A campus/community problem you want to explore or build...'
-                          : 'Mentorship domain, opportunity tip, or collaboration notes...'
-                      }
-                      className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
-                    />
-                  </div>
-
-                  {/* Required Safeguarding & Privacy Acknowledgement */}
-                  <label className="flex items-start gap-2.5 p-3 border border-white/10 bg-white/[0.02] text-[11px] text-white/70 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      required
-                      checked={form.consent}
-                      onChange={(e) => setForm({ ...form, consent: e.target.checked })}
-                      className="mt-0.5 accent-white shrink-0"
-                    />
-                    <span>
-                      I acknowledge ORIGIN’s{' '}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          if (onOpenPrivacy) onOpenPrivacy();
-                        }}
-                        className="text-white underline hover:opacity-80"
-                      >
-                        Data, Privacy &amp; Safeguarding Notice
-                      </button>{' '}
-                      (written school approval, named Faculty Coordinator, minimum data collection,
-                      and 100% student-owned IP).
-                    </span>
-                  </label>
-
-                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.15em] text-white/45 pt-0.5">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Shield className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
                       <span>
-                        {SITE_CONFIG.sheetsWebhookUrl
-                          ? 'Direct Google Sheets Logging Active'
-                          : `Direct Email Desk · ${SITE_CONFIG.contactEmail}`}
+                        I acknowledge ORIGIN’s{' '}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            if (onOpenPrivacy) onOpenPrivacy();
+                          }}
+                          className="text-white underline hover:opacity-80"
+                        >
+                          Data, Privacy &amp; Safeguarding Notice
+                        </button>{' '}
+                        (written school approval, named Faculty Coordinator, minimum data collection,
+                        and 100% student-owned IP).
                       </span>
-                    </span>
-                  </div>
+                    </label>
 
-                  <button
-                    type="submit"
-                    disabled={status === 'submitting'}
-                    className="w-full py-3.5 bg-white text-black font-mono text-xs font-semibold uppercase tracking-[0.18em] hover:bg-white/90 transition-colors disabled:opacity-60 inline-flex items-center justify-center gap-2"
-                  >
-                    {status === 'submitting' ? (
-                      <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span>Logging Enquiry...</span>
-                      </>
-                    ) : (
-                      <span>Submit to ORIGIN Team</span>
-                    )}
-                  </button>
+                    <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.15em] text-white/45 pt-0.5">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Shield className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
+                        <span>
+                          {SITE_CONFIG.sheetsWebhookUrl
+                            ? 'Direct Google Sheets Logging Active'
+                            : `Direct Email Desk · ${SITE_CONFIG.contactEmail}`}
+                        </span>
+                      </span>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="w-full py-3.5 bg-white text-black font-mono text-xs font-semibold uppercase tracking-[0.18em] hover:bg-white/90 transition-colors disabled:opacity-60 inline-flex items-center justify-center gap-2"
+                    >
+                      {sending ? (
+                        <>
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          <span>Logging Enquiry...</span>
+                        </>
+                      ) : (
+                        <span>Submit to ORIGIN Team</span>
+                      )}
+                    </button>
+                  </fieldset>
                 </form>
               )}
             </div>

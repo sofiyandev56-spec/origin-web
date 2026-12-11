@@ -67,7 +67,7 @@ export default function PrivacyNoticeModal({ isOpen, onClose }) {
                   {
                     icon: Lock,
                     title: 'Minimum Data Only',
-                    desc: 'We collect only the contact details you explicitly enter to coordinate pilot enquiries.',
+                    desc: 'We collect only what you enter in our forms, to answer enquiries and review intern applications.',
                   },
                   {
                     icon: FileCheck2,
@@ -91,22 +91,36 @@ export default function PrivacyNoticeModal({ isOpen, onClose }) {
                   <h4 className="font-mono text-[10px] uppercase tracking-[0.18em] text-white mb-1.5">
                     01 · What Information We Collect
                   </h4>
+                  <p>We collect only what you enter in the form you submit:</p>
+                  <ul className="list-disc pl-5 my-2 space-y-1.5">
+                    <li>
+                      <span className="text-white">Enquiry (ORIGIN Club, Student, Mentor / Partner):</span>{' '}
+                      name, email address, school or organisation (students: school and class),
+                      city, and optional notes.
+                    </li>
+                    <li>
+                      <span className="text-white">Intern application:</span> name, email address,
+                      phone / WhatsApp number, college or school and current year, city, intern
+                      track, weekly availability, an optional LinkedIn, GitHub, portfolio or resume
+                      link, and your answer on why ORIGIN and what you have built or organised.
+                    </li>
+                  </ul>
                   <p>
-                    When you submit an enquiry via this website, we collect only your name, email
-                    address, school or organisation, city, and optional notes. This site does not
-                    run third-party ad trackers, behavioral profiling pixels, or data brokers.
+                    Each entry is saved with the date and time it was sent and your acknowledgement
+                    of this notice. This site does not run third-party ad trackers, behavioral
+                    profiling pixels, or data brokers.
                   </p>
                 </div>
 
                 <div>
                   <h4 className="font-mono text-[10px] uppercase tracking-[0.18em] text-white mb-1.5">
-                    02 · How Enquiries Are Stored & Used
+                    02 · How Submissions Are Stored & Used
                   </h4>
                   <p>
-                    Submitted enquiries are logged into ORIGIN’s restricted pilot coordination
-                    register (Google Sheets) accessible solely to the Founder & Pilot Coordination
-                    desk. Data is used strictly to respond to your enquiry and never sold, rented,
-                    or shared with third parties.
+                    Submitted enquiries and applications are logged into ORIGIN’s restricted pilot
+                    coordination register (Google Sheets) accessible solely to the Founder & Pilot
+                    Coordination desk. Data is used strictly to respond to your enquiry or review
+                    your application, and never sold, rented, or shared with third parties.
                   </p>
                 </div>
 
@@ -129,7 +143,7 @@ export default function PrivacyNoticeModal({ isOpen, onClose }) {
                   </h4>
                   <p>
                     You (or a parent, guardian, or school administrator) may request correction or
-                    complete deletion of any submitted enquiry record at any time by writing to{' '}
+                    complete deletion of any submitted enquiry or application record at any time by writing to{' '}
                     <a
                       href={`mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
                         'ORIGIN Data Access / Deletion Request'

@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import { OriginWordmark } from './OriginLogo';
 import { SITE_CONFIG } from '../config/siteConfig';
+import useFormSubmit, { FIELD_LIMITS, focusOnMount } from '../hooks/useFormSubmit';
+import Honeypot, { HONEYPOT_NAME } from './Honeypot';
 
 const INTERN_ROLES = [
   {
@@ -66,8 +68,8 @@ const AVAILABILITY_OPTIONS = [
 
 export default function HiringPage({ onBack, onOpenPrivacy }) {
   const formRef = useRef(null);
-  const [status, setStatus] = useState('idle'); // idle | submitting | synced | mailto_ready | error
-  const [errorMsg, setErrorMsg] = useState('');
+  const { status, errorMsg, submit, reset } = useFormSubmit();
+  const sending = status === 'submitting';
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -82,9 +84,11 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
   });
 
   const selectRoleAndScroll = (roleTitle) => {
-    setForm((prev) => ({ ...prev, role: roleTitle }));
-    setStatus('idle');
-    setErrorMsg('');
+    // The track cannot change under an application that is being sent
+    if (!sending) {
+      setForm((prev) => ({ ...prev, role: roleTitle }));
+      reset();
+    }
     if (formRef.current) {
       formRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -107,49 +111,23 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
     ].join('\n')
   )}`;
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setErrorMsg('');
-
-    const webhookUrl = (SITE_CONFIG.sheetsWebhookUrl || '').trim();
-    if (!webhookUrl) {
-      setStatus('mailto_ready');
-      return;
-    }
-
-    setStatus('submitting');
-    try {
-      const payload = {
-        track: 'intern',
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        org: form.college.trim(),
-        city: form.city.trim(),
-        role: form.role,
-        availability: form.availability,
-        portfolio: form.portfolio.trim(),
-        notes: form.notes.trim(),
-        consent: form.consent,
-        submittedAt: new Date().toISOString(),
-      };
-
-      await fetch(webhookUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8',
-        },
-        body: JSON.stringify(payload),
-      });
-
-      setStatus('synced');
-    } catch {
-      setErrorMsg(
-        'Could not reach the application register right now. You can send your application directly via email below.'
-      );
-      setStatus('error');
-    }
+    submit({
+      track: 'intern',
+      name: form.name.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      org: form.college.trim(),
+      city: form.city.trim(),
+      role: form.role,
+      availability: form.availability,
+      portfolio: form.portfolio.trim(),
+      notes: form.notes.trim(),
+      consent: form.consent,
+      hp: new FormData(e.currentTarget).get(HONEYPOT_NAME),
+      submittedAt: new Date().toISOString(),
+    });
   };
 
   const resetForm = () => {
@@ -165,8 +143,7 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
       notes: '',
       consent: false,
     });
-    setStatus('idle');
-    setErrorMsg('');
+    reset();
   };
 
   return (
@@ -383,7 +360,7 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
                     )}
                   </div>
 
-                  <h3 className="font-serif text-3xl text-white">
+                  <h3 ref={focusOnMount} tabIndex={-1} className="font-serif text-3xl text-white focus:outline-none">
                     {status === 'synced'
                       ? 'Application Received'
                       : 'Application Draft Ready'}
@@ -429,219 +406,234 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  {status === 'error' && errorMsg && (
-                    <div className="p-3 border border-[#e63926]/50 bg-[#e63926]/10 text-xs text-white/85 flex items-start gap-2.5">
-                      <AlertCircle className="w-4 h-4 text-[#e63926] shrink-0 mt-0.5" />
-                      <div className="space-y-1.5">
-                        <p>{errorMsg}</p>
-                        <a href={mailtoHref} className="underline font-mono text-[10px] uppercase">
-                          Send directly to {SITE_CONFIG.contactEmail} →
-                        </a>
+                  <fieldset disabled={sending} className="min-w-0 space-y-4">
+                    {status === 'error' && errorMsg && (
+                      <div
+                        ref={focusOnMount}
+                        role="alert"
+                        tabIndex={-1}
+                        className="p-3 border border-[#e63926]/50 bg-[#e63926]/10 text-xs text-white/85 flex items-start gap-2.5 scroll-mt-24 focus:outline-none"
+                      >
+                        <AlertCircle className="w-4 h-4 text-[#e63926] shrink-0 mt-0.5" />
+                        <div className="space-y-1.5">
+                          <p>{errorMsg}</p>
+                          <a href={mailtoHref} className="underline font-mono text-[10px] uppercase">
+                            Send directly to {SITE_CONFIG.contactEmail} →
+                          </a>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Row 1: Name & Email */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label htmlFor="intern-name" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                          Full Name *
+                        </label>
+                        <input
+                          id="intern-name"
+                          maxLength={FIELD_LIMITS.name}
+                          required
+                          value={form.name}
+                          onChange={(e) => setForm({ ...form, name: e.target.value })}
+                          placeholder="Your full name"
+                          className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="intern-email" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                          Email Address *
+                        </label>
+                        <input
+                          id="intern-email"
+                          maxLength={FIELD_LIMITS.email}
+                          required
+                          type="email"
+                          value={form.email}
+                          onChange={(e) => setForm({ ...form, email: e.target.value })}
+                          placeholder="you@college.edu"
+                          className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
+                        />
                       </div>
                     </div>
-                  )}
 
-                  {/* Row 1: Name & Email */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {/* Row 2: Phone & City */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label htmlFor="intern-phone" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                          Phone / WhatsApp *
+                        </label>
+                        <input
+                          id="intern-phone"
+                          maxLength={FIELD_LIMITS.phone}
+                          required
+                          type="tel"
+                          value={form.phone}
+                          onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                          placeholder="+91 98XXXXXXXX"
+                          className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="intern-city" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                          City *
+                        </label>
+                        <input
+                          id="intern-city"
+                          maxLength={FIELD_LIMITS.city}
+                          required
+                          value={form.city}
+                          onChange={(e) => setForm({ ...form, city: e.target.value })}
+                          placeholder="e.g. Delhi / Bengaluru / Ahmedabad"
+                          className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Row 3: College & Year */}
                     <div>
-                      <label htmlFor="intern-name" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
-                        Full Name *
+                      <label htmlFor="intern-college" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                        College / School &amp; Current Year *
                       </label>
                       <input
-                        id="intern-name"
+                        id="intern-college"
+                        maxLength={FIELD_LIMITS.org}
                         required
-                        value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        placeholder="Your full name"
+                        value={form.college}
+                        onChange={(e) => setForm({ ...form, college: e.target.value })}
+                        placeholder="e.g. B.Tech 2nd Year · Computer Science, XYZ University"
                         className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
                       />
                     </div>
-                    <div>
-                      <label htmlFor="intern-email" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
-                        Email Address *
-                      </label>
-                      <input
-                        id="intern-email"
-                        required
-                        type="email"
-                        value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        placeholder="you@college.edu"
-                        className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
-                      />
-                    </div>
-                  </div>
 
-                  {/* Row 2: Phone & City */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="intern-phone" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
-                        Phone / WhatsApp *
-                      </label>
-                      <input
-                        id="intern-phone"
-                        required
-                        type="tel"
-                        value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        placeholder="+91 98XXXXXXXX"
-                        className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="intern-city" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
-                        City *
-                      </label>
-                      <input
-                        id="intern-city"
-                        required
-                        value={form.city}
-                        onChange={(e) => setForm({ ...form, city: e.target.value })}
-                        placeholder="e.g. Delhi / Bengaluru / Ahmedabad"
-                        className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Row 3: College & Year */}
-                  <div>
-                    <label htmlFor="intern-college" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
-                      College / School &amp; Current Year *
-                    </label>
-                    <input
-                      id="intern-college"
-                      required
-                      value={form.college}
-                      onChange={(e) => setForm({ ...form, college: e.target.value })}
-                      placeholder="e.g. B.Tech 2nd Year · Computer Science, XYZ University"
-                      className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
-                    />
-                  </div>
-
-                  {/* Row 4: Intern Role & Availability */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="intern-role" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
-                        Intern Track *
-                      </label>
-                      <select
-                        id="intern-role"
-                        required
-                        value={form.role}
-                        onChange={(e) => setForm({ ...form, role: e.target.value })}
-                        className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-white"
-                      >
-                        {INTERN_ROLES.map((r) => (
-                          <option key={r.id} value={r.title} className="bg-[#111111] text-white">
-                            {r.title}
+                    {/* Row 4: Intern Role & Availability */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label htmlFor="intern-role" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                          Intern Track *
+                        </label>
+                        <select
+                          id="intern-role"
+                          required
+                          value={form.role}
+                          onChange={(e) => setForm({ ...form, role: e.target.value })}
+                          className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-white"
+                        >
+                          {INTERN_ROLES.map((r) => (
+                            <option key={r.id} value={r.title} className="bg-[#111111] text-white">
+                              {r.title}
+                            </option>
+                          ))}
+                          <option value="Open / Multi-Track Intern" className="bg-[#111111] text-white">
+                            Open / Multi-Track Intern
                           </option>
-                        ))}
-                        <option value="Open / Multi-Track Intern" className="bg-[#111111] text-white">
-                          Open / Multi-Track Intern
-                        </option>
-                      </select>
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor="intern-availability" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                          Weekly Availability *
+                        </label>
+                        <select
+                          id="intern-availability"
+                          required
+                          value={form.availability}
+                          onChange={(e) => setForm({ ...form, availability: e.target.value })}
+                          className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-white"
+                        >
+                          {AVAILABILITY_OPTIONS.map((opt) => (
+                            <option key={opt} value={opt} className="bg-[#111111] text-white">
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
                     </div>
+
+                    {/* Row 5: Portfolio / Resume Link */}
                     <div>
-                      <label htmlFor="intern-availability" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
-                        Weekly Availability *
+                      <label htmlFor="intern-portfolio" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                        LinkedIn / GitHub / Portfolio / Resume Link
                       </label>
-                      <select
-                        id="intern-availability"
-                        required
-                        value={form.availability}
-                        onChange={(e) => setForm({ ...form, availability: e.target.value })}
-                        className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-white"
-                      >
-                        {AVAILABILITY_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt} className="bg-[#111111] text-white">
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
+                      <input
+                        id="intern-portfolio"
+                        maxLength={FIELD_LIMITS.portfolio}
+                        type="url"
+                        value={form.portfolio}
+                        onChange={(e) => setForm({ ...form, portfolio: e.target.value })}
+                        placeholder="https://linkedin.com/in/... or Google Drive resume link"
+                        className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
+                      />
                     </div>
-                  </div>
 
-                  {/* Row 5: Portfolio / Resume Link */}
-                  <div>
-                    <label htmlFor="intern-portfolio" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
-                      LinkedIn / GitHub / Portfolio / Resume Link
-                    </label>
-                    <input
-                      id="intern-portfolio"
-                      type="url"
-                      value={form.portfolio}
-                      onChange={(e) => setForm({ ...form, portfolio: e.target.value })}
-                      placeholder="https://linkedin.com/in/... or Google Drive resume link"
-                      className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
-                    />
-                  </div>
+                    {/* Row 6: Short Note */}
+                    <div>
+                      <label htmlFor="intern-notes" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                        Why ORIGIN &amp; One Thing You’ve Built or Organised *
+                      </label>
+                      <textarea
+                        id="intern-notes"
+                        maxLength={FIELD_LIMITS.notes}
+                        required
+                        rows={4}
+                        value={form.notes}
+                        onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                        placeholder="Share 3–5 sentences on why you want to join ORIGIN and a project, event, design, or initiative you're proud of..."
+                        className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
+                      />
+                    </div>
 
-                  {/* Row 6: Short Note */}
-                  <div>
-                    <label htmlFor="intern-notes" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
-                      Why ORIGIN &amp; One Thing You’ve Built or Organised *
-                    </label>
-                    <textarea
-                      id="intern-notes"
-                      required
-                      rows={4}
-                      value={form.notes}
-                      onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                      placeholder="Share 3–5 sentences on why you want to join ORIGIN and a project, event, design, or initiative you're proud of..."
-                      className="w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white"
-                    />
-                  </div>
+                    <Honeypot />
 
-                  {/* Privacy Consent */}
-                  <label className="flex items-start gap-2.5 p-3.5 border border-white/10 bg-white/[0.02] text-[11px] text-white/70 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      required
-                      checked={form.consent}
-                      onChange={(e) => setForm({ ...form, consent: e.target.checked })}
-                      className="mt-0.5 accent-white shrink-0"
-                    />
-                    <span>
-                      I acknowledge ORIGIN’s{' '}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          if (onOpenPrivacy) onOpenPrivacy();
-                        }}
-                        className="text-white underline hover:opacity-80"
-                      >
-                        Data, Privacy &amp; Safeguarding Notice
-                      </button>{' '}
-                      and consent to ORIGIN reviewing my application details.
-                    </span>
-                  </label>
-
-                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.15em] text-white/45">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Shield className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
+                    {/* Privacy Consent */}
+                    <label className="flex items-start gap-2.5 p-3.5 border border-white/10 bg-white/[0.02] text-[11px] text-white/70 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        required
+                        checked={form.consent}
+                        onChange={(e) => setForm({ ...form, consent: e.target.checked })}
+                        className="mt-0.5 accent-white shrink-0"
+                      />
                       <span>
-                        {SITE_CONFIG.sheetsWebhookUrl
-                          ? 'Logs Directly to ORIGIN Interns Sheet'
-                          : `Direct Email Desk · ${SITE_CONFIG.contactEmail}`}
+                        I acknowledge ORIGIN’s{' '}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            if (onOpenPrivacy) onOpenPrivacy();
+                          }}
+                          className="text-white underline hover:opacity-80"
+                        >
+                          Data, Privacy &amp; Safeguarding Notice
+                        </button>{' '}
+                        and consent to ORIGIN reviewing my application details.
                       </span>
-                    </span>
-                  </div>
+                    </label>
 
-                  <button
-                    type="submit"
-                    disabled={status === 'submitting'}
-                    className="w-full py-3.5 bg-white text-black font-mono text-xs font-semibold uppercase tracking-[0.18em] hover:bg-white/90 transition-colors disabled:opacity-60 inline-flex items-center justify-center gap-2"
-                  >
-                    {status === 'submitting' ? (
-                      <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span>Submitting Application...</span>
-                      </>
-                    ) : (
-                      <span>Submit Intern Application</span>
-                    )}
-                  </button>
+                    <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.15em] text-white/45">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Shield className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
+                        <span>
+                          {SITE_CONFIG.sheetsWebhookUrl
+                            ? 'Logs Directly to ORIGIN Interns Sheet'
+                            : `Direct Email Desk · ${SITE_CONFIG.contactEmail}`}
+                        </span>
+                      </span>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="w-full py-3.5 bg-white text-black font-mono text-xs font-semibold uppercase tracking-[0.18em] hover:bg-white/90 transition-colors disabled:opacity-60 inline-flex items-center justify-center gap-2"
+                    >
+                      {sending ? (
+                        <>
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          <span>Submitting Application...</span>
+                        </>
+                      ) : (
+                        <span>Submit Intern Application</span>
+                      )}
+                    </button>
+                  </fieldset>
                 </form>
               )}
             </div>
