@@ -128,7 +128,7 @@ export default function ClosingCtaFooter({ onOpenModal, onOpenPrivacy, onOpenHir
   const activeSocials = SITE_CONFIG.socials.filter((s) => Boolean(s.url && s.url.trim()));
 
   return (
-    <footer className="relative pt-24 pb-10 overflow-hidden bg-white text-ink">
+    <footer data-tone="light" className="relative pt-24 pb-10 overflow-hidden bg-white text-ink">
       <div className="max-w-[1240px] mx-auto px-5 md:px-10">
         {/* Closing call to action */}
         <div className="max-w-[760px]">
@@ -205,7 +205,7 @@ export default function ClosingCtaFooter({ onOpenModal, onOpenPrivacy, onOpenHir
                 className="flex min-h-[32px] items-center gap-1 text-[#3a3a3c] hover:text-ink hover:underline underline-offset-4"
               >
                 {soc.label}
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" /> {/* slop-ok: external link */}
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             ))}

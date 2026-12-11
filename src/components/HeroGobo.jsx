@@ -9,7 +9,7 @@ export default function HeroGobo({ onOpenModal }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <section id="models" className="relative scroll-mt-20 bg-mist text-ink py-24 md:py-36">
+    <section data-tone="light" id="models" className="relative scroll-mt-20 bg-mist text-ink py-24 md:py-36">
       <div className="max-w-[1240px] mx-auto px-5 md:px-10">
         <div className="max-w-[720px] mb-12 md:mb-16">
           <h2 className="t-section">Six pillars.</h2>
@@ -38,7 +38,7 @@ export default function HeroGobo({ onOpenModal }) {
                 />
                 <span
                   className="absolute inset-0"
-                  style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,0.78) 100%)' }}
+                  style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.4) 62%, rgba(0,0,0,0.86) 100%)' }}
                   aria-hidden="true"
                 />
                 <span className="absolute inset-x-0 bottom-0 p-4 sm:p-6 flex items-end justify-between gap-3">

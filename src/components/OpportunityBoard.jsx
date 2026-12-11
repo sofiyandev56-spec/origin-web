@@ -16,7 +16,7 @@ const OPPORTUNITIES = [
     eligibility: 'Ages 13–18, teams of 2–5 students',
     cost: 'Activation stage fee (waivers available)',
     organiser: 'Conrad Foundation & Space Center Houston',
-    window: 'Plan due Jan 7, 2027 · Summit Apr 21–24, 2027',
+    window: 'Plan due Jan 7, 2027. Summit Apr 21–24, 2027',
     summary:
       'Global STEM & entrepreneurship challenge tackling aerospace, cyber-tech, energy, health, and sustainability with real business plans and prototypes.',
     url: 'https://www.conradchallenge.org/',
@@ -30,7 +30,7 @@ const OPPORTUNITIES = [
     eligibility: 'High school students (ages 14–18), teams of 2–4',
     cost: 'Free',
     organiser: 'Horn Entrepreneurship, University of Delaware',
-    window: 'Submit by Jan 14, 2027 · Finals Apr 29–30, 2027',
+    window: 'Submit by Jan 14, 2027. Finals Apr 29–30, 2027',
     summary:
       'Premier global high school business & social innovation competition offering written pitch feedback, virtual semifinals, and Limitless World Summit finals.',
     url: 'https://diamondchallenge.org/',
@@ -44,7 +44,7 @@ const OPPORTUNITIES = [
     eligibility: 'High school / grades 9–12, individuals or teams up to 5',
     cost: 'Free',
     organiser: 'Blue Ocean Student Entrepreneur Competition',
-    window: 'Video pitch due Feb 21, 2027 · Winners May 13, 2027',
+    window: 'Video pitch due Feb 21, 2027. Winners May 13, 2027',
     summary:
       'Fully virtual global pitch competition focused on value innovation — includes a free mini-course and a 3–5 minute video pitch reviewed by experienced entrepreneurs.',
     url: 'https://blueoceancompetition.org/',
@@ -58,7 +58,7 @@ const OPPORTUNITIES = [
     eligibility: 'Girls ages 8–18, teams of 1–5',
     cost: 'Free',
     organiser: 'Technovation Global',
-    window: 'Register by Mar 11, 2027 · Submit May 5, 2027',
+    window: 'Register by Mar 11, 2027. Submit May 5, 2027',
     summary:
       '12-week global tech entrepreneurship programme where girls build real mobile or AI applications addressing local community problems aligned with UN SDGs.',
     url: 'https://technovationchallenge.org/',
@@ -72,7 +72,7 @@ const OPPORTUNITIES = [
     eligibility: 'Classes 6–12, ATL and non-ATL schools',
     cost: 'Free',
     organiser: 'Atal Innovation Mission, NITI Aayog',
-    window: 'Annual national cycle · Check the AIM / MyGov portal',
+    window: 'Annual national cycle. Check the AIM / MyGov portal',
     summary:
       'Flagship national innovation challenge where student squads identify local community problems and build working prototypes or MVPs, with top teams earning Student Innovator Internships.',
     url: 'https://aim.gov.in/',
@@ -98,7 +98,7 @@ const OPPORTUNITIES = [
     eligibility: 'Classes 5–12, individuals or 2-student teams',
     cost: 'Free',
     organiser: 'EXSTEMPLAR Education Linkers Foundation',
-    window: 'Annual research cycle · Check the official portal',
+    window: 'Annual research cycle. Check the official portal',
     summary:
       'India’s official pre-college STEM research competition serving as the national feeder selecting Team India for the Regeneron International Science & Engineering Fair (ISEF).',
     url: 'https://www.irisnationalfair.org/',
@@ -124,7 +124,7 @@ const OPPORTUNITIES = [
     eligibility: 'Classes 6–12, school students across India',
     cost: 'Free',
     organiser: 'Entrepreneurship Cell (E-Cell), IIT Bombay',
-    window: 'Annual cycle · Opens mid-summer (finals in December)',
+    window: 'Annual cycle. Opens mid-summer (finals in December)',
     summary:
       'One of Asia’s largest school business-model and entrepreneurship competitions featuring workshops, mentorship, and an offline national finale at IIT Bombay.',
     url: 'https://www.ecell.in/eurekajunior/',
@@ -275,7 +275,7 @@ export default function OpportunityBoard({ onOpenModal }) {
         footer={
           <a href={selected.url} target="_blank" rel="noopener noreferrer" className="btn btn-white w-full sm:w-auto">
             Official site
-            <ArrowUpRight />
+            <ArrowUpRight /> {/* slop-ok: the arrow says the link leaves the site */}
             <span className="sr-only">(opens in a new tab)</span>
           </a>
         }

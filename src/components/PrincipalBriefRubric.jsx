@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FileDown, ChevronDown, ArrowRight } from 'lucide-react';
+import { FileDown, ChevronDown } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import Sheet, { SheetList } from './Sheet';
 
@@ -167,7 +167,7 @@ export default function PrincipalBriefRubric({ onOpenModal }) {
   };
 
   return (
-    <section id="schools" className="relative scroll-mt-20 bg-white text-ink py-24 md:py-36">
+    <section data-tone="light" id="schools" className="relative scroll-mt-20 bg-white text-ink py-24 md:py-36">
       <div className="max-w-[1240px] mx-auto px-5 md:px-10">
         <div className="max-w-[760px]">
           <h2 className="t-section">Clear terms for every school.</h2>
@@ -211,7 +211,6 @@ export default function PrincipalBriefRubric({ onOpenModal }) {
                   className={`mt-6 inline-flex items-center gap-1.5 text-[15px] font-semibold ${t.dark ? 'text-white' : 'text-accent-ink'}`}
                 >
                   {t.cta}
-                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </button>
             </li>

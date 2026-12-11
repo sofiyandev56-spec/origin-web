@@ -131,7 +131,7 @@ export default function OriginGenesis() {
   // Reduced motion: the finished picture, no scroll choreography
   if (reduce) {
     return (
-      <section id="story" className="relative scroll-mt-20 bg-white text-ink py-28 md:py-36">
+      <section data-tone="light" id="story" className="relative scroll-mt-20 bg-white text-ink py-28 md:py-36">
         <Mark className="w-24 h-24 mx-auto mb-10" />
         <Thesis onOpen={() => setSheetOpen(true)} />
         <StorySheet open={sheetOpen} onClose={() => setSheetOpen(false)} />
@@ -140,7 +140,7 @@ export default function OriginGenesis() {
   }
 
   return (
-    <section id="story" ref={trackRef} className="relative h-[210vh] lg:h-[250vh] bg-white text-ink">
+    <section data-tone="light" id="story" ref={trackRef} className="relative h-[210vh] lg:h-[250vh] bg-white text-ink">
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex items-center justify-center">
         <motion.div style={{ y: markY, scale: markScale }} className="relative z-30 flex flex-col items-center">
           <Mark ringDraw={ringDraw} bladeScale={bladeScale} className="w-32 h-32 sm:w-44 sm:h-44" />

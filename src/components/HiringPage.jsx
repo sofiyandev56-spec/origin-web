@@ -6,6 +6,7 @@ import { SITE_CONFIG } from '../config/siteConfig';
 import useFormSubmit, { FIELD_LIMITS, focusOnMount } from '../hooks/useFormSubmit';
 import Honeypot, { HONEYPOT_NAME } from './Honeypot';
 import Sheet, { SheetList } from './Sheet';
+import useGlassTone from '../hooks/useGlassTone';
 
 // Titles are stored in the hiring register as sent: keep them unchanged
 const INTERN_ROLES = [
@@ -139,17 +140,19 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
     reset();
   };
 
+  const light = useGlassTone() === 'light';
+
   return (
     <div className="min-h-screen bg-black text-white selection:bg-accent selection:text-white">
       {/* Glass navigation capsule, as on the home page */}
       <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-5 pt-3">
-        <div className="glass-bar mx-auto max-w-[1180px] h-14 rounded-full px-2 flex items-center justify-between gap-3">
-          <button type="button" onClick={onBack} className="btn btn-sm text-white/85 hover:text-white">
+        <div className={`glass-bar ${light ? 'glass-light' : ''} mx-auto max-w-[1180px] h-14 rounded-full px-2 flex items-center justify-between gap-3`}>
+          <button type="button" onClick={onBack} className={`btn btn-sm ${light ? 'text-ink/80 hover:text-ink' : 'text-white/85 hover:text-white'}`}>
             <ArrowLeft />
             <span>Back</span>
           </button>
           <button type="button" onClick={onBack} aria-label="ORIGIN home" className="rounded-full px-2 py-2">
-            <OriginWordmark className="h-5 text-sm" color="#ffffff" />
+            <OriginWordmark className="h-5 text-sm" color={light ? '#1d1d1f' : '#ffffff'} />
           </button>
           <button type="button" onClick={scrollToForm} className="btn btn-sm btn-accent">
             Apply
@@ -183,7 +186,7 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
       </section>
 
       {/* Roles: four tiles, each opens a sheet */}
-      <section id="roles" className="scroll-mt-24 py-20 md:py-28 bg-white text-ink">
+      <section data-tone="light" id="roles" className="scroll-mt-24 py-20 md:py-28 bg-white text-ink">
         <div className="max-w-[1180px] mx-auto px-5 md:px-10">
           <div className="max-w-[680px] mb-12">
             <h2 className="t-section">Four open roles.</h2>

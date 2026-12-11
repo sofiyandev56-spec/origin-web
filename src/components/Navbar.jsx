@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { OriginWordmark } from './OriginLogo';
 import useDialog from '../hooks/useDialog';
+import useGlassTone from '../hooks/useGlassTone';
 
 const NAV_LINKS = [
   { label: 'Story', href: '#story' },
@@ -14,7 +15,7 @@ const NAV_LINKS = [
 
 // Three bars that fold into an X (adapted from uiverse.io, Galahhad "old-falcon-43", MIT)
 function MenuIcon({ open }) {
-  const bar = 'absolute left-0 h-[2px] w-[18px] rounded-full bg-current transition-all duration-300 ease-apple-out';
+  const bar = 'absolute left-0 h-[2px] w-[18px] rounded-full bg-current transition-[top,transform,opacity] duration-300 ease-apple-out';
   return (
     <span className="relative block w-[18px] h-[14px]" aria-hidden="true">
       <span className={`${bar} ${open ? 'top-[6px] rotate-45' : 'top-0'}`} />
@@ -29,6 +30,11 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
   const reduce = useReducedMotion();
   const closeMenu = () => setMenuOpen(false);
   const menuRef = useDialog(menuOpen, closeMenu);
+  // The bar turns light over white sections, like iOS glass adapting to its backdrop
+  const light = useGlassTone() === 'light';
+  const linkTone = light
+    ? 'text-ink/70 hover:text-ink hover:bg-black/5'
+    : 'text-white/75 hover:text-white hover:bg-white/10';
 
   // Close first, so focus returns to the menu button before the next pop-up opens
   const fromMenu = (fn) => () => {
@@ -39,9 +45,9 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
   return (
     <>
       <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-5 pt-3 pointer-events-none">
-        <div className="glass-bar pointer-events-auto mx-auto max-w-[1180px] h-14 rounded-full flex items-center justify-between gap-3 pl-5 pr-1.5">
+        <div className={`glass-bar ${light ? 'glass-light' : ''} pointer-events-auto mx-auto max-w-[1180px] h-14 rounded-full flex items-center justify-between gap-3 pl-5 pr-1.5`}>
           <a href="#top" aria-label="ORIGIN, back to top" className="shrink-0 rounded-full">
-            <OriginWordmark className="h-[18px] text-[15px]" color="#ffffff" />
+            <OriginWordmark className="h-[18px] text-[15px]" color={light ? '#1d1d1f' : '#ffffff'} />
           </a>
 
           <nav aria-label="Sections" className="hidden lg:block">
@@ -50,7 +56,7 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="block px-3.5 py-2 rounded-full text-[14px] font-medium text-white/75 hover:text-white hover:bg-white/10 transition-colors"
+                    className={`block px-3.5 py-2 rounded-full text-[14px] font-medium transition-colors ${linkTone}`}
                   >
                     {item.label}
                   </a>
@@ -60,7 +66,7 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
                 <button
                   type="button"
                   onClick={onOpenHiring}
-                  className="px-3.5 py-2 rounded-full text-[14px] font-medium text-white/75 hover:text-white hover:bg-white/10 transition-colors"
+                  className={`px-3.5 py-2 rounded-full text-[14px] font-medium transition-colors ${linkTone}`}
                 >
                   Hiring
                 </button>
@@ -82,7 +88,7 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
               aria-expanded={menuOpen}
               aria-controls="site-menu"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              className="lg:hidden btn btn-icon text-white hover:bg-white/10"
+              className={`lg:hidden btn btn-icon ${light ? 'text-ink hover:bg-black/5' : 'text-white hover:bg-white/10'}`}
             >
               <MenuIcon open={menuOpen} />
             </button>
