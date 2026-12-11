@@ -1,0 +1,73 @@
+# ORIGIN website: production plan
+
+Written Friday 11 December 2026. Target: production-ready by Monday 14 December.
+
+## Ground rules for every part
+
+- **Keep:** black and white with the vermilion accent, section order, copy, serif headlines, and the signature pieces (particle logo, story scroll, pathway wheel, footer slash).
+- **Apple design (`apple-design` skill):** applied on top of that. Glass for navigation, menus and pop-ups only; capsule buttons; concentric corners; spring motion; system font for body text.
+- **No invented content:** no fake stats, testimonials, partners or schools.
+- **Done means checked:** `npm run build` passes and the change is looked at in the browser at 375, 1024 and 1440 px wide.
+
+## 1. Needed from the organisation (blocks launch)
+
+| Item | Why |
+|---|---|
+| A working contact email | `originnetwork.in` has no DNS records (NS, A, MX all empty), so mail to `contact@originnetwork.in` cannot arrive. The address is also printed in the Principal PDF. |
+| Google Sheet and Apps Script web app URL | No `.env` exists here, so forms only offer an email draft, to the address above. Check whether the hosting has the variable set. |
+| Domain and hosting (Vercel, Netlify, other) | Needed for share-card URLs, sitemap and the `/hiring` rewrite. |
+| Founder full name, social links | Optional. Empty social links stay hidden. |
+| Review of privacy and consent wording | The student form can collect data from under-18s with no guardian consent step. India's DPDP Act may apply; someone responsible should decide. |
+
+## 2. Bugs
+
+Seen in the browser:
+
+1. Phone: the top menu overflows. "Explore" and "Hiring" are off screen and the page widens from 375 to about 451 px, which cuts off pop-ups.
+2. Phone: the bottom menu panel is pushed off the right edge.
+3. Desktop: the pathway "Stage Monograph" cannot be scrolled with wheel or trackpad; the page behind scrolls instead.
+4. Pop-ups: Escape does not close them, focus is not moved into them, no dialog role, background scrolls.
+5. Opening `#/hiring` by link keeps the old scroll position.
+6. Phone: pillar tiles show no titles (hover only) and leave a black strip under the photo.
+7. 1024 px laptop: story callouts are clipped and the centre card is squeezed.
+8. Registration form: 5 of 6 labels are not linked to their inputs.
+
+Found in the code:
+
+9. Forms report success even when the script fails (`mode: 'no-cors'` hides the reply).
+10. Apps Script writes raw input to the sheet (formula injection) and has no spam protection.
+11. Privacy notice omits phone and portfolio link, which the intern form collects.
+12. "Back to ORIGIN" from `/hiring` leaves the URL unchanged; `/hiring` also needs a hosting rewrite.
+13. Pillar and join cards cannot be used with a keyboard. Screen readers read the logo as "RIGIN".
+14. No reduced-motion support; the hero animation keeps running off screen.
+15. Deadlines are hard-coded and will still show as upcoming after they pass.
+
+Launch gaps: share image URL is relative; no robots.txt, sitemap, canonical, touch icon or 404 page; four photos of 1.4 to 1.7 MB; one 442 KB script bundle; very small text (9 to 10 px) in many places.
+
+Already fine: build passes, `npm audit` reports 0 vulnerabilities, 8 of 9 external links respond. The Conrad Challenge site did not respond to two requests. Deadline dates have **not** been verified.
+
+## 3. New features
+
+For Monday:
+
+- Opportunity board: search, "days left", passed deadlines marked, add to calendar.
+- Navigation: current-section highlight and scroll progress.
+- Privacy notice with its own URL, and a proper 404 page.
+- Forms: keep a draft if closed, inline errors, clear confirmation.
+- Shareable links to each pathway stage.
+
+Later: editing opportunities without code, student portfolio accounts, analytics, Hindi version.
+
+## 4. Parts (one session each)
+
+| # | Part | Starts after | Day |
+|---|---|---|---|
+| 1 | Critical bugs: items 1 to 8, 12, 13 | nothing | Fri |
+| 2 | Launch files: meta tags, robots, sitemap, icons, 404, hosting rewrites and headers | nothing | Fri |
+| 3 | Forms, data and privacy: items 9 to 11 | 1 | Sat |
+| 4 | Apple design, shared pieces: tokens, fonts, navigation, pop-ups, buttons, motion, item 14 | 3 | Sat |
+| 5 | Apple design, page sections and hiring page, readable text sizes | 4 | Sun |
+| 6 | New features and item 15, with deadlines checked against official sites | 5 | Sun |
+| 7 | Performance, accessibility, final QA and deploy checklist | 2 and 6 | Mon |
+
+Parts 1 and 2 touch different files, so they run together. The rest edit the same components and run one at a time.
