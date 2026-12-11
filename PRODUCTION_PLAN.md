@@ -91,6 +91,8 @@ Component and motion sources from the owner. Not yet reviewed.
 - https://60fps.design/
 - https://ui.watermelon.sh/home
 
-The owner will also add videos on what separates a professional website from an AI-generated one, in `design-refs/` (ignored by git). Review them before part 6.
+The owner's three videos were reviewed on 11 December. Their rules are now in the `apple-design` skill: `references/premium-web.md` (AI-built tells and six hero moves) and `references/web.md` (`.glass-prism`, a colour split at the glass rim, off by default).
+
+Tells present on this site today, counted in the code (approximate): 101 tracked-caps labels, 70 dot separators, 43 arrows, 24 serif headline uses (Instrument Serif), 19 uses of "real", one italic headline phrase, 2 sparkle icons, numbered section labels. Parts 6 and 7 should thin these out. **Open question for the owner:** keep Instrument Serif headlines (part of the current theme) or replace them.
 
 Before copying anything: check its licence, adapt it to the ORIGIN theme, and avoid adding heavy dependencies.
