@@ -5,7 +5,7 @@ Every submission from **"Connect with Origin"** (`ORIGIN Club`, `Student`, and `
 > **Already deployed an older script?** Editing or pasting code does not change the live web app. Follow [Updating an already deployed script](#updating-an-already-deployed-script).
 
 ## Step 1 — Create Your Google Sheet
-1. Go to [sheets.new](https://sheets.new) using your official ORIGIN / Founder Google account.
+1. Sign in to Google as **[REDACTED_EMAIL]** (the account ORIGIN chose for form responses), then go to [sheets.new](https://sheets.new). The Sheet, the script and the alert emails all belong to this account.
 2. Name the spreadsheet: **`ORIGIN — Live Enquiries CRM`**.
 
 ## Step 2 — Paste the Apps Script
@@ -21,7 +21,7 @@ Every submission from **"Connect with Origin"** (`ORIGIN Club`, `Student`, and `
    - **Description:** `ORIGIN Website Live CRM`
    - **Execute as:** `Me`
    - **Who has access:** `Anyone` (with any other choice the website cannot read the reply and every submission shows an error)
-4. Click **Deploy**, authorize permissions for your own Google account, and copy the **Web app URL** (`https://script.google.com/macros/s/.../exec`).
+4. Click **Deploy**, authorize permissions for [REDACTED_EMAIL], and copy the **Web app URL** (`https://script.google.com/macros/s/.../exec`).
 5. Open that URL in a private browser window. It should show `{"status":"ORIGIN CRM Webhook Active","version":2}` without asking you to sign in.
 
 ## Step 4 — Connect to the Website
@@ -29,7 +29,7 @@ Every submission from **"Connect with Origin"** (`ORIGIN Club`, `Student`, and `
 2. Paste your Web App URL into `VITE_SHEETS_WEBHOOK_URL`:
    ```env
    VITE_SHEETS_WEBHOOK_URL=https://script.google.com/macros/s/YOUR_DEPLOY_ID/exec
-   VITE_CONTACT_EMAIL=your-real-email@gmail.com
+   VITE_CONTACT_EMAIL=contact.originclub@gmail.com
    VITE_FOUNDER_NAME=Gurkeerat
    ```
 3. When deploying to **Vercel** or **Netlify**, add those same environment variables in **Project Settings → Environment Variables** and redeploy.

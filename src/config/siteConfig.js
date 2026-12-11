@@ -7,7 +7,7 @@
 export const SITE_CONFIG = {
   brandName: 'ORIGIN',
   tagline: 'Youth Entrepreneurship & Innovation Network',
-  location: 'India · First 90-Day School Pilot',
+  location: 'India, first 90-day school pilot',
   documentDate: 'December 2026',
 
   // Leadership (update with full surname if desired)
@@ -16,8 +16,8 @@ export const SITE_CONFIG = {
     role: 'Founder & CEO',
   },
 
-  // Official Contact Email (recommended: contact@originnetwork.in or active founder inbox)
-  contactEmail: import.meta.env.VITE_CONTACT_EMAIL || 'contact@originnetwork.in',
+  // Official contact email, given by ORIGIN's CTO (Dec 2026). Override with VITE_CONTACT_EMAIL.
+  contactEmail: import.meta.env.VITE_CONTACT_EMAIL || 'contact.originclub@gmail.com',
 
   // Google Sheets Apps Script Web App URL (see GOOGLE_SHEETS_SETUP.md)
   // Paste your deployed https://script.google.com/macros/s/.../exec URL into .env

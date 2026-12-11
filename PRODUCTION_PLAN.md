@@ -14,11 +14,11 @@ Written Friday 11 December 2026. Target: production-ready by Monday 14 December.
 
 | Item | Why |
 |---|---|
-| A working contact email | `originnetwork.in` has no DNS records (NS, A, MX all empty), so mail to `contact@originnetwork.in` cannot arrive. The address is also printed in the Principal PDF. |
-| Google Sheet and Apps Script web app URL | No `.env` exists here, so forms only offer an email draft, to the address above. Check whether the hosting has the variable set. |
-| Domain and hosting (Vercel, Netlify, other) | Needed for share-card URLs, sitemap and the `/hiring` rewrite. |
+| A working contact email | **Done (Dec 2026):** the CTO gave `contact.originclub@gmail.com`; the site now uses it. Still open: the Principal PDF prints the old `contact@originnetwork.in`, which cannot receive mail, so the PDF needs a new export. |
+| Google Sheet and Apps Script web app URL | The Sheet and script go in **[REDACTED_EMAIL]** (CTO's choice, Dec 2026); steps in `GOOGLE_SHEETS_SETUP.md`. Until its URL is set as `VITE_SHEETS_WEBHOOK_URL` on Vercel, forms only offer an email draft. |
+| Domain and hosting (Vercel, Netlify, other) | Hosting: **Vercel**, from the GitHub repo in the intern's account (CTO's choice, Dec 2026). Domain not decided yet; set `VITE_SITE_URL` once it is. |
 | Founder full name, social links | Optional. Empty social links stay hidden. |
-| Review of privacy and consent wording | The student form can collect data from under-18s with no guardian consent step. India's DPDP Act may apply; someone responsible should decide. |
+| Review of privacy and consent wording | **Decided (Dec 2026):** the CTO said students under 18 may fill the form without asking a parent, so there is no guardian step. Flag for the CTO: India's DPDP Act 2023 asks for verifiable parental consent before processing a child's (under-18) personal data, with duties phasing in under the 2025 rules. Worth a legal check; the form already collects only name, email, school, city and notes. |
 
 ## 2. Bugs
 
