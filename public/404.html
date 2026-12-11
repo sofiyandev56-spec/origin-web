@@ -4,26 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#080808" />
+    <meta name="theme-color" content="#000000" />
     <title>Page not found — ORIGIN</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400&family=JetBrains+Mono:wght@500;600&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Inter only stands in where SF Pro is missing (not Apple devices) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
     <style>
-      /* Mirrors the site's current look: square buttons, mono caps labels,
-         serif headline. Keep in step with src/ if that changes. */
+      /* Mirrors the site: system type in heavy weights, capsule buttons, one
+         vermilion accent. Keep in step with src/index.css if that changes. */
       :root {
         color-scheme: dark;
-        --bg: #080808;
+        --bg: #000000;
         --text: #ffffff;
-        --muted: rgba(255, 255, 255, 0.7);
-        --line: rgba(255, 255, 255, 0.05);
-        --rim: rgba(255, 255, 255, 0.25);
-        --accent: #e63926;
-        --mono: 'JetBrains Mono', ui-monospace, monospace;
+        --muted: #a1a1a6;
+        --accent-fill: #cc2f1d;
+        --ring: #0a84ff;
+        --display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro', Inter, system-ui, sans-serif;
+        --text-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', Inter, system-ui, sans-serif;
       }
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
@@ -32,57 +30,46 @@
         display: grid;
         place-items: center;
         padding: 24px;
-        background-color: var(--bg);
-        background-image: linear-gradient(var(--line) 1px, transparent 1px),
-          linear-gradient(90deg, var(--line) 1px, transparent 1px);
-        background-size: 56px 56px;
-        background-position: center;
+        background: var(--bg);
         color: var(--text);
-        font: 16px/1.6 Inter, system-ui, sans-serif;
+        font: 17px/1.5 var(--text-font);
         -webkit-font-smoothing: antialiased;
       }
       main { width: 100%; max-width: 560px; }
-      svg { display: block; width: 72px; height: 72px; margin: 0 0 24px -14px; }
-      .eyebrow, a {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-family: var(--mono);
-        font-size: 11px;
-        text-transform: uppercase;
-      }
-      .eyebrow { color: var(--muted); letter-spacing: 0.22em; }
-      .eyebrow::before, a.primary::before {
-        content: '';
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--accent);
-      }
+      svg { display: block; width: 64px; height: 64px; margin-bottom: 28px; }
+      .code { color: var(--muted); font-size: 15px; font-weight: 600; }
       h1 {
-        margin: 12px 0 16px;
-        font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
-        font-size: clamp(48px, 12vw, 72px);
-        font-weight: 400;
-        line-height: 0.98;
-        letter-spacing: -0.03em;
+        margin: 8px 0 14px;
+        font-family: var(--display);
+        font-size: clamp(44px, 11vw, 72px);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.045em;
       }
-      .lead { max-width: 42ch; color: var(--muted); }
+      .lead { max-width: 40ch; color: var(--muted); }
       nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
       a {
+        display: inline-flex;
+        align-items: center;
         min-height: 44px;
-        padding: 0 20px;
-        border: 1px solid var(--rim);
+        padding: 0 22px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
         color: var(--text);
-        font-weight: 500;
-        letter-spacing: 0.16em;
+        font-size: 15px;
+        font-weight: 600;
         text-decoration: none;
-        transition: background-color 0.15s, color 0.15s;
+        transition: background-color 0.2s, transform 0.2s;
       }
-      a.primary { border-color: var(--text); background: var(--text); color: var(--bg); font-weight: 600; }
-      a:hover { background: var(--text); color: var(--bg); }
-      a.primary:hover { background: rgba(255, 255, 255, 0.85); }
-      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      a:hover { background: rgba(255, 255, 255, 0.16); }
+      a:active { transform: scale(0.97); }
+      a.primary { background: var(--accent-fill); }
+      a.primary:hover { background: #b8291a; }
+      a:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) {
+        a { transition: none; }
+        a:active { transform: none; }
+      }
     </style>
   </head>
   <body>
@@ -96,7 +83,7 @@
         <polygon points="52,12 34,34 12,52 30,30" fill="#FFFFFF" />
         <line x1="51" y1="13" x2="13" y2="51" stroke="#E63926" stroke-width="1.35" />
       </svg>
-      <p class="eyebrow">Error 404</p>
+      <p class="code">Error 404</p>
       <h1>Page not found.</h1>
       <p class="lead">There is nothing at this address. Check the link, or head back to ORIGIN.</p>
       <nav aria-label="Where to go next">
