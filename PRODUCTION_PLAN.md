@@ -60,14 +60,29 @@ Later: editing opportunities without code, student portfolio accounts, analytics
 
 ## 4. Parts (one session each)
 
+Order set by the owner on 11 December: fix everything broken first, UI/UX design last. No visual redesign before part 6.
+
 | # | Part | Starts after | Day |
 |---|---|---|---|
 | 1 | Critical bugs: items 1 to 8, 12, 13 | nothing | Fri |
 | 2 | Launch files: meta tags, robots, sitemap, icons, 404, hosting rewrites and headers | nothing | Fri |
 | 3 | Forms, data and privacy: items 9 to 11 | 1 | Sat |
-| 4 | Apple design, shared pieces: tokens, fonts, navigation, pop-ups, buttons, motion, item 14 | 3 | Sat |
-| 5 | Apple design, page sections and hiring page, readable text sizes | 4 | Sun |
-| 6 | New features and item 15, with deadlines checked against official sites | 5 | Sun |
-| 7 | Performance, accessibility, final QA and deploy checklist | 2 and 6 | Mon |
+| 4 | Everything else broken: items 14 and 15 (deadlines checked against official sites), heavy photos and script bundle, then a sweep of every page, button, link and form for errors | 2 and 3 | Sat |
+| 5 | New features | 4 | Sun |
+| 6 | UI/UX design, shared pieces: tokens, fonts, navigation, pop-ups, buttons, motion | 5 and the reference videos | Sun |
+| 7 | UI/UX design, page sections and hiring page, readable text sizes | 6 | Mon |
+| 8 | Final QA, accessibility and deploy checklist | 7 | Mon |
 
 Parts 1 and 2 touch different files, so they run together. The rest edit the same components and run one at a time.
+
+## 5. Design references (for parts 6 and 7)
+
+Component and motion sources from the owner. Not yet reviewed.
+
+- https://uiverse.io/
+- https://60fps.design/
+- https://ui.watermelon.sh/home
+
+The owner will also add videos on what separates a professional website from an AI-generated one, in `design-refs/` (ignored by git). Review them before part 6.
+
+Before copying anything: check its licence, adapt it to the ORIGIN theme, and avoid adding heavy dependencies.
