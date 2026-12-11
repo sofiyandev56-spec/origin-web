@@ -151,8 +151,9 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
             <ArrowLeft />
             <span>Back</span>
           </button>
-          <button type="button" onClick={onBack} aria-label="ORIGIN home" className="rounded-full px-2 py-2">
+          <button type="button" onClick={onBack} className="rounded-full px-2 py-2">
             <OriginWordmark className="h-5 text-sm" color={light ? '#1d1d1f' : '#ffffff'} />
+            <span className="sr-only"> home</span>
           </button>
           <button type="button" onClick={scrollToForm} className="btn btn-sm btn-accent">
             Apply

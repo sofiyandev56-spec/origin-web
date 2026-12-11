@@ -19,7 +19,8 @@ const PRINCIPLES = [
 ];
 
 function ScrubWord({ word, progress, range }) {
-  const opacity = useTransform(progress, range, [0.18, 1]);
+  // Unlit words start at 0.38: white on black at 3.3:1, readable before the scroll lights them
+  const opacity = useTransform(progress, range, [0.38, 1]);
   return (
     <motion.span style={{ opacity }} className="inline-block mr-[0.25em]">
       {word}

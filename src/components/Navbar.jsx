@@ -46,8 +46,9 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
     <>
       <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-5 pt-3 pointer-events-none">
         <div className={`glass-bar ${light ? 'glass-light' : ''} pointer-events-auto mx-auto max-w-[1180px] h-14 rounded-full flex items-center justify-between gap-3 pl-5 pr-1.5`}>
-          <a href="#top" aria-label="ORIGIN, back to top" className="shrink-0 rounded-full">
+          <a href="#top" className="shrink-0 rounded-full">
             <OriginWordmark className="h-[18px] text-[15px]" color={light ? '#1d1d1f' : '#ffffff'} />
+            <span className="sr-only">, back to top</span>
           </a>
 
           <nav aria-label="Sections" className="hidden lg:block">

@@ -82,6 +82,22 @@ function siteMeta() {
       // /hiring gets its own copy of the page so its canonical and og:url do
       // not point search engines and share cards back at the home page.
       let hiring = String(bundle['index.html'].source);
+      // Its own title and description, in the page's own words (HiringPage.jsx)
+      const hiringTitle = 'Internships at ORIGIN: build ORIGIN from the ground up';
+      const hiringText =
+        'Four open roles for college students and young builders. Part-time and flexible around exams, remote or hybrid in India.';
+      const setMeta = (src, attr, key, value) =>
+        src.replace(new RegExp(`(<meta\\s+${attr}="${key}"\\s+content=")[^"]*(")`), `$1${value}$2`);
+      hiring = hiring.replace(/<title>[^<]*<\/title>/, `<title>${hiringTitle}</title>`);
+      for (const [attr, key, value] of [
+        ['name', 'description', hiringText],
+        ['property', 'og:title', hiringTitle],
+        ['property', 'og:description', hiringText],
+        ['name', 'twitter:title', hiringTitle],
+        ['name', 'twitter:description', hiringText],
+      ]) {
+        hiring = setMeta(hiring, attr, key, value);
+      }
       if (siteUrl) {
         hiring = hiring
           .replace(`rel="canonical" href="${siteUrl}/"`, `rel="canonical" href="${siteUrl}/hiring"`)
