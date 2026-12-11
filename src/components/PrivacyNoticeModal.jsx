@@ -73,8 +73,8 @@ export default function PrivacyNoticeModal({ isOpen, onClose }) {
           <p>
             Each entry is saved with the date and time it was sent and your acknowledgement of this
             notice. This site does not run third-party ad trackers, behavioral profiling pixels, or
-            data brokers. It counts page visits with Vercel Web Analytics, which sets no cookies and
-            does not identify you.
+            data brokers. It counts page visits and measures loading speed with Vercel Web Analytics
+            and Speed Insights, which set no cookies and do not identify you.
           </p>
         </Part>
 
