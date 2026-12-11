@@ -295,7 +295,7 @@ export default function HeroAldena({ onOpenModal }) {
       {/* Photograph, dimmed, lit by one key light from the top left */}
       <div className="absolute inset-0" aria-hidden="true">
         <img
-          src="/images/ecell-workshop.png"
+          src="/images/photos/hero.webp"
           alt=""
           className="w-full h-full object-cover object-center grayscale brightness-[0.34] contrast-[1.1]"
         />
@@ -325,7 +325,7 @@ export default function HeroAldena({ onOpenModal }) {
         </div>
 
         {/* One glass dock holds the primary action */}
-        <div className="glass-bar mt-9 p-1.5 rounded-[30px] sm:rounded-full flex flex-col sm:flex-row items-stretch gap-1.5 w-full max-w-[340px] sm:w-auto sm:max-w-none">
+        <div className="glass-bar glass-prism mt-9 p-1.5 rounded-[30px] sm:rounded-full flex flex-col sm:flex-row items-stretch gap-1.5 w-full max-w-[340px] sm:w-auto sm:max-w-none">
           <button type="button" onClick={() => onOpenModal('school')} className="btn btn-lg btn-accent">
             Start an ORIGIN Club
           </button>

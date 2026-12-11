@@ -8,7 +8,7 @@ export const HERO_CARDS = [
     id: 'clubs',
     title: 'ORIGIN Clubs',
     tag: 'The school unit',
-    image: '/images/ecell-workshop.png',
+    image: '/images/photos/clubs.webp',
     summary:
       'Approved school-level units (~10–15 founding students in 3–5 person project squads) operating under a named Faculty Coordinator and School Ambassador.',
     bullets: [
@@ -21,7 +21,7 @@ export const HERO_CARDS = [
     id: 'sprints',
     title: 'Project sprints',
     tag: 'Themed challenges',
-    image: '/images/venture-sprint.png',
+    image: '/images/photos/sprints.webp',
     summary:
       'Short, time-bound work cycles around sustainability, accessibility, education, public services, local commerce, health awareness, mobility, and responsible tech.',
     bullets: [
@@ -34,7 +34,7 @@ export const HERO_CARDS = [
     id: 'pathway',
     title: 'Continuity network',
     tag: 'Between schools',
-    image: '/images/pathway-blueprint.png',
+    image: '/images/photos/network.webp',
     summary:
       'More than a club or isolated event: ORIGIN links campus projects with inter-school peer reviews, bounded mentor feedback, and verified opportunity pathways.',
     bullets: [
@@ -47,7 +47,7 @@ export const HERO_CARDS = [
     id: 'pilot',
     title: 'First 90-day pilot',
     tag: '13 weeks to test the model',
-    image: '/images/delhi-pilot.png',
+    image: '/images/photos/pilot.webp',
     summary:
       'A deliberately focused institutional pilot proving club rhythm, safeguarding, faculty workload, and measurable student outcomes before expanding.',
     bullets: [
@@ -60,7 +60,7 @@ export const HERO_CARDS = [
     id: 'schools',
     title: 'Institutional fit',
     tag: 'What schools get',
-    image: '/images/prestartup-fund.png',
+    image: '/images/photos/fit.webp',
     summary:
       'Built to support schools without replacing their authority. Zero specialist equipment required; modest local resources and full school schedule control.',
     bullets: [
@@ -73,7 +73,7 @@ export const HERO_CARDS = [
     id: 'safeguarding',
     title: 'Safeguarding and IP',
     tag: 'Student protection',
-    image: '/images/safeguarding-charter.png',
+    image: '/images/photos/safeguarding.webp',
     summary:
       'Safeguarding is a core operating requirement, not an appendix. Students retain full ownership of their ideas, prototypes, code, designs, and research.',
     bullets: [
@@ -99,7 +99,7 @@ export const BUILDER_CYCLE = [
     artifact: 'Problem brief and observations',
     cadence: 'Weeks 5–6',
     supervision: 'Faculty Coordinator and School Ambassador',
-    image: '/images/ecell-workshop.png',
+    image: '/images/photos/problem.webp',
   },
   {
     id: 'idea',
@@ -114,7 +114,7 @@ export const BUILDER_CYCLE = [
     artifact: 'Idea note and feasibility check',
     cadence: 'Weeks 7–8',
     supervision: 'Project Lead and Faculty Coordinator',
-    image: '/images/pathway-blueprint.png',
+    image: '/images/photos/idea.webp',
   },
   {
     id: 'build',
@@ -129,7 +129,7 @@ export const BUILDER_CYCLE = [
     artifact: 'Prototype v1 and task record',
     cadence: 'Weeks 9–10',
     supervision: 'Build and Design Lead, with mentors',
-    image: '/images/venture-sprint.png',
+    image: '/images/photos/build.webp',
   },
   {
     id: 'test',
@@ -144,7 +144,7 @@ export const BUILDER_CYCLE = [
     artifact: 'Test plan and iteration log',
     cadence: 'Weeks 11–12',
     supervision: 'Faculty Coordinator and reviewers',
-    image: '/images/prestartup-fund.png',
+    image: '/images/photos/test.webp',
   },
   {
     id: 'pitch',
@@ -159,7 +159,7 @@ export const BUILDER_CYCLE = [
     artifact: 'Short pitch and project portfolio',
     cadence: 'Week 13 showcase',
     supervision: 'School administration and reviewers',
-    image: '/images/delhi-pilot.png',
+    image: '/images/photos/pitch.webp',
   },
   {
     id: 'connect',
@@ -174,7 +174,7 @@ export const BUILDER_CYCLE = [
     artifact: 'Review notes and consented introductions',
     cadence: 'Inter-school network',
     supervision: 'School and ORIGIN coordination',
-    image: '/images/ecell-workshop.png',
+    image: '/images/photos/connect.webp',
   },
   {
     id: 'opportunity',
@@ -189,7 +189,7 @@ export const BUILDER_CYCLE = [
     artifact: 'Opportunity plan and submissions',
     cadence: 'Ongoing',
     supervision: 'Mentor and opportunity coordination',
-    image: '/images/safeguarding-charter.png',
+    image: '/images/photos/opportunity.webp',
   },
   {
     id: 'venture',
@@ -204,7 +204,7 @@ export const BUILDER_CYCLE = [
     artifact: 'Development and governance roadmap',
     cadence: 'After the pilot',
     supervision: 'Students, guardians and advisors',
-    image: '/images/delhi-pilot.png',
+    image: '/images/photos/venture.webp',
   },
 ];
 
@@ -268,7 +268,7 @@ export const JOIN_TRACKS = [
     title: 'Explore an ORIGIN Club pilot at your school',
     blurb:
       'Start with a conversation: one faculty coordinator, a 10–15 student founding cohort, modest classroom tools and full school control.',
-    image: '/images/ecell-workshop.png',
+    image: '/images/photos/school.webp',
     cta: 'Start a school conversation',
   },
   {
@@ -277,7 +277,7 @@ export const JOIN_TRACKS = [
     title: 'Move from curiosity to tested projects',
     blurb:
       'No startup idea or expensive kit needed. Bring curiosity in research, design, tech or communication, and build evidence-backed prototypes in 3–5 person squads.',
-    image: '/images/pathway-blueprint.png',
+    image: '/images/photos/student.webp',
     cta: 'Express student interest',
   },
   {
@@ -286,7 +286,7 @@ export const JOIN_TRACKS = [
     title: 'Support student builders through approved channels',
     blurb:
       'For domain practitioners, college ecosystem partners and technical builders, helping students test ideas responsibly with a clear written scope.',
-    image: '/images/prestartup-fund.png',
+    image: '/images/photos/contributor.webp',
     cta: 'Collaborate with ORIGIN',
   },
 ];

@@ -56,6 +56,44 @@ lines of CSS or JSX rewritten for this theme.
 | uiverse.io, Galahhad "old-falcon-43" (github.com/uiverse-io/galaxy) | Three bars folding into an X | MIT | `MenuIcon` in `src/components/Navbar.jsx` |
 | 60fps.design | Sheet and spring timing as reference | Paid SwiftUI snippets; terms forbid copying | Inspiration only, no code taken |
 
+## Photos
+
+All 18 photos are from Unsplash, on the free Unsplash Licence (commercial use allowed, no credit
+required; none are Unsplash+). They illustrate the kind of work described, and are not ORIGIN
+students or partner schools, so every one is decorative (`alt=""`) and no caption claims
+otherwise. Replace them with real ORIGIN photos once the club has its own (ask the seniors).
+Files: `public/images/photos/`, WebP, 3 MB in all.
+
+| File | Used for | Photographer | Unsplash page |
+|---|---|---|---|
+| hero | Home hero | Raka Rahmadani | unsplash.com/photos/rh4xapY-haI |
+| clubs | Pillar: ORIGIN Clubs | Haseeb Modi | unsplash.com/photos/LKySOH0mr38 |
+| sprints | Pillar: Project sprints | Mimi Thian | unsplash.com/photos/vdXMSiX-n6M |
+| network | Pillar: Continuity network | algoleague | unsplash.com/photos/aF7J_PW_trM |
+| pilot | Pillar: First 90-day pilot | Haseeb Modi | unsplash.com/photos/OcDJhBm8Jnc |
+| fit | Pillar: Institutional fit | Haseeb Modi | unsplash.com/photos/T921iC2fkJk |
+| safeguarding | Pillar: Safeguarding and IP | Ronald Felton | unsplash.com/photos/6c86TCPmNRQ |
+| problem | Stage: Problem | UX Indonesia | unsplash.com/photos/w00FkE6e8zE |
+| idea | Stage: Idea | Vitaly Gariev | unsplash.com/photos/2kHqlCwj35E |
+| build | Stage: Build | ThisisEngineering | unsplash.com/photos/5hucVDVCH3M |
+| test | Stage: Test | Ben Iwara | unsplash.com/photos/9EBaFpErDTs |
+| pitch | Stage: Pitch | Wafiq Raza | unsplash.com/photos/3T7MBpwgl0Q |
+| connect | Stage: Connect | Timur Shakerzianov | unsplash.com/photos/DEDF2zaZvUg |
+| opportunity | Stage: Opportunity | algoleague | unsplash.com/photos/yYWOYeX-jLY |
+| venture | Stage: Venture | Kaleidico | unsplash.com/photos/26MJGnCM0Wc |
+| school | Join: Schools | Adhitya Sibikumar | unsplash.com/photos/2uX_7L_10rM |
+| student | Join: Students | Mapbox | unsplash.com/photos/wmhehhmeA1o |
+| contributor | Join: Mentors | Walls.io | unsplash.com/photos/jz_6IlCGYw |
+
+## Liquid Glass lens
+
+`src/lib/liquidGlassLens.js` gives every top-level glass panel an SVG displacement map sized to
+it, so the rim bends what is behind it while the centre stays clear (adapted from the
+apple-design kit). The hero dock (`.glass-prism`) is clear glass that also splits colour at
+the rim. The nav turns light over white sections (`useGlassTone`, sections marked
+`data-tone="light"`), and on a mouse a soft light follows the pointer across glass. The bend
+is Chromium only (Chrome, Edge, Arc, Brave): Safari and Firefox show frosted glass without it.
+
 ## Result: visible words per section
 
 Counted at 1440px with `capture.mjs` (visible text only; sheets closed).
