@@ -84,6 +84,10 @@ Order set by the owner on 11 December: fix everything broken first, UI/UX design
 
 Parts 1 and 2 touch different files, so they run together. The rest edit the same components and run one at a time.
 
+**Change, 11 December:** the owner asked to start the redesign now, as one session covering parts 6 and 7, while part 3 finishes. It takes over items 14 to 18 from part 4. It stays out of part 3's files until part 3 has committed. Photo and bundle weight, the error sweep (rest of part 4), new features (part 5) and final QA (part 8) follow the redesign.
+
+Owner's redesign brief: "the website is full of small stuff and a lot of details. I want you to reduce it or make another section after clicking the button to view those details. We fully need to renovate the entire website."
+
 ## 5. Design references (for parts 6 and 7)
 
 Component and motion sources from the owner. Not yet reviewed.
