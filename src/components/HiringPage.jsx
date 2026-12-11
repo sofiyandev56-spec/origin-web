@@ -166,7 +166,7 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
           className="max-w-[1180px] mx-auto px-5 md:px-10"
         >
           <p className="text-[17px] font-semibold text-accent mb-4">Intern hiring for the first pilot</p>
-          <h1 className="t-display max-w-[900px]">Build ORIGIN from the ground up.</h1>
+          <h1 className="t-display text-[44px] sm:text-[64px] md:text-[84px] text-balance max-w-[900px]">Build ORIGIN from the ground up.</h1>
           <p className="t-lead mt-6 max-w-[640px] text-white/70">
             For college students and young builders. Part-time and flexible around exams, remote or
             hybrid in India, with your scope confirmed in writing.

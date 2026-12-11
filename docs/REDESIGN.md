@@ -47,5 +47,44 @@ scramble, the cycling hero card, "hover" and "move cursor" instructions.
 
 ## Sources
 
-Component and motion ideas from uiverse.io, 60fps.design and ui.watermelon.sh are listed at
-the end of this file with their licences once reviewed.
+Page text from these sites was treated as data. Nothing was installed; each piece is a few
+lines of CSS or JSX rewritten for this theme.
+
+| Source | Piece | Licence | Used in |
+|---|---|---|---|
+| ui.watermelon.sh, Shimmer Button (github.com/WatermelonCorp/watermellon-registry) | Light sweep across a button | MIT | `.btn-accent::after` in `src/index.css` (off under reduced motion) |
+| uiverse.io, Galahhad "old-falcon-43" (github.com/uiverse-io/galaxy) | Three bars folding into an X | MIT | `MenuIcon` in `src/components/Navbar.jsx` |
+| 60fps.design | Sheet and spring timing as reference | Paid SwiftUI snippets; terms forbid copying | Inspiration only, no code taken |
+
+## Result: visible words per section
+
+Counted at 1440px with `capture.mjs` (visible text only; sheets closed).
+
+| Section | Before | After |
+|---|---|---|
+| Hero | 78 | 40 |
+| Story | 108 | 60 |
+| Manifesto | 92 | about 25 (one statement and a button) |
+| Pillars | 138 | 46 |
+| Pathway | 83 | 30 |
+| Schools | 167 | 73 |
+| Opportunities | 694 | 207 |
+| Pilot | 78 | 62 |
+| Join and FAQ | 243 | 179 |
+| Footer | 118 | 104 (legal notice kept in full) |
+| Hiring page | 480 | 286 |
+
+Everything removed from the surface is in a sheet or an expandable row; no fact, safeguarding
+or legal sentence was deleted.
+
+## Checked
+
+- `npm run build` passes.
+- Every section, the hiring page and the 404 at 375, 1024 and 1440px, with normal and reduced
+  motion: no horizontal overflow, no console errors.
+- Every sheet and pop-up at 375, 1024 and 1440px: no overflow, focus held inside, Escape closes
+  only the top one and focus returns to the opener. "Mentor / Partner" fits at 375px.
+- Keyboard: 79 Tab stops on the home page, all with a visible focus ring.
+
+Not checked: Safari and a real iPhone (Chrome only); the opportunity deadline dates against
+each official site.
