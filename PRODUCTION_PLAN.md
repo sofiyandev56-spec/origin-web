@@ -42,6 +42,14 @@ Found in the code:
 14. No reduced-motion support; the hero animation keeps running off screen.
 15. Deadlines are hard-coded and will still show as upcoming after they pass.
 
+Status, 11 December: items 1 to 8, 12 and 13 are fixed (`58fe763`) and the launch files are added (`3059f9a`, `95cb620`). Not tested on a real iPhone or in Safari.
+
+Left over from part 1, for part 4:
+
+16. Pathway wheel buttons show no keyboard focus.
+17. The hero highlight card cannot be reached by keyboard.
+18. Copy says "hover" and "move cursor" on touch screens.
+
 Launch gaps: share image URL is relative; no robots.txt, sitemap, canonical, touch icon or 404 page; four photos of 1.4 to 1.7 MB; one 442 KB script bundle; very small text (9 to 10 px) in many places.
 
 Already fine: build passes, `npm audit` reports 0 vulnerabilities, 8 of 9 external links respond. The Conrad Challenge site did not respond to two requests. Deadline dates have **not** been verified.
@@ -67,7 +75,7 @@ Order set by the owner on 11 December: fix everything broken first, UI/UX design
 | 1 | Critical bugs: items 1 to 8, 12, 13 | nothing | Fri |
 | 2 | Launch files: meta tags, robots, sitemap, icons, 404, hosting rewrites and headers | nothing | Fri |
 | 3 | Forms, data and privacy: items 9 to 11 | 1 | Sat |
-| 4 | Everything else broken: items 14 and 15 (deadlines checked against official sites), heavy photos and script bundle, then a sweep of every page, button, link and form for errors | 2 and 3 | Sat |
+| 4 | Everything else broken: items 14 to 18 (deadlines checked against official sites), heavy photos and script bundle, then a sweep of every page, button, link and form for errors | 2 and 3 | Sat |
 | 5 | New features | 4 | Sun |
 | 6 | UI/UX design, shared pieces: tokens, fonts, navigation, pop-ups, buttons, motion | 5 and the reference videos | Sun |
 | 7 | UI/UX design, page sections and hiring page, readable text sizes | 6 | Mon |
