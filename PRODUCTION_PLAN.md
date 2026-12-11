@@ -4,7 +4,8 @@ Written Friday 11 December 2026. Target: production-ready by Monday 14 December.
 
 ## Ground rules for every part
 
-- **Keep:** black and white with the vermilion accent, section order, copy, serif headlines, and the signature pieces (particle logo, story scroll, pathway wheel, footer slash).
+- **Keep:** black and white with the vermilion accent, section order, copy, and the signature pieces (particle logo, story scroll, pathway wheel, footer slash).
+- **Replace (owner, 11 December):** the Instrument Serif headlines, in parts 6 and 7, including `public/404.html` and the font request in `index.html`. Proposed: the system font (SF Pro on Apple devices, Inter elsewhere) in heavy weights.
 - **Apple design (`apple-design` skill):** applied on top of that. Glass for navigation, menus and pop-ups only; capsule buttons; concentric corners; spring motion; system font for body text.
 - **No invented content:** no fake stats, testimonials, partners or schools.
 - **Done means checked:** `npm run build` passes and the change is looked at in the browser at 375, 1024 and 1440 px wide.
@@ -93,6 +94,6 @@ Component and motion sources from the owner. Not yet reviewed.
 
 The owner's three videos were reviewed on 11 December. Their rules are now in the `apple-design` skill: `references/premium-web.md` (AI-built tells and six hero moves) and `references/web.md` (`.glass-prism`, a colour split at the glass rim, off by default).
 
-Tells present on this site today, counted in the code (approximate): 101 tracked-caps labels, 70 dot separators, 43 arrows, 24 serif headline uses (Instrument Serif), 19 uses of "real", one italic headline phrase, 2 sparkle icons, numbered section labels. Parts 6 and 7 should thin these out. **Open question for the owner:** keep Instrument Serif headlines (part of the current theme) or replace them.
+Tells present on this site today, counted in the code (approximate): 101 tracked-caps labels, 70 dot separators, 43 arrows, 24 serif headline uses (Instrument Serif), 19 uses of "real", one italic headline phrase, 2 sparkle icons, numbered section labels. Parts 6 and 7 should thin these out. The owner decided to replace the Instrument Serif headlines (see Ground rules).
 
 Before copying anything: check its licence, adapt it to the ORIGIN theme, and avoid adding heavy dependencies.
