@@ -3,35 +3,61 @@
 @tailwind utilities;
 
 /* =========================================================
-   ORIGIN — Minimal Monochrome Black & White Design System
-   Pure black & white surfaces; basic colors reserved strictly
-   for subtle architectural micro-detailing (dots, rules, ticks).
+   ORIGIN design system (redesign, December 2026; see docs/REDESIGN.md)
+   Black and white with one vermilion accent. System font in heavy
+   weights. Liquid Glass only on navigation and pop-ups; content sits
+   on plain surfaces. Values follow the apple-design skill tokens.
    ========================================================= */
 
-:root,
-[data-theme='atelier-noir'] {
-  --bg-hero: #060606;
-  --hero-text: #ffffff;
-  --hero-muted: #8a8a8a;
-  --hero-border: rgba(255, 255, 255, 0.12);
-  --bg-dark: #080808;
-  --bg-surface: #111111;
-  --bg-light: #ffffff;
-  --card-light: #fafafa;
-  --text-on-dark: #ffffff;
-  --text-muted-dark: #8c8c8c;
-  --text-on-light: #0a0a0a;
-  --text-muted-light: #5c5c5c;
+:root {
+  /* Brand */
   --accent: #e63926;
+  --accent-fill: #cc2f1d; /* white text 5.3:1 */
   --accent-ink: #ffffff;
-  --accent-soft: rgba(230, 57, 38, 0.08);
-  --detail-blue: #2563eb;
-  --detail-green: #16a34a;
-  --detail-amber: #d97706;
-  --border-dark: rgba(255, 255, 255, 0.11);
-  --border-light: rgba(10, 10, 10, 0.11);
-  --cube-stroke: rgba(255, 255, 255, 0.35);
-  --cube-glow: rgba(255, 255, 255, 0.1);
+  --accent-text-light: #b8291a; /* on white 6.2:1 */
+  --accent-soft: rgba(230, 57, 38, 0.1);
+
+  /* Surfaces */
+  --bg-hero: #000000;
+  --bg-dark: #000000;
+  --bg-surface: #141416;
+  --bg-light: #ffffff;
+  --bg-mist: #f5f5f7;
+  --card-light: #f5f5f7;
+
+  /* Text */
+  --hero-text: #ffffff;
+  --hero-muted: #a1a1a6;
+  --text-on-dark: #f5f5f7;
+  --text-muted-dark: #a1a1a6; /* on black 7.9:1 */
+  --text-on-light: #1d1d1f;
+  --text-muted-light: #6e6e73; /* on white 5.0:1 */
+
+  /* Lines */
+  --hero-border: rgba(255, 255, 255, 0.12);
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --border-light: rgba(0, 0, 0, 0.1);
+
+  /* Focus ring: system blue reads on black and white */
+  --ring: #0a84ff;
+
+  /* Glass (dark navigation layer) */
+  --glass-tint: rgb(28 28 31 / 0.6);
+  --glass-tint-thick: rgb(28 28 31 / 0.86);
+  --glass-edge: rgb(255 255 255 / 0.14);
+  --glass-spec: rgb(255 255 255 / 0.42);
+  --glass-spec-soft: rgb(255 255 255 / 0.08);
+  --glass-shadow: 0 0.5px 1px rgb(0 0 0 / 0.4), 0 6px 16px -6px rgb(0 0 0 / 0.5),
+    0 16px 40px -16px rgb(0 0 0 / 0.6);
+  --glass-shadow-raised: 0 1px 3px rgb(0 0 0 / 0.5), 0 16px 36px -10px rgb(0 0 0 / 0.6),
+    0 40px 90px -30px rgb(0 0 0 / 0.75);
+
+  /* Motion: Apple springs as CSS easings (apple-design tokens.md) */
+  --spring-bouncy: linear(0, 0.008 1.1%, 0.06 3.4%, 0.147 5.7%, 0.254 8%, 0.368 10.2%, 0.482 12.5%, 0.59 14.8%, 0.687 17%, 0.772 19.3%, 0.844 21.6%, 0.903 23.9%, 0.949 26.1%, 0.984 28.4%, 1.01 30.7%, 1.027 33%, 1.038 35.2%, 1.044 37.5%, 1.045 39.8%, 1.044 42%, 1.041 44.3%, 1.036 46.6%, 1.031 48.9%, 1.026 51.1%, 1.021 53.4%, 1.016 55.7%, 1.012 58%, 1.009 60.2%, 1.006 62.5%, 1.003 64.8%, 1.001 67%, 1 69.3%, 0.999 71.6%, 0.998 76.1%, 0.998 85.2%, 0.999 92%, 1);
+  --dur-bouncy: 880ms;
+  --spring-quick: linear(0, 0.02 2.2%, 0.07 4.4%, 0.139 6.7%, 0.217 8.9%, 0.299 11.1%, 0.381 13.3%, 0.46 15.6%, 0.533 17.8%, 0.601 20%, 0.661 22.2%, 0.715 24.4%, 0.763 26.7%, 0.804 28.9%, 0.839 31.1%, 0.869 33.3%, 0.894 35.6%, 0.915 37.8%, 0.933 40%, 0.948 42.2%, 0.959 44.4%, 0.969 46.7%, 0.977 48.9%, 0.983 51.1%, 0.988 53.3%, 0.991 55.6%, 0.994 57.8%, 0.996 60%, 0.998 62.2%, 1 66.7%, 1);
+  --dur-quick: 450ms;
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 html {
@@ -39,136 +65,287 @@ html {
   scroll-behavior: auto;
   background-color: var(--bg-hero);
   color: var(--text-on-dark);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Inter', system-ui,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   overflow-x: hidden;
   background-color: var(--bg-hero);
-  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  letter-spacing: -0.011em;
 }
 
-.theme-transition {
-  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+/* Keyboard focus: one visible ring everywhere */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 
-/* =========================================================
-   Dual-Label Vertical Roll Button
-   ========================================================= */
-.roll-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+@layer components {
+  /* ── Type ─────────────────────────────────────────────── */
+  .t-display {
+    font-family: theme('fontFamily.display');
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+  }
+  .t-section {
+    font-family: theme('fontFamily.display');
+    font-weight: 700;
+    font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .t-title {
+    font-family: theme('fontFamily.display');
+    font-weight: 700;
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .t-lead {
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+
+  /* ── Buttons: capsules, 44px targets, quick spring on press ── */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    overflow: hidden;
+    transition: transform var(--dur-quick) var(--spring-quick), background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+  .btn-sm {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  .btn-lg {
+    min-height: 52px;
+    padding: 0 26px;
+    font-size: 17px;
+  }
+  .btn-icon {
+    width: 44px;
+    padding: 0;
+  }
+
+  /* The one primary action: vermilion, with a light sweep on hover
+     (adapted from Watermelon UI "Shimmer Button", MIT) */
+  .btn-accent {
+    background-color: var(--accent-fill);
+    color: #fff;
+  }
+  .btn-accent:hover {
+    background-color: #bb2a19;
+  }
+  .btn-accent::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.28) 50%, transparent 80%);
+    transform: translateX(-110%);
+    transition: transform 0.7s var(--ease-out);
+    pointer-events: none;
+  }
+  .btn-accent:hover::after {
+    transform: translateX(110%);
+  }
+
+  /* Solid secondary buttons */
+  .btn-white {
+    background-color: #fff;
+    color: #0a0a0a;
+  }
+  .btn-white:hover {
+    background-color: #e8e8ed;
+  }
+  .btn-black {
+    background-color: #1d1d1f;
+    color: #fff;
+  }
+  .btn-black:hover {
+    background-color: #3a3a3c;
+  }
+
+  /* Quiet buttons: a fill, no border */
+  .btn-ghost-dark {
+    background-color: rgb(255 255 255 / 0.12);
+    color: #fff;
+  }
+  .btn-ghost-dark:hover {
+    background-color: rgb(255 255 255 / 0.2);
+  }
+  .btn-ghost-light {
+    background-color: rgb(0 0 0 / 0.06);
+    color: #1d1d1f;
+  }
+  .btn-ghost-light:hover {
+    background-color: rgb(0 0 0 / 0.1);
+  }
+
+  /* Plain underlined text link */
+  .link-quiet {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: opacity 0.2s var(--ease-out);
+  }
+  .link-quiet:hover {
+    opacity: 0.7;
+  }
+
+  /* ── Liquid Glass: navigation layer only ──────────────── */
+  .glass-bar,
+  .glass-sheet {
+    position: relative;
+    isolation: isolate;
+    color: #f5f5f7;
+    background-image: linear-gradient(180deg, var(--glass-spec-soft), transparent 46%);
+    /* Prefixed line first, same value (apple-design: build tools keep the last one) */
+    -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(1.8) brightness(1.06);
+    backdrop-filter: blur(var(--glass-blur, 16px)) saturate(1.8) brightness(1.06);
+  }
+  .glass-bar {
+    --glass-blur: 16px;
+    background-color: var(--glass-tint);
+    box-shadow: inset 0 0 0 0.5px var(--glass-edge), inset 0 0 14px -2px rgb(255 255 255 / 0.06),
+      var(--glass-shadow);
+  }
+  .glass-sheet {
+    --glass-blur: 30px;
+    background-color: var(--glass-tint-thick);
+    box-shadow: inset 0 0 0 0.5px var(--glass-edge), inset 0 0 22px -4px rgb(255 255 255 / 0.06),
+      var(--glass-shadow-raised);
+  }
+  /* Specular rim: brightest at the top-left and bottom-right */
+  .glass-bar::after,
+  .glass-sheet::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(135deg, var(--glass-spec) 0%, var(--glass-spec-soft) 22%,
+        rgb(255 255 255 / 0.03) 50%, var(--glass-spec-soft) 78%, var(--glass-spec) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  .scrim {
+    background-color: rgb(0 0 0 / 0.5);
+  }
+
+  /* ── Content surfaces (no glass) ─────────────────────── */
+  .surface-dark {
+    background-color: var(--bg-surface);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.08);
+  }
+  .surface-light {
+    background-color: var(--bg-mist);
+  }
+  /* A fill inside glass or a card (never glass on glass) */
+  .well {
+    background-color: rgb(255 255 255 / 0.07);
+  }
 }
 
-.roll-btn .roll-wrap {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
-  line-height: 1.25;
+/* Squircle corners where the browser supports them */
+@supports (corner-shape: squircle) {
+  .glass-bar,
+  .glass-sheet,
+  .rounded-card,
+  .rounded-sheet,
+  .rounded-panel {
+    corner-shape: squircle;
+  }
 }
 
-.roll-btn .roll-primary,
-.roll-btn .roll-secondary {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+/* Reduce transparency: glass becomes solid */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-bar,
+  .glass-sheet {
+    background-color: #1c1c1e;
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
-.roll-btn .roll-secondary {
-  position: absolute;
-  left: 0;
-  top: 100%;
-  width: 100%;
+/* Increase contrast: firmer edges and muted text */
+@media (prefers-contrast: more) {
+  :root {
+    --glass-edge: rgb(255 255 255 / 0.4);
+    --text-muted-dark: #d1d1d6;
+    --text-muted-light: #3a3a3c;
+  }
 }
 
-.roll-btn:hover .roll-primary,
-.roll-btn:focus-visible .roll-primary {
-  transform: translateY(-100%);
+/* Reduce motion: no movement, only near-instant changes */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:active {
+    transform: none;
+  }
+  .btn-accent::after {
+    display: none;
+  }
 }
 
-.roll-btn:hover .roll-secondary,
-.roll-btn:focus-visible .roll-secondary {
-  transform: translateY(-100%);
-}
-
-/* =========================================================
-   3D Extruded Rotating ORIGIN Slashed-O Emblem (Monochrome)
-   ========================================================= */
-.origin-o-scene {
-  width: 88px;
-  height: 88px;
-  perspective: 520px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.origin-o-3d {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  animation: origin-o-spin 9s linear infinite;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.origin-o-slice {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-  backface-visibility: visible;
-  transition: color 0.45s ease;
-}
-
-@keyframes origin-o-spin {
-  0%   { transform: rotateX(14deg) rotateY(0deg); }
-  50%  { transform: rotateX(-14deg) rotateY(180deg); }
-  100% { transform: rotateX(14deg) rotateY(360deg); }
-}
-
-.origin-orbit-spin {
-  animation: origin-orbit-rotate 16s linear infinite reverse;
-}
-
-@keyframes origin-orbit-rotate {
-  0%   { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-/* =========================================================
-   Subtle Analog Film Grain Overlay
-   ========================================================= */
-.film-grain::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.03;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.5px, transparent 0.5px);
-  background-size: 3px 3px;
-}
-
-/* Custom Thin Monochrome Scrollbar */
+/* Thin scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(140, 140, 140, 0.32);
+  background: rgba(140, 140, 140, 0.35);
+  border-radius: 999px;
 }

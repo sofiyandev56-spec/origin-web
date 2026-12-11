@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Lenis from 'lenis';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import HeroAldena from './components/HeroAldena';
 import OriginGenesis from './components/OriginGenesis';
@@ -57,9 +58,10 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
-  // Smooth scrolling on main showcase page
+  // Smooth scrolling on main showcase page (not for visitors who ask for reduced motion)
   useEffect(() => {
     if (page !== 'home') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const lenis = new Lenis({
       duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -97,7 +99,7 @@ export default function App() {
 
   if (page === 'hiring') {
     return (
-      <>
+      <MotionConfig reducedMotion="user">
         <HiringPage
           onBack={openHome}
           onOpenPrivacy={() => setPrivacyOpen(true)}
@@ -106,12 +108,13 @@ export default function App() {
           isOpen={privacyOpen}
           onClose={() => setPrivacyOpen(false)}
         />
-      </>
+      </MotionConfig>
     );
   }
 
   return (
-    <div className="min-h-screen selection:bg-white selection:text-black">
+    <MotionConfig reducedMotion="user">
+    <div className="min-h-screen selection:bg-accent selection:text-white">
       <Navbar onOpenModal={openModal} onOpenHiring={openHiring} />
 
       <main>
@@ -162,5 +165,6 @@ export default function App() {
         onClose={() => setPrivacyOpen(false)}
       />
     </div>
+    </MotionConfig>
   );
 }
