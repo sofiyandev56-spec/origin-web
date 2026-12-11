@@ -1,0 +1,2 @@
+# Netlify. No catch-all rule on purpose: unknown paths must get 404.html.
+/hiring    /hiring.html    200

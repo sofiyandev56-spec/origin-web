@@ -12,15 +12,23 @@
 
     <!-- Official Slashed-O SVG Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Open Graph / WhatsApp / LinkedIn Share Card -->
+    <!-- Open Graph / WhatsApp / LinkedIn Share Card.
+         vite.config.js makes the image URLs absolute and adds canonical,
+         og:url and JSON-LD from VITE_SITE_URL. -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ORIGIN" />
     <meta property="og:title" content="ORIGIN — Youth Entrepreneurship & Innovation Network" />
     <meta
       property="og:description"
       content="From campus curiosity to tested projects. ORIGIN Clubs, 8-Stage Pathway, First 90-Day School Pilot, and 100% Student-Owned IP."
     />
     <meta property="og:image" content="/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ORIGIN: From campus curiosity to tested projects." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ORIGIN — Youth Entrepreneurship & Innovation Network" />
     <meta

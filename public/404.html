@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#080808" />
+    <title>Page not found — ORIGIN</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #080808;
+        --text: #ffffff;
+        --muted: #a1a1a1;
+        --line: rgba(255, 255, 255, 0.05);
+        --fill: rgba(255, 255, 255, 0.1);
+        --rim: rgba(255, 255, 255, 0.16);
+        --accent: #e63926;
+        --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+        background-color: var(--bg);
+        background-image: linear-gradient(var(--line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size: 56px 56px;
+        background-position: center;
+        color: var(--text);
+        font: 17px/1.47 -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main { width: 100%; max-width: 560px; }
+      svg { display: block; width: 72px; height: 72px; margin: 0 0 24px -14px; }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .eyebrow::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      h1 {
+        margin: 12px 0 16px;
+        font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(48px, 12vw, 80px);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+      .lead { max-width: 42ch; color: var(--muted); }
+      nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+      a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 24px;
+        border: 1px solid var(--rim);
+        border-radius: 999px;
+        background: var(--fill);
+        color: var(--text);
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 0.35s var(--spring);
+      }
+      a.primary { border-color: var(--text); background: var(--text); color: var(--bg); }
+      a:hover { transform: scale(1.03); }
+      a:active { transform: scale(0.97); }
+      a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) {
+        a { transition: none; }
+        a:hover, a:active { transform: none; }
+      }
+      @media (prefers-contrast: more) {
+        :root { --muted: #d4d4d4; --rim: rgba(255, 255, 255, 0.6); --line: transparent; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <mask id="o-cut">
+          <rect width="64" height="64" fill="white" />
+          <line x1="12" y1="52" x2="52" y2="12" stroke="black" stroke-width="8.5" />
+        </mask>
+        <circle cx="32" cy="32" r="18" stroke="#FFFFFF" stroke-width="6.5" mask="url(#o-cut)" />
+        <polygon points="52,12 34,34 12,52 30,30" fill="#FFFFFF" />
+        <line x1="51" y1="13" x2="13" y2="51" stroke="#E63926" stroke-width="1.35" />
+      </svg>
+      <p class="eyebrow">Error 404</p>
+      <h1>Page not found.</h1>
+      <p class="lead">There is nothing at this address. Check the link, or head back to ORIGIN.</p>
+      <nav aria-label="Where to go next">
+        <a class="primary" href="/">Back to ORIGIN</a>
+        <a href="/hiring">Intern hiring</a>
+      </nav>
+    </main>
+  </body>
+</html>
