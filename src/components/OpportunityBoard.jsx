@@ -2,24 +2,26 @@ import React, { useMemo, useState } from 'react';
 import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import Sheet, { SheetFacts } from './Sheet';
 
-// Listings from external organisers. Dates are as published by each organiser
-// and still need checking against the official site before launch (plan item 15).
+// Listings from external organisers, checked against each organiser's own site on
+// 11 December 2026. State only what that site says: write "Not stated" rather than guess.
 // `deadline` is an ISO date (end of that day, local time); listings without one
-// run on an annual cycle described by `when`.
+// run on an annual cycle described by `when`. `entryClosed` marks a cycle new teams
+// can no longer join, so it is not listed as upcoming.
 const OPPORTUNITIES = [
   {
     id: 'conrad-challenge',
     title: 'The Conrad Challenge (2026–2027)',
     category: 'Global',
     deadline: '2027-01-07',
-    deadlineLabel: 'Plan due',
-    eligibility: 'Ages 13–18, teams of 2–5 students',
-    cost: 'Activation stage fee (waivers available)',
+    deadlineLabel: 'Entered teams submit by',
+    entryClosed: true,
+    eligibility: 'Ages 13–18, teams of 2–5 with an adult coach. New teams could enter until Oct 29, 2026',
+    cost: 'Entry stage free. $499 per team to submit by Jan 7. Financial aid applications closed Dec 3, 2026',
     organiser: 'Conrad Foundation & Space Center Houston',
-    window: 'Plan due Jan 7, 2027. Summit Apr 21–24, 2027',
+    window: 'Entry closed Oct 29, 2026. Entered teams submit by Jan 7, 2027 (US Central). Summit Apr 21–24, 2027',
     summary:
       'Global STEM & entrepreneurship challenge tackling aerospace, cyber-tech, energy, health, and sustainability with real business plans and prototypes.',
-    url: 'https://www.conradchallenge.org/',
+    url: 'https://conrad.spacecenter.org/',
   },
   {
     id: 'diamond-challenge',
@@ -32,7 +34,7 @@ const OPPORTUNITIES = [
     organiser: 'Horn Entrepreneurship, University of Delaware',
     window: 'Submit by Jan 14, 2027. Finals Apr 29–30, 2027',
     summary:
-      'Premier global high school business & social innovation competition offering written pitch feedback, virtual semifinals, and Limitless World Summit finals.',
+      'Premier global high school business & social innovation competition offering a written submission round, a live or virtual pitch round, and Limitless World Summit finals.',
     url: 'https://diamondchallenge.org/',
   },
   {
@@ -46,33 +48,32 @@ const OPPORTUNITIES = [
     organiser: 'Blue Ocean Student Entrepreneur Competition',
     window: 'Video pitch due Feb 21, 2027. Winners May 13, 2027',
     summary:
-      'Fully virtual global pitch competition focused on value innovation — includes a free mini-course and a 3–5 minute video pitch reviewed by experienced entrepreneurs.',
+      'Fully virtual global pitch competition focused on value innovation — includes a free mini-course and a video pitch of up to 5 minutes, reviewed by experienced entrepreneurs.',
     url: 'https://blueoceancompetition.org/',
   },
   {
     id: 'technovation-girls',
-    title: 'Technovation Girls Global Challenge (2026–2027)',
+    title: 'Technovation Challenge (2026–2027)',
     category: 'Girls in STEM',
     deadline: '2027-03-11',
     deadlineLabel: 'Registration closes',
-    eligibility: 'Girls ages 8–18, teams of 1–5',
+    eligibility: 'Ages 8–18, teams of 1–5. Girls Track, and a co-ed track new for 2027',
     cost: 'Free',
     organiser: 'Technovation Global',
     window: 'Register by Mar 11, 2027. Submit May 5, 2027',
     summary:
-      '12-week global tech entrepreneurship programme where girls build real mobile or AI applications addressing local community problems aligned with UN SDGs.',
+      'Global tech entrepreneurship programme where teams build an app or AI tool for a problem in their community. It has a Girls Track and, from 2027, a co-ed track.',
     url: 'https://technovationchallenge.org/',
   },
   {
     id: 'atl-marathon',
     title: 'ATL Marathon: national innovation challenge',
     category: 'National (India)',
-    upcoming: true,
-    when: 'Annual cycle, Atal Innovation Mission',
-    eligibility: 'Classes 6–12, ATL and non-ATL schools',
-    cost: 'Free',
+    when: 'No new cycle announced yet',
+    eligibility: 'Classes 6–12, schools across India',
+    cost: 'Not stated by the organiser',
     organiser: 'Atal Innovation Mission, NITI Aayog',
-    window: 'Annual national cycle. Check the AIM / MyGov portal',
+    window: 'The last cycle shown is 2024–25. Check the AIM portal for the next one',
     summary:
       'Flagship national innovation challenge where student squads identify local community problems and build working prototypes or MVPs, with top teams earning Student Innovator Internships.',
     url: 'https://aim.gov.in/',
@@ -81,11 +82,11 @@ const OPPORTUNITIES = [
     id: 'inspire-manak',
     title: 'INSPIRE Awards: MANAK',
     category: 'National (India)',
-    when: 'Annual, summer to autumn',
-    eligibility: 'Classes 6–12, ages 10–17 (school-nominated)',
-    cost: 'Free (₹10,000 DBT prototype grant for selected ideas)',
+    when: 'Annual. 2026–27 nominations closed',
+    eligibility: 'Classes 6–12, nominated by the school (Classes 11–12: Science stream only)',
+    cost: 'No fee published. ₹10,000 award for shortlisted ideas',
     organiser: 'Dept. of Science & Technology (DST) & NIF India',
-    window: 'Annual school nomination window',
+    window: '2026–27 nominations are closed. Schools nominate once a year',
     summary:
       'Original science and societal innovation ideas nominated via school portals for district, state, and national exhibitions with direct prototype support.',
     url: 'https://inspireawards-dst.gov.in/',
@@ -95,38 +96,25 @@ const OPPORTUNITIES = [
     title: 'IRIS National Science & Engineering Fair',
     category: 'National (India)',
     when: 'Annual, ISEF feeder',
-    eligibility: 'Classes 5–12, individuals or 2-student teams',
-    cost: 'Free',
+    eligibility: 'Classes 5–12, individuals or teams of two',
+    cost: '₹5,000 plus tax per project. Fee waiver for economically weaker sections (EWS)',
     organiser: 'EXSTEMPLAR Education Linkers Foundation',
-    window: 'Annual research cycle. Check the official portal',
+    window: '2026–27 submissions closed Oct 13, 2026. Runs yearly',
     summary:
-      'India’s official pre-college STEM research competition serving as the national feeder selecting Team India for the Regeneron International Science & Engineering Fair (ISEF).',
+      'National pre-college STEM research fair, affiliated with ISEF. Top performers are selected as Team India for the Regeneron International Science & Engineering Fair.',
     url: 'https://www.irisnationalfair.org/',
-  },
-  {
-    id: 'sih-junior',
-    title: 'Smart India Hackathon: Junior Edition',
-    category: 'National (India)',
-    when: 'Annual, national',
-    eligibility: 'Classes 6–12, school teams',
-    cost: 'Free',
-    organiser: 'Ministry of Education Innovation Cell (MIC) & AICTE',
-    window: 'Annual national hackathon cycle',
-    summary:
-      'Nationwide hardware and software innovation challenge inviting school teams to design practical prototypes addressing real ministry and civic problem statements.',
-    url: 'https://www.sih.gov.in/',
   },
   {
     id: 'eureka-junior',
     title: 'Eureka! Junior: IIT Bombay E-Cell',
     category: 'National (India)',
-    when: 'Annual, July to December',
-    eligibility: 'Classes 6–12, school students across India',
-    cost: 'Free',
+    when: 'Annual cycle',
+    eligibility: 'Classes 6–12, solo or teams of up to 3',
+    cost: 'Not stated by the organiser',
     organiser: 'Entrepreneurship Cell (E-Cell), IIT Bombay',
-    window: 'Annual cycle. Opens mid-summer (finals in December)',
+    window: 'Runs yearly. Check the official site for the next dates',
     summary:
-      'One of Asia’s largest school business-model and entrepreneurship competitions featuring workshops, mentorship, and an offline national finale at IIT Bombay.',
+      'National business-model competition for school students, with entrepreneurship training, mentoring for shortlisted teams and a final round.',
     url: 'https://www.ecell.in/eurekajunior/',
   },
 ];
@@ -151,7 +139,7 @@ function statusOf(opp, now) {
   // Whole calendar days from today to the deadline day (0 on the day itself)
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const daysLeft = Math.round((new Date(y, m - 1, d) - today) / DAY);
-  return { kind: 'open', upcoming: true, date: end, daysLeft };
+  return { kind: 'open', upcoming: !opp.entryClosed, date: end, daysLeft };
 }
 
 function StatusText({ opp, status }) {
@@ -160,6 +148,16 @@ function StatusText({ opp, status }) {
     return (
       <span className="text-white/45">
         Deadline passed <span className="sr-only">on {dateFormat.format(status.date)}</span>
+      </span>
+    );
+  }
+  if (opp.entryClosed) {
+    return (
+      <span className="flex flex-col sm:items-end">
+        <span className="text-white/70">Closed to new teams</span>
+        <span className="text-white/55">
+          {opp.deadlineLabel} {dateFormat.format(status.date)}
+        </span>
       </span>
     );
   }
@@ -182,7 +180,8 @@ export default function OpportunityBoard({ onOpenModal }) {
   const now = useMemo(() => new Date(), []);
   const rows = useMemo(() => {
     const withStatus = OPPORTUNITIES.map((o) => ({ ...o, status: statusOf(o, now) }));
-    const rank = (o) => (o.status.kind === 'open' ? 0 : o.status.kind === 'annual' ? (o.status.upcoming ? 1 : 2) : 3);
+    // Open to enter first, then listings with no open date, then passed deadlines
+    const rank = (o) => (o.status.upcoming ? 0 : o.status.kind === 'passed' ? 2 : 1);
     withStatus.sort((a, b) => rank(a) - rank(b) || (a.status.date || 0) - (b.status.date || 0));
     return withStatus.filter((o) => {
       if (filter === 'upcoming') return o.status.upcoming;
@@ -255,7 +254,8 @@ export default function OpportunityBoard({ onOpenModal }) {
           <p className="text-[14px] leading-relaxed text-white/50 max-w-[620px]">
             Listings are curated from verified external organisers to broaden student access.
             ORIGIN is not affiliated with these programmes unless formally documented, and never
-            implies guaranteed selection or funding. Confirm exact dates on the official portal.
+            implies guaranteed selection or funding. Details were checked on 11 December 2026;
+            confirm exact dates on the official portal.
           </p>
           <button
             type="button"

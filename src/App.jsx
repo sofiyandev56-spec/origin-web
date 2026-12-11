@@ -136,7 +136,7 @@ export default function App() {
         {/* 6. For Schools: Give vs. Get + 2-Page PDF + 8-Point Rubric */}
         <PrincipalBriefRubric onOpenModal={openModal} />
 
-        {/* 7. Curated Opportunity Noticeboard & Real 2027 Deadlines */}
+        {/* 7. Curated Opportunity Noticeboard */}
         <OpportunityBoard onOpenModal={openModal} />
 
         {/* 8. First 90-Day School Pilot Accordion (Weeks 1–13) */}
