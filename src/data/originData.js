@@ -1,12 +1,13 @@
-// 6 Core Pillars for the 2x3 Expanding Hover Grid (aligned with ORIGIN Dec 2026 Package)
+// Content from the ORIGIN December 2026 institutional package.
+// Titles are sentence case; the section components decide what shows on the
+// surface and what waits behind a "details" button.
+
+// Six pillars (Pillars section)
 export const HERO_CARDS = [
   {
     id: 'clubs',
-    title: 'ORIGIN CLUBS',
-    tag: 'SCHOOL UNIT',
-    code: 'CLB // 01',
-    accent: '#2563EB',
-    frameBg: '#1D4ED8',
+    title: 'ORIGIN Clubs',
+    tag: 'The school unit',
     image: '/images/ecell-workshop.png',
     summary:
       'Approved school-level units (~10–15 founding students in 3–5 person project squads) operating under a named Faculty Coordinator and School Ambassador.',
@@ -18,11 +19,8 @@ export const HERO_CARDS = [
   },
   {
     id: 'sprints',
-    title: 'PROJECT SPRINTS',
-    tag: 'THEMED CHALLENGES',
-    code: 'SPR // 02',
-    accent: '#D94826',
-    frameBg: '#991B1B',
+    title: 'Project sprints',
+    tag: 'Themed challenges',
     image: '/images/venture-sprint.png',
     summary:
       'Short, time-bound work cycles around sustainability, accessibility, education, public services, local commerce, health awareness, mobility, and responsible tech.',
@@ -34,11 +32,8 @@ export const HERO_CARDS = [
   },
   {
     id: 'pathway',
-    title: 'CONTINUITY NETWORK',
-    tag: 'INTER-SCHOOL',
-    code: 'NET // 03',
-    accent: '#E59A1A',
-    frameBg: '#18181B',
+    title: 'Continuity network',
+    tag: 'Between schools',
     image: '/images/pathway-blueprint.png',
     summary:
       'More than a club or isolated event: ORIGIN links campus projects with inter-school peer reviews, bounded mentor feedback, and verified opportunity pathways.',
@@ -50,11 +45,8 @@ export const HERO_CARDS = [
   },
   {
     id: 'pilot',
-    title: 'FIRST 90-DAY PILOT',
-    tag: '13-WEEK VALIDATION',
-    code: 'PLT // 90D',
-    accent: '#32C77A',
-    frameBg: '#14532D',
+    title: 'First 90-day pilot',
+    tag: '13 weeks to test the model',
     image: '/images/delhi-pilot.png',
     summary:
       'A deliberately focused institutional pilot proving club rhythm, safeguarding, faculty workload, and measurable student outcomes before expanding.',
@@ -66,11 +58,8 @@ export const HERO_CARDS = [
   },
   {
     id: 'schools',
-    title: 'INSTITUTIONAL FIT',
-    tag: 'WHAT SCHOOLS GET',
-    code: 'SCH // 05',
-    accent: '#D97706',
-    frameBg: '#78350F',
+    title: 'Institutional fit',
+    tag: 'What schools get',
     image: '/images/prestartup-fund.png',
     summary:
       'Built to support schools without replacing their authority. Zero specialist equipment required; modest local resources and full school schedule control.',
@@ -82,11 +71,8 @@ export const HERO_CARDS = [
   },
   {
     id: 'safeguarding',
-    title: 'SAFEGUARDING & IP',
-    tag: 'STUDENT PROTECTION',
-    code: 'IP // 100%',
-    accent: '#E5E7EB',
-    frameBg: '#27272A',
+    title: 'Safeguarding and IP',
+    tag: 'Student protection',
     image: '/images/safeguarding-charter.png',
     summary:
       'Safeguarding is a core operating requirement, not an appendix. Students retain full ownership of their ideas, prototypes, code, designs, and research.',
@@ -98,35 +84,10 @@ export const HERO_CARDS = [
   },
 ];
 
-// Aldena Hero 01/04 Cycling Highlights
-export const HERO_SPOTLIGHT_TICKS = [
-  {
-    num: '01/04',
-    title: 'Youth Innovation Network',
-    copy: 'Turning real-world problems into tested projects through ORIGIN Clubs, structured challenges, and showcases.',
-  },
-  {
-    num: '02/04',
-    title: '8-Stage ORIGIN Pathway',
-    copy: 'Problem → Idea → Build → Test → Pitch → Connect → Opportunity → Venture. Continuity beyond one-off events.',
-  },
-  {
-    num: '03/04',
-    title: 'First 90-Day School Pilot',
-    copy: 'A disciplined 13-week school pilot testing club rhythm, safeguards, and real student portfolios before scaling.',
-  },
-  {
-    num: '04/04',
-    title: 'Safeguards & Student IP',
-    copy: 'Faculty-coordinated campus clubs with minimum data collection and 100% student-owned original work.',
-  },
-];
-
-// Official 8-Stage ORIGIN Pathway (Page 3 & Page 5 of Dec 2026 Package)
+// The 8-stage ORIGIN pathway (pages 3 and 5 of the December 2026 package)
 export const BUILDER_CYCLE = [
   {
     id: 'problem',
-    num: '01',
     title: 'Problem',
     subtitle: 'Observe a setting, speak to users, and define one specific problem.',
     detail:
@@ -135,16 +96,13 @@ export const BUILDER_CYCLE = [
       'Every ORIGIN Club journey starts with problem-first thinking. Rather than forcing students to pitch buzzword startups, teams run structured observation exercises, permission-based interviews, and desk research inside their school and community.',
       'A team moves forward only when they can articulate a specific, understandable problem backed by real stakeholder observations.',
     ],
-    artifact: 'Problem Brief & Observations',
+    artifact: 'Problem brief and observations',
     cadence: 'Weeks 5–6',
-    supervision: 'Faculty Coordinator & School Ambassador',
+    supervision: 'Faculty Coordinator and School Ambassador',
     image: '/images/ecell-workshop.png',
-    secondaryImage: '/images/pathway-blueprint.png',
-    tint: 'rgba(10, 10, 10, 0.56)',
   },
   {
     id: 'idea',
-    num: '02',
     title: 'Idea',
     subtitle: 'Generate multiple options and select a feasible, ethical response.',
     detail:
@@ -153,16 +111,13 @@ export const BUILDER_CYCLE = [
       'Good ideas survive scrutiny. During the Idea stage, student squads generate several distinct solution directions rather than falling in love with their first guess.',
       'Each candidate is filtered through an Idea Feasibility Checklist covering target users, low-cost buildability, ethical safety, and scope boundaries.',
     ],
-    artifact: 'Idea Note & Feasibility Check',
+    artifact: 'Idea note and feasibility check',
     cadence: 'Weeks 7–8',
-    supervision: 'Project Lead & Faculty Coordinator',
+    supervision: 'Project Lead and Faculty Coordinator',
     image: '/images/pathway-blueprint.png',
-    secondaryImage: '/images/venture-sprint.png',
-    tint: 'rgba(14, 12, 11, 0.58)',
   },
   {
     id: 'build',
-    num: '03',
     title: 'Build',
     subtitle: 'Plan tasks and create a basic model, service flow, or prototype.',
     detail:
@@ -171,16 +126,13 @@ export const BUILDER_CYCLE = [
       'ORIGIN is built around learning by doing. Students never need expensive lab hardware or prior coding backgrounds to build.',
       'Working in 3–5 student squads, teams turn their validated idea into a working prototype, mock-up, or process map while maintaining a clear shared task record.',
     ],
-    artifact: 'Prototype v1 & Task Record',
+    artifact: 'Prototype v1 and task record',
     cadence: 'Weeks 9–10',
-    supervision: 'Build & Design Lead · Mentors',
+    supervision: 'Build and Design Lead, with mentors',
     image: '/images/venture-sprint.png',
-    secondaryImage: '/images/prestartup-fund.png',
-    tint: 'rgba(10, 12, 16, 0.6)',
   },
   {
     id: 'test',
-    num: '04',
     title: 'Test',
     subtitle: 'Seek feedback, test assumptions safely, and document iterations.',
     detail:
@@ -189,16 +141,13 @@ export const BUILDER_CYCLE = [
       'Every project undergoes risk screening before testing—prohibiting unsafe experiments, unapproved medical or financial advice, unlawful data collection, or unpermitted public deployment.',
       'Feedback leads to documented revisions in an Iteration Log, proving how evidence reshaped the team’s solution.',
     ],
-    artifact: 'Test Plan & Iteration Log',
+    artifact: 'Test plan and iteration log',
     cadence: 'Weeks 11–12',
-    supervision: 'Faculty Coordinator & Reviewers',
+    supervision: 'Faculty Coordinator and reviewers',
     image: '/images/prestartup-fund.png',
-    secondaryImage: '/images/pathway-blueprint.png',
-    tint: 'rgba(16, 12, 10, 0.58)',
   },
   {
     id: 'pitch',
-    num: '05',
     title: 'Pitch',
     subtitle: 'Explain the problem, solution, evidence, limitations, and next steps.',
     detail:
@@ -207,16 +156,13 @@ export const BUILDER_CYCLE = [
       'In Week 13, teams present their complete Project Portfolio to educators, peers, and invited practitioners. Honest discussion of limitations and unknowns is treated as a strength.',
       'Reviewers score projects across 8 transparent rubric criteria and provide written next-step recommendations—never reducing a student’s worth to a single score.',
     ],
-    artifact: 'Short Pitch & Project Portfolio',
-    cadence: 'Week 13 Showcase',
-    supervision: 'School Administration & Reviewers',
+    artifact: 'Short pitch and project portfolio',
+    cadence: 'Week 13 showcase',
+    supervision: 'School administration and reviewers',
     image: '/images/delhi-pilot.png',
-    secondaryImage: '/images/ecell-workshop.png',
-    tint: 'rgba(10, 11, 14, 0.62)',
   },
   {
     id: 'connect',
-    num: '06',
     title: 'Connect',
     subtitle: 'Present work to peers across schools, educators, and mentors.',
     detail:
@@ -225,16 +171,13 @@ export const BUILDER_CYCLE = [
       'Campus clubs often operate in isolation. ORIGIN’s school-to-network architecture enables inter-school collaboration without removing institutional oversight.',
       'Mentors provide structured domain insights through official, transparent channels—with all external introductions strictly consented and school-approved.',
     ],
-    artifact: 'Review Notes & Consented Intros',
-    cadence: 'Inter-School Network',
-    supervision: 'School & ORIGIN Coordination',
+    artifact: 'Review notes and consented introductions',
+    cadence: 'Inter-school network',
+    supervision: 'School and ORIGIN coordination',
     image: '/images/ecell-workshop.png',
-    secondaryImage: '/images/safeguarding-charter.png',
-    tint: 'rgba(12, 14, 13, 0.58)',
   },
   {
     id: 'opportunity',
-    num: '07',
     title: 'Opportunity',
     subtitle: 'Navigate verified competitions, showcases, and learning programmes.',
     detail:
@@ -243,16 +186,13 @@ export const BUILDER_CYCLE = [
       'Many capable students miss competitions, scholarships, and showcases simply because they lack an insider network. ORIGIN bridges that gap through transparent Opportunity Navigation.',
       'Every listing includes verified eligibility and official sources—with zero implied guarantees of selection or funding.',
     ],
-    artifact: 'Opportunity Plan & Submissions',
-    cadence: 'Ongoing Pathway',
-    supervision: 'Mentor & Opportunity Coordination',
+    artifact: 'Opportunity plan and submissions',
+    cadence: 'Ongoing',
+    supervision: 'Mentor and opportunity coordination',
     image: '/images/safeguarding-charter.png',
-    secondaryImage: '/images/delhi-pilot.png',
-    tint: 'rgba(13, 14, 12, 0.6)',
   },
   {
     id: 'venture',
-    num: '08',
     title: 'Venture',
     subtitle: 'Explore sustained development, pilots, or responsible venture formation.',
     detail:
@@ -261,63 +201,61 @@ export const BUILDER_CYCLE = [
       'ORIGIN’s progression ladder directs different student projects to the right next step: a stronger portfolio, an external showcase, an academic deep dive, or responsible early venture formation.',
       'Students retain ownership of their original IP, and any future commercialisation or legal decision is guided with parents, guardians, and independent professionals.',
     ],
-    artifact: 'Development & Governance Roadmap',
-    cadence: 'Post-Pilot Progression',
-    supervision: 'Students, Guardians & Advisors',
+    artifact: 'Development and governance roadmap',
+    cadence: 'After the pilot',
+    supervision: 'Students, guardians and advisors',
     image: '/images/delhi-pilot.png',
-    secondaryImage: '/images/venture-sprint.png',
-    tint: 'rgba(9, 10, 12, 0.62)',
   },
 ];
 
-// Official First 90-Day Pilot Design (Weeks 1–13)
+// First 90-day pilot (weeks 1–13)
 export const SPRINT_PHASES = [
   {
-    num: '001',
-    title: 'Institutional Alignment',
-    duration: 'WEEKS 1–2',
+    title: 'Institutional alignment',
+    duration: 'Weeks 1–2',
+    weeks: 2,
     desc: 'Meet school leadership, explain pilot scope, appoint the Faculty Coordinator, and confirm permissions, schedule, and safeguarding protocols.',
     deliverable: 'School feedback, approved pilot scope & named coordinator',
   },
   {
-    num: '002',
-    title: 'Club Formation',
-    duration: 'WEEKS 3–4',
+    title: 'Club formation',
+    duration: 'Weeks 3–4',
+    weeks: 2,
     desc: 'Invite or select the founding student cohort (10–15 students), introduce the 8-stage ORIGIN pathway, form 3–5 student squads, and establish team charters.',
     deliverable: 'School-held cohort list, team charters & baseline survey',
   },
   {
-    num: '003',
-    title: 'Problem Discovery',
-    duration: 'WEEKS 5–6',
+    title: 'Problem discovery',
+    duration: 'Weeks 5–6',
+    weeks: 2,
     desc: 'Run structured problem-framing exercises around age-appropriate themes (sustainability, accessibility, education, public services, local commerce, health, or responsible tech).',
     deliverable: 'Written problem briefs & prioritised challenge selection',
   },
   {
-    num: '004',
-    title: 'Idea & Feasibility',
-    duration: 'WEEKS 7–8',
+    title: 'Idea and feasibility',
+    duration: 'Weeks 7–8',
+    weeks: 2,
     desc: 'Generate multiple solution options and evaluate target users, practical feasibility, safety risks, and low-cost resource requirements.',
     deliverable: 'Idea notes & completed feasibility checklist',
   },
   {
-    num: '005',
     title: 'Build',
-    duration: 'WEEKS 9–10',
+    duration: 'Weeks 9–10',
+    weeks: 2,
     desc: 'Create low-cost physical prototypes, mock-ups, simple software demonstrations, or service walkthroughs while maintaining a shared project log.',
     deliverable: 'Working prototype v1 & documented task record',
   },
   {
-    num: '006',
-    title: 'Test & Iterate',
-    duration: 'WEEKS 11–12',
+    title: 'Test and iterate',
+    duration: 'Weeks 11–12',
+    weeks: 2,
     desc: 'Gather permitted user feedback under safe supervision, revise prototypes cleanly, and document honest limitations and trade-offs.',
     deliverable: 'Test notes & prototype v2 (or justified revised concept)',
   },
   {
-    num: '007',
-    title: 'Review & Next Steps',
-    duration: 'WEEK 13',
+    title: 'Review and next steps',
+    duration: 'Week 13',
+    weeks: 1,
     desc: 'Host an internal showcase and rubric-based review, compile the full pilot evaluation report with school feedback, and jointly decide to continue, revise, or pause.',
     deliverable: 'Student project portfolios, pilot evaluation & next-phase plan',
   },
@@ -326,37 +264,34 @@ export const SPRINT_PHASES = [
 export const JOIN_TRACKS = [
   {
     id: 'school',
-    category: 'SCHOOLS & PRINCIPALS',
-    meta: 'FIRST 90-DAY PILOT',
+    category: 'Schools and principals',
     title: 'Explore an ORIGIN Club pilot at your school',
-    hoverText:
-      'Start with an exploratory conversation—one faculty coordinator, a 10–15 student founding cohort, modest classroom tools, and full school control.',
+    blurb:
+      'Start with a conversation: one faculty coordinator, a 10–15 student founding cohort, modest classroom tools and full school control.',
     image: '/images/ecell-workshop.png',
-    cta: 'Start School Conversation',
+    cta: 'Start a school conversation',
   },
   {
     id: 'student',
-    category: 'SCHOOL STUDENTS',
-    meta: '3–5 PERSON SQUADS',
+    category: 'School students',
     title: 'Move from curiosity to tested projects',
-    hoverText:
-      'No existing startup idea or expensive kit needed. Bring curiosity in research, design, tech, or communication and ship real evidence-backed prototypes.',
+    blurb:
+      'No startup idea or expensive kit needed. Bring curiosity in research, design, tech or communication, and build evidence-backed prototypes in 3–5 person squads.',
     image: '/images/pathway-blueprint.png',
-    cta: 'Express Student Interest',
+    cta: 'Express student interest',
   },
   {
     id: 'contributor',
-    category: 'MENTORS & COLLABORATORS',
-    meta: 'BOUNDED · VERIFIED',
+    category: 'Mentors and collaborators',
     title: 'Support student builders through approved channels',
-    hoverText:
-      'Join as a domain practitioner, college ecosystem partner, or technical builder helping students test ideas responsibly with clear written scope.',
+    blurb:
+      'For domain practitioners, college ecosystem partners and technical builders, helping students test ideas responsibly with a clear written scope.',
     image: '/images/prestartup-fund.png',
     cta: 'Collaborate with ORIGIN',
   },
 ];
 
-// Official FAQ directly from Section 20 (Pages 12–13 of Dec 2026 Package)
+// Official FAQ (section 20, pages 12–13 of the December 2026 package)
 export const FAQS = [
   {
     q: 'Is ORIGIN just another school E-Cell?',

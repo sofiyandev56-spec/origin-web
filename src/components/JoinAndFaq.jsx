@@ -1,144 +1,98 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import { JOIN_TRACKS, FAQS } from '../data/originData';
 
 export default function JoinAndFaq({ onOpenModal }) {
-  const [openFaq, setOpenFaq] = useState(0);
+  const [openFaq, setOpenFaq] = useState(-1);
+  const reduce = useReducedMotion();
 
   return (
-    <section
-      id="join"
-      className="relative scroll-mt-16 py-28 md:py-36 theme-transition"
-      style={{
-        backgroundColor: 'var(--bg-light)',
-        color: 'var(--text-on-light)',
-      }}
-    >
-      <div className="max-w-[1360px] mx-auto px-5 md:px-10">
-        {/* Aldena Editorial Header */}
-        <div className="text-center max-w-xl mx-auto mb-16">
-          <h2 className="font-sans font-semibold text-4xl sm:text-5xl md:text-[58px] tracking-[-0.035em] leading-[1.04]">
-            Join the network.
-          </h2>
-          <p className="mt-4 text-sm sm:text-base" style={{ color: 'var(--text-muted-light)' }}>
-            Three transparent pathways for school principals, student squads, and domain mentors
-            to explore an ORIGIN Club pilot.
-          </p>
+    <section id="join" className="relative scroll-mt-20 bg-black text-white py-24 md:py-36">
+      <div className="max-w-[1240px] mx-auto px-5 md:px-10">
+        <div className="max-w-[720px] mb-12 md:mb-16">
+          <h2 className="t-section">Join the network.</h2>
+          <p className="t-lead mt-5 text-white/65">Three ways in: for schools, for students and for mentors.</p>
         </div>
 
-        {/* Aldena 3-Column Sharp Cards with Dark-Wash Curtain Hover (Video 3, 00:12-00:14) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 mb-28">
+        {/* Three cards; each whole card is one button */}
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
           {JOIN_TRACKS.map((track) => (
-            <article
-              key={track.id}
-              className="group relative cursor-pointer flex flex-col"
-            >
-              <div className="relative aspect-[4/4.3] overflow-hidden mb-4 bg-black">
-                <img
-                  src={track.image}
-                  alt={track.title}
-                  className="w-full h-full object-cover grayscale contrast-[1.08] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
-                />
-
-                {/* Top-Left Clean Mono Stamp (Aldena exact — no multi-line pill wrapping!) */}
-                <div className="absolute top-3.5 left-4 right-4 z-10 font-mono text-[10px] uppercase tracking-[0.16em] text-white drop-shadow sm:whitespace-nowrap md:whitespace-normal xl:whitespace-nowrap">
-                  {track.category} <span className="mx-1.5 opacity-60">·</span> {track.meta}
-                </div>
-
-                {/* Hover Dark Wash Curtain + Rising Bottom Summary */}
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 text-white">
-                  <p className="text-xs sm:text-sm leading-relaxed text-white/95 translate-y-3 group-hover:translate-y-0 group-focus-within:translate-y-0 [@media(hover:none)]:translate-y-0 transition-transform duration-300">
-                    {track.hoverText}
-                  </p>
-                </div>
-              </div>
-
-              <h3 className="font-sans font-medium text-lg sm:text-xl leading-snug mb-2 group-hover:opacity-75 transition-opacity">
-                {track.title}
-              </h3>
-              {/* One real button whose ::after stretches over the whole card */}
+            <li key={track.id}>
               <button
                 type="button"
                 onClick={() => onOpenModal(track.id)}
-                aria-label={`${track.cta}: ${track.title}`}
-                className="self-start text-left font-mono text-[10px] uppercase tracking-[0.18em] font-semibold whitespace-nowrap after:absolute after:inset-0 after:z-20 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-[#e63926]"
-                style={{ color: 'var(--accent)' }}
+                className="group w-full h-full flex flex-col text-left rounded-card bg-graphite overflow-hidden transition-transform duration-300 ease-apple-out active:scale-[0.98]"
               >
-                {track.cta} →
+                <span className="block relative aspect-[16/10] overflow-hidden">
+                  <img
+                    src={track.image}
+                    alt=""
+                    loading="lazy"
+                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-[1.04] transition-[filter,transform] duration-700 ease-apple-out"
+                  />
+                </span>
+                <span className="flex-1 flex flex-col p-6">
+                  <span className="text-[14px] text-white/55">{track.category}</span>
+                  <span className="mt-1.5 font-display font-bold text-[22px] leading-tight tracking-[-0.025em]">
+                    {track.title}
+                  </span>
+                  <span className="mt-3 text-[15px] leading-relaxed text-white/70 flex-1">{track.blurb}</span>
+                  <span className="mt-6 btn btn-sm btn-white self-start pointer-events-none">{track.cta}</span>
+                </span>
               </button>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        {/* Institutional Transparency FAQ */}
-        <div
-          className="pt-20 border-t grid grid-cols-1 lg:grid-cols-12 gap-12"
-          style={{ borderColor: 'var(--border-light)' }}
-        >
+        {/* FAQ */}
+        <div className="mt-24 md:mt-32 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           <div className="lg:col-span-4">
-            <div
-              className="font-mono text-[10px] uppercase tracking-[0.22em] mb-3"
-              style={{ color: 'var(--accent)' }}
-            >
-              TRANSPARENCY & FAQ
-            </div>
-            <h3 className="font-serif text-4xl sm:text-5xl leading-[1.04] mb-4">
+            <h3 className="font-display font-bold text-[32px] sm:text-[40px] leading-[1.05] tracking-[-0.035em]">
               Honest answers before you commit.
             </h3>
-            <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted-light)' }}>
-              Clear, transparent answers distinguishing our working pilot proposal from confirmed
-              outcomes — zero hype, zero hidden commitments.
+            <p className="mt-4 text-[16px] leading-relaxed text-white/60">
+              What is a working proposal today, and what is confirmed.
             </p>
           </div>
 
-          <div className="lg:col-span-8">
+          <ul className="lg:col-span-8 border-t border-white/10">
             {FAQS.map((item, idx) => {
               const isOpen = openFaq === idx;
+              const panelId = `faq-panel-${idx}`;
               return (
-                <div
-                  key={item.q}
-                  className="py-5 border-b"
-                  style={{ borderColor: 'var(--border-light)' }}
-                >
+                <li key={item.q} className="border-b border-white/10">
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="w-full flex items-center justify-between gap-4 text-left"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    className="w-full min-h-[60px] py-4 flex items-center justify-between gap-4 text-left rounded-[12px]"
                   >
-                    <span className="font-sans font-medium text-base sm:text-lg">{item.q}</span>
-                    <span
-                      className="w-7 h-7 flex items-center justify-center shrink-0 transition-transform duration-300"
-                      style={{
-                        color: isOpen ? 'var(--accent)' : 'var(--text-on-light)',
-                        transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
-                      }}
-                    >
-                      <Plus className="w-4 h-4" />
-                    </span>
+                    <span className="text-[17px] sm:text-[19px] font-semibold tracking-[-0.02em]">{item.q}</span>
+                    <Plus
+                      className={`w-5 h-5 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-45 text-accent' : 'text-white/60'}`}
+                      aria-hidden="true"
+                    />
                   </button>
                   <AnimatePresence initial={false}>
                     {isOpen && (
                       <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                        id={panelId}
+                        initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                        animate={reduce ? { opacity: 1 } : { height: 'auto', opacity: 1 }}
+                        exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
                         className="overflow-hidden"
                       >
-                        <p
-                          className="pt-3 pr-8 text-sm leading-relaxed"
-                          style={{ color: 'var(--text-muted-light)' }}
-                        >
-                          {item.a}
-                        </p>
+                        <p className="pb-5 pr-8 text-[16px] leading-relaxed text-white/70">{item.a}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </div>
       </div>
     </section>

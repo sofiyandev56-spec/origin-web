@@ -12,15 +12,6 @@ const NAV_LINKS = [
   { label: 'Join', href: '#join' },
 ];
 
-// Kept so older imports still build while sections move to the .btn classes
-export function RollButton({ children, onClick, className = '', style = {} }) {
-  return (
-    <button type="button" onClick={onClick} className={className} style={style}>
-      {children}
-    </button>
-  );
-}
-
 // Three bars that fold into an X (adapted from uiverse.io, Galahhad "old-falcon-43", MIT)
 function MenuIcon({ open }) {
   const bar = 'absolute left-0 h-[2px] w-[18px] rounded-full bg-current transition-all duration-300 ease-apple-out';

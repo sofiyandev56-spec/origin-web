@@ -1,27 +1,30 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence, useScroll } from 'framer-motion';
-import { ArrowLeft, ArrowRight, X } from 'lucide-react';
+import { motion, AnimatePresence, useScroll, useReducedMotion } from 'framer-motion';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { BUILDER_CYCLE } from '../data/originData';
-import useDialog from '../hooks/useDialog';
+import { useMediaQuery } from '../hooks/useViewport';
+import Sheet, { SheetFacts } from './Sheet';
+
+const TOTAL = BUILDER_CYCLE.length;
+const FADE_MASK = 'linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent)';
 
 export default function CorsoSpotlight({ onOpenModal }) {
   const containerRef = useRef(null);
   const [activeIdx, setActiveIdx] = useState(0);
-  const [monographStage, setMonographStage] = useState(null);
+  const [sheetIdx, setSheetIdx] = useState(0);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const prevIdxRef = useRef(0);
-  const dialogRef = useDialog(monographStage !== null, () => setMonographStage(null));
+  const reduce = useReducedMotion();
+  const sm = useMediaQuery('(min-width: 640px)');
+  const md = useMediaQuery('(min-width: 768px)');
+  // Row pitch follows the type size (44 / 64 / 84px) so names never overlap
+  const rowPitch = md ? 96 : sm ? 74 : 52;
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end'],
-  });
+  const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start start', 'end end'] });
 
   useEffect(() => {
     const unsubscribe = scrollYProgress.on('change', (v) => {
-      const idx = Math.min(
-        BUILDER_CYCLE.length - 1,
-        Math.max(0, Math.floor(v * BUILDER_CYCLE.length))
-      );
+      const idx = Math.min(TOTAL - 1, Math.max(0, Math.floor(v * TOTAL)));
       if (idx !== prevIdxRef.current) {
         prevIdxRef.current = idx;
         setActiveIdx(idx);
@@ -30,150 +33,118 @@ export default function CorsoSpotlight({ onOpenModal }) {
     return () => unsubscribe();
   }, [scrollYProgress]);
 
-  const handleSelectStage = useCallback((idx, openSheet = false) => {
+  const select = useCallback((idx) => {
     setActiveIdx(idx);
     prevIdxRef.current = idx;
-    if (openSheet) setMonographStage(BUILDER_CYCLE[idx]);
   }, []);
 
+  const openStage = (idx) => {
+    setSheetIdx(idx);
+    setSheetOpen(true);
+  };
+
   const current = BUILDER_CYCLE[activeIdx];
+  const stage = BUILDER_CYCLE[sheetIdx];
 
   return (
-    <section id="cycle" ref={containerRef} className="relative scroll-mt-16 h-[310vh] bg-black text-white">
-      {/* Sticky Full-Viewport Corso Gallery Stage */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center">
-        {/* Cross-Fading Full-Bleed Film Photography */}
+    <section id="cycle" ref={containerRef} className="relative scroll-mt-20 h-[300vh] bg-black text-white">
+      <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex items-center">
+        {/* Photograph for the current stage, cross-fading */}
         <AnimatePresence mode="sync">
           <motion.div
             key={current.id}
-            initial={{ opacity: 0, scale: 1.06 }}
+            initial={{ opacity: 0, scale: reduce ? 1 : 1.04 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: reduce ? 0.15 : 0.8, ease: [0.32, 0.72, 0, 1] }}
             className="absolute inset-0"
+            aria-hidden="true"
           >
-            <img
-              src={current.image}
-              alt={current.title}
-              className="w-full h-full object-cover grayscale-[70%] contrast-[1.08]"
-            />
+            <img src={current.image} alt="" className="w-full h-full object-cover grayscale brightness-[0.4]" />
             <div
               className="absolute inset-0"
-              style={{
-                background: `linear-gradient(125deg, ${current.tint} 0%, rgba(6,6,6,0.66) 55%, rgba(6,6,6,0.88) 100%)`,
-              }}
+              style={{ background: 'linear-gradient(100deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.75) 100%)' }}
             />
           </motion.div>
         </AnimatePresence>
 
-        {/* Corso Minimal 3-Column Top Micro Header */}
-        <div className="absolute top-20 left-5 right-5 md:left-10 md:right-10 z-20 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-white/75">
-          <span>The 8-Stage ORIGIN Pathway</span>
-          <span className="hidden sm:inline">Stage {current.num} / 08 — {current.artifact}</span>
-          <span>Click any stage to read</span>
-        </div>
-
-        {/* Center Editorial Grid */}
-        <div className="relative z-20 max-w-[1380px] w-full mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left Minimalist Caption Block */}
+        <div className="relative z-20 max-w-[1240px] w-full mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          {/* Section title and the current stage, one sentence */}
           <div className="lg:col-span-5 order-2 lg:order-1">
+            <h2 className="text-[15px] font-semibold text-white/60 mb-3">The 8-stage pathway</h2>
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: reduce ? 0 : 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                className="p-6 sm:p-8 border backdrop-blur-md bg-black/45"
-                style={{ borderColor: 'rgba(255,255,255,0.16)' }}
+                exit={{ opacity: 0, y: reduce ? 0 : -8 }}
+                transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
               >
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] mb-4">
-                  <span style={{ color: 'var(--accent)' }}>
-                    STAGE {current.num} · {current.cadence}
-                  </span>
-                  <span className="text-white/60">{current.artifact}</span>
-                </div>
-                <h3 className="font-serif text-3xl sm:text-4xl leading-[1.08] mb-3 text-white">
-                  {current.subtitle}
-                </h3>
-                <p className="text-sm leading-relaxed text-white/75 mb-6">{current.detail}</p>
-                <button
-                  type="button"
-                  onClick={() => setMonographStage(current)}
-                  className="font-mono text-[10px] uppercase tracking-[0.2em] px-4 py-2.5 border border-white/30 hover:bg-white hover:text-black transition-colors whitespace-nowrap"
-                >
-                  Open Stage Monograph →
-                </button>
+                <p className="text-[14px] text-white/55 mb-2 tabular-nums">
+                  Stage {activeIdx + 1} of {TOTAL}
+                </p>
+                <p className="t-title text-white">{current.subtitle}</p>
               </motion.div>
             </AnimatePresence>
+            <button type="button" onClick={() => openStage(activeIdx)} className="btn btn-white mt-7">
+              Read the {current.title} stage
+            </button>
           </div>
 
-          {/* Right/Center Corso Giant Vertical Typography Wheel */}
-          <div className="lg:col-span-7 order-1 lg:order-2 flex items-center justify-center">
-            <div className="relative h-[300px] sm:h-[390px] md:h-[470px] w-full flex items-center justify-center overflow-hidden">
-              <div className="relative w-full flex flex-col items-center">
-                {BUILDER_CYCLE.map((stage, idx) => {
-                  const diff = idx - activeIdx;
-                  const isActive = diff === 0;
-                  const yOffset = diff * 68;
-                  const opacity = isActive ? 1 : Math.max(0.09, 0.45 - Math.abs(diff) * 0.13);
-                  const scale = isActive ? 1.05 : Math.max(0.84, 0.96 - Math.abs(diff) * 0.04);
-
-                  return (
-                    <motion.button
-                      key={stage.id}
+          {/* The wheel: stage names roll past the centre as you scroll */}
+          <div className="lg:col-span-7 order-1 lg:order-2">
+            <ol
+              aria-label="Pathway stages"
+              className="relative h-[230px] sm:h-[360px] md:h-[440px] flex items-center justify-center overflow-hidden"
+              style={{ maskImage: FADE_MASK, WebkitMaskImage: FADE_MASK }}
+            >
+              {BUILDER_CYCLE.map((s, idx) => {
+                const diff = idx - activeIdx;
+                const isActive = diff === 0;
+                return (
+                  <motion.li
+                    key={s.id}
+                    className="absolute"
+                    animate={{
+                      y: diff * rowPitch,
+                      opacity: isActive ? 1 : Math.max(0.12, 0.42 - Math.abs(diff) * 0.12),
+                      scale: isActive ? 1 : 0.9,
+                    }}
+                    transition={{ type: 'spring', stiffness: 225, damping: 28 }}
+                  >
+                    <button
                       type="button"
-                      onClick={() => handleSelectStage(idx, isActive)}
-                      animate={{ y: yOffset, opacity, scale }}
-                      transition={{ type: 'spring', stiffness: 225, damping: 28 }}
-                      className="absolute flex items-baseline gap-4 cursor-pointer focus:outline-none group whitespace-nowrap"
+                      onClick={() => (isActive ? openStage(idx) : select(idx))}
+                      tabIndex={isActive ? 0 : -1}
+                      aria-current={isActive ? 'step' : undefined}
+                      aria-label={isActive ? `${s.title}: read about this stage` : `Show stage ${idx + 1}, ${s.title}`}
+                      className="px-3 rounded-[14px] font-display font-extrabold text-[44px] sm:text-[64px] md:text-[84px] leading-none tracking-[-0.045em] whitespace-nowrap text-white"
                     >
-                      <span
-                        className="font-mono text-xs tracking-[0.2em]"
-                        style={{ color: isActive ? 'var(--accent)' : 'rgba(255,255,255,0.4)' }}
-                      >
-                        {stage.num}
-                      </span>
-                      <span
-                        className={`font-serif text-5xl sm:text-6xl md:text-[78px] tracking-[-0.025em] leading-none transition-colors ${
-                          isActive ? 'text-white' : 'text-white/65 group-hover:text-white'
-                        }`}
-                      >
-                        {stage.title}
-                      </span>
-                      {isActive && (
-                        <span className="hidden md:inline-block font-mono text-[10px] tracking-[0.16em] uppercase text-white/75 ml-2">
-                          Click to read
-                        </span>
-                      )}
-                    </motion.button>
-                  );
-                })}
-              </div>
-            </div>
+                      {s.title}
+                    </button>
+                  </motion.li>
+                );
+              })}
+            </ol>
           </div>
         </div>
 
-        {/* Bottom Stage Indicator & Thin Progress Rail */}
-        <div className="absolute bottom-14 left-5 right-5 md:left-10 md:right-10 z-20 flex items-center justify-between gap-6">
-          <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/60 shrink-0 whitespace-nowrap">
-            {current.num} / 08 · {current.title}
-          </div>
-
-          <div className="flex-1 max-w-md flex items-center gap-1.5">
-            {BUILDER_CYCLE.map((stage, idx) => (
+        {/* Progress rail: eight jump buttons with 44px targets */}
+        <div className="absolute bottom-6 md:bottom-10 inset-x-5 md:inset-x-10 z-20 flex justify-center">
+          <div className="flex w-full max-w-md">
+            {BUILDER_CYCLE.map((s, idx) => (
               <button
-                key={stage.id}
+                key={s.id}
                 type="button"
-                onClick={() => handleSelectStage(idx, false)}
-                className="flex-1 h-[2px] bg-white/20 overflow-hidden cursor-pointer"
-                aria-label={`Jump to ${stage.title}`}
+                onClick={() => select(idx)}
+                aria-label={`Show stage ${idx + 1}, ${s.title}`}
+                className="flex-1 h-11 flex items-center px-0.5 rounded-full"
               >
-                <div
-                  className="h-full transition-all duration-300"
+                <span
+                  className="block w-full h-[3px] rounded-full transition-colors duration-300"
                   style={{
-                    width: idx <= activeIdx ? '100%' : '0%',
-                    backgroundColor: idx === activeIdx ? 'var(--accent)' : 'rgba(255,255,255,0.75)',
+                    backgroundColor:
+                      idx === activeIdx ? '#e63926' : idx < activeIdx ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.22)',
                   }}
                 />
               </button>
@@ -182,160 +153,68 @@ export default function CorsoSpotlight({ onOpenModal }) {
         </div>
       </div>
 
-      {/* CORSO FULL-SCREEN WHITE EDITORIAL MONOGRAPH OVERLAY (from Video 1, 00:06-00:09!) */}
-      <AnimatePresence>
-        {monographStage && (
-          <motion.div
-            ref={dialogRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="monograph-title"
-            tabIndex={-1}
-            data-lenis-prevent
-            initial={{ y: '100%' }}
-            animate={{ y: '0%' }}
-            exit={{ y: '100%' }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[100] bg-[#FAF8F5] text-[#141312] overflow-y-auto overscroll-contain focus:outline-none"
-          >
-            {/* Top Sticky Close Bar */}
-            <div className="sticky top-0 z-20 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-black/10 px-6 md:px-12 h-16 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
-              <span>
-                All Stages / <strong>{monographStage.title}</strong>
-              </span>
+      <Sheet
+        open={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        size="lg"
+        kicker={`Stage ${sheetIdx + 1} of ${TOTAL}`}
+        title={stage.title}
+        footer={
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                setSheetOpen(false);
+                requestAnimationFrame(() => onOpenModal('school'));
+              }}
+              className="btn btn-accent"
+            >
+              Run this at your school
+            </button>
+            <div className="ml-auto flex gap-2">
               <button
                 type="button"
-                onClick={() => setMonographStage(null)}
-                className="inline-flex items-center gap-2 px-3 py-1.5 border border-black/20 hover:bg-black hover:text-white transition-colors"
+                onClick={() => setSheetIdx((sheetIdx - 1 + TOTAL) % TOTAL)}
+                className="btn btn-icon well text-white hover:bg-white/15"
+                aria-label="Previous stage"
               >
-                <span>Close Monograph</span>
-                <X className="w-3.5 h-3.5" />
+                <ChevronLeft />
+              </button>
+              <button
+                type="button"
+                onClick={() => setSheetIdx((sheetIdx + 1) % TOTAL)}
+                className="btn btn-icon well text-white hover:bg-white/15"
+                aria-label="Next stage"
+              >
+                <ChevronRight />
               </button>
             </div>
-
-            {/* Corso Asymmetric Print Essay Layout */}
-            <div className="max-w-[1320px] mx-auto px-6 md:px-12 py-14 md:py-20">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-16">
-                <div className="lg:col-span-5">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-black/45 mb-3">
-                    ORIGIN BUILDER CYCLE · STAGE {monographStage.num}
-                  </div>
-                  <h2 id="monograph-title" className="font-serif text-6xl md:text-7xl leading-[0.95] tracking-[-0.03em]">
-                    {monographStage.title}
-                  </h2>
-                </div>
-
-                <div className="lg:col-span-7 space-y-6">
-                  {monographStage.essay.map((para, i) => (
-                    <p key={i} className="text-base sm:text-lg leading-relaxed text-black/80">
-                      {para}
-                    </p>
-                  ))}
-
-                  {/* Corso Metadata Spec Table */}
-                  <div className="pt-8 mt-8 border-t border-black/15 grid grid-cols-1 sm:grid-cols-3 gap-6 font-mono text-xs">
-                    <div>
-                      <div className="text-[10px] uppercase tracking-[0.18em] text-black/45 mb-1">
-                        Core Artifact
-                      </div>
-                      <div className="font-medium text-black">{monographStage.artifact}</div>
-                    </div>
-                    <div>
-                      <div className="text-[10px] uppercase tracking-[0.18em] text-black/45 mb-1">
-                        Timeline
-                      </div>
-                      <div className="font-medium text-black">{monographStage.cadence}</div>
-                    </div>
-                    <div>
-                      <div className="text-[10px] uppercase tracking-[0.18em] text-black/45 mb-1">
-                        Supervision
-                      </div>
-                      <div className="font-medium text-black">{monographStage.supervision}</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Full-Bleed Architectural Image + 2-Column Diptych (Exact Corso 00:08 layout) */}
-              <div className="space-y-4">
-                <div className="w-full aspect-[16/8.5] overflow-hidden bg-black">
-                  <img
-                    src={monographStage.image}
-                    alt={monographStage.title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="aspect-[16/10] overflow-hidden bg-black">
-                    <img
-                      src={monographStage.secondaryImage}
-                      alt={`${monographStage.title} detail`}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="p-8 sm:p-10 bg-[#141312] text-[#F3EFEA] flex flex-col justify-between">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/50">
-                      ORIGIN CLUB DELIVERABLE STANDARD
-                    </div>
-                    <div className="my-6">
-                      <div className="font-serif text-3xl sm:text-4xl leading-snug mb-3">
-                        {monographStage.subtitle}
-                      </div>
-                      <p className="text-sm text-white/70 leading-relaxed">
-                        Every ORIGIN squad logs verifiable evidence at this stage before advancing
-                        into the next sprint checkpoint.
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMonographStage(null);
-                        onOpenModal('school');
-                      }}
-                      className="self-start px-5 py-3 font-mono text-[10px] uppercase tracking-[0.18em]"
-                      style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
-                    >
-                      Run This Sprint at Your School →
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Next / Previous Stage Navigation */}
-              <div className="mt-14 pt-8 border-t border-black/15 flex items-center justify-between font-mono text-xs uppercase tracking-[0.16em]">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const prev =
-                      (BUILDER_CYCLE.findIndex((s) => s.id === monographStage.id) -
-                        1 +
-                        BUILDER_CYCLE.length) %
-                      BUILDER_CYCLE.length;
-                    setMonographStage(BUILDER_CYCLE[prev]);
-                  }}
-                  className="inline-flex items-center gap-2 hover:opacity-60"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                  <span>Previous Stage</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const next =
-                      (BUILDER_CYCLE.findIndex((s) => s.id === monographStage.id) + 1) %
-                      BUILDER_CYCLE.length;
-                    setMonographStage(BUILDER_CYCLE[next]);
-                  }}
-                  className="inline-flex items-center gap-2 hover:opacity-60"
-                >
-                  <span>Next Stage</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </>
+        }
+      >
+        <p className="text-[20px] font-semibold leading-snug tracking-[-0.02em] text-white">{stage.subtitle}</p>
+        <p className="mt-4 text-[17px] leading-relaxed text-white/80">{stage.detail}</p>
+        <img src={stage.image} alt="" className="mt-6 w-full aspect-[16/8] object-cover rounded-[20px]" />
+        <div className="mt-6 space-y-4">
+          {stage.essay.map((para) => (
+            <p key={para.slice(0, 24)} className="text-[16px] leading-relaxed text-white/80">
+              {para}
+            </p>
+          ))}
+        </div>
+        <div className="mt-7">
+          <SheetFacts
+            facts={[
+              ['What the team produces', stage.artifact],
+              ['When', stage.cadence],
+              ['Supervision', stage.supervision],
+            ]}
+          />
+        </div>
+        <p className="mt-5 text-[14px] text-white/55">
+          Every ORIGIN squad logs evidence at this stage before moving to the next.
+        </p>
+      </Sheet>
     </section>
   );
 }

@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Check, ShieldCheck, ArrowUpRight, FileDown, Sparkles } from 'lucide-react';
-import { RollButton } from './Navbar';
+import { FileDown, ChevronDown, ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
+import Sheet, { SheetList } from './Sheet';
 
 const SCHOOL_GIVES = [
   'One named Faculty Coordinator as campus point of contact',
@@ -20,58 +19,53 @@ const ORIGIN_PROVIDES = [
   'Complete end-of-pilot evaluation report summarising student outcomes',
 ];
 
+const AUTONOMY =
+  'Participating schools are never asked to endorse unverified claims, commit funding, purchase specialist equipment, or surrender authority over student safeguarding.';
+
 const RUBRIC_CRITERIA = [
   {
-    num: '01',
-    name: 'Problem Definition',
+    name: 'Problem definition',
     question: 'Is the problem specific, understandable, and supported by observations or credible research?',
     evidence: 'Written 1-page Problem Brief citing concrete campus/community friction rather than vague slogans.',
     feedback: '“Narrowed from ‘campus waste’ to ‘uneven segregation in Block B lunchrooms’ with 3 days of observation logs.”',
   },
   {
-    num: '02',
-    name: 'User Understanding',
+    name: 'User understanding',
     question: 'Has the team considered who experiences the problem and what they actually need?',
     evidence: 'Dated, consent-aware notes from stakeholder conversations highlighting recurring pain points.',
     feedback: '“Spoke with 12 students and 3 cafeteria staff; discovered bin height and signage clarity were the primary blockers.”',
   },
   {
-    num: '03',
-    name: 'Solution Relevance',
+    name: 'Solution relevance',
     question: 'Does the proposed solution directly address the stated problem?',
     evidence: 'Idea note comparing at least 2–3 candidate approaches and justifying why the selected path fits.',
     feedback: '“Skipped building an unnecessary mobile app and designed color-coded visual tray stations instead.”',
   },
   {
-    num: '04',
     name: 'Feasibility',
     question: 'Can the team explain resources, constraints, risks, and a realistic next step?',
     evidence: 'Completed Idea Feasibility Checklist using low-cost, readily available school or digital materials.',
     feedback: '“Build cost kept under ₹400 using recycled cardboard signage and school printouts; zero special hardware needed.”',
   },
   {
-    num: '05',
-    name: 'Prototype & Evidence',
+    name: 'Prototype and evidence',
     question: 'Has the team built or demonstrated something tangible and documented what happened?',
     evidence: 'Working mock-up, paper/cardboard prototype, software walkthrough, or service simulation + task log.',
     feedback: '“Ran a 3-day lunchroom mock-up trial with photos and daily count logs showing measurable reduction in sorting errors.”',
   },
   {
-    num: '06',
     name: 'Iteration',
     question: 'Did feedback lead to meaningful improvement or a justified change in direction?',
     evidence: 'Clear v1 → v2 change record documenting what failed during testing and what was revised.',
     feedback: '“Initial text labels were ignored in rush hour; v2 replaced text with 3 bold iconography zones and doubled compliance.”',
   },
   {
-    num: '07',
-    name: 'Ethics & Safety',
+    name: 'Ethics and safety',
     question: 'Has the team considered privacy, inclusion, safety, permissions, and unintended effects?',
     evidence: 'Pre-test risk check, faculty sign-off, zero unconsented personal data, and safe testing boundaries.',
     feedback: '“No student faces photographed without consent; coordinator approved trial placement before testing began.”',
   },
   {
-    num: '08',
     name: 'Communication',
     question: 'Can the team explain the work clearly, including honest limitations and unknowns?',
     evidence: 'Structured Week 13 portfolio presentation articulating both validated wins and open questions.',
@@ -79,313 +73,190 @@ const RUBRIC_CRITERIA = [
   },
 ];
 
-export default function PrincipalBriefRubric({ onOpenModal }) {
-  const [activeTab, setActiveTab] = useState('schools');
-  const [selectedRubric, setSelectedRubric] = useState(0);
+function RubricList() {
+  const [open, setOpen] = useState(0);
+  return (
+    <>
+      <p className="text-[16px] leading-relaxed text-white/80 mb-5">
+        Reviewers look at eight criteria and give written feedback with a next step. A numeric score
+        is never used as a proxy for a student’s worth.
+      </p>
+      <ul className="space-y-2">
+        {RUBRIC_CRITERIA.map((c, idx) => {
+          const isOpen = open === idx;
+          const panelId = `rubric-panel-${idx}`;
+          return (
+            <li key={c.name} className="well rounded-[18px]">
+              <button
+                type="button"
+                onClick={() => setOpen(isOpen ? -1 : idx)}
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                className="w-full min-h-[52px] px-4 flex items-center justify-between gap-3 text-left rounded-[18px]"
+              >
+                <span className="flex items-baseline gap-3">
+                  <span className="w-4 tabular-nums text-[14px] text-white/45">{idx + 1}</span>
+                  <span className="text-[16px] font-semibold text-white">{c.name}</span>
+                </span>
+                <ChevronDown
+                  className={`w-5 h-5 text-white/60 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                />
+              </button>
+              {isOpen && (
+                <div id={panelId} className="px-4 pb-4 pl-11 space-y-3 text-[15px] leading-relaxed">
+                  <p className="text-white">{c.question}</p>
+                  <p className="text-white/70">
+                    <span className="text-white/50">Expected evidence: </span>
+                    {c.evidence}
+                  </p>
+                  <p className="text-white/70">
+                    <span className="text-white/50">Sample written review: </span>
+                    {c.feedback}
+                  </p>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-5 text-[14px] text-white/55">
+        The sample reviews are illustrative examples of the written format, not results from a
+        completed pilot.
+      </p>
+    </>
+  );
+}
 
-  const currentCriterion = RUBRIC_CRITERIA[selectedRubric];
+const TILES = [
+  {
+    id: 'gives',
+    title: 'What a school gives',
+    text: 'A coordinator, a room and one session every one or two weeks.',
+    cta: 'See all five',
+    dark: false,
+  },
+  {
+    id: 'provides',
+    title: 'What ORIGIN provides',
+    text: 'A handbook, challenge briefs, written reviews and an end-of-pilot report.',
+    cta: 'See all five',
+    dark: true,
+  },
+  {
+    id: 'rubric',
+    title: 'How projects are reviewed',
+    text: 'Eight criteria, with written feedback instead of a single score.',
+    cta: 'See the rubric',
+    dark: false,
+  },
+];
+
+const SHEET_TITLES = {
+  gives: 'What ORIGIN asks of a school',
+  provides: 'What ORIGIN provides',
+  rubric: 'The 8-point review rubric',
+};
+
+export default function PrincipalBriefRubric({ onOpenModal }) {
+  const [open, setOpen] = useState(false);
+  const [which, setWhich] = useState('gives');
+  const show = (name) => {
+    setWhich(name);
+    setOpen(true);
+  };
 
   return (
-    <section
-      id="schools"
-      className="relative scroll-mt-16 py-28 md:py-36 border-t theme-transition"
-      style={{
-        backgroundColor: 'var(--bg-light)',
-        color: 'var(--text-on-light)',
-        borderColor: 'var(--border-light)',
-      }}
-    >
-      <div className="max-w-[1360px] mx-auto px-5 md:px-10">
-        {/* Header + Tab Switcher */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
-          <div className="max-w-2xl">
-            <div
-              className="font-mono text-[10px] uppercase tracking-[0.24em] mb-3"
-              style={{ color: 'var(--accent)' }}
+    <section id="schools" className="relative scroll-mt-20 bg-white text-ink py-24 md:py-36">
+      <div className="max-w-[1240px] mx-auto px-5 md:px-10">
+        <div className="max-w-[760px]">
+          <h2 className="t-section">Clear terms for every school.</h2>
+          <p className="t-lead mt-5 text-[#6e6e73]">
+            Schools keep full authority over permissions, safety and the timetable.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <button type="button" onClick={() => onOpenModal('school')} className="btn btn-lg btn-accent">
+              Discuss a pilot
+            </button>
+            <a
+              href={SITE_CONFIG.principalBriefPdfPath}
+              download="ORIGIN_Principal_Summary.pdf"
+              className="btn btn-lg btn-ghost-light"
             >
-              FOR PRINCIPALS & EDUCATORS · PILOT OVERVIEW & RUBRIC
-            </div>
-            <h2 className="font-serif text-4xl sm:text-5xl md:text-[62px] leading-[1.02] tracking-[-0.025em]">
-              Zero hype. Complete institutional clarity.
-            </h2>
-          </div>
-
-          {/* Crisp Architectural Mode Tabs */}
-          <div className="flex items-stretch max-w-full border p-1 self-start lg:self-end" style={{ borderColor: 'var(--border-light)' }}>
-            {[
-              { id: 'schools', label: '01 · What Schools Get' },
-              { id: 'rubric', label: '02 · 8-Point Review Rubric' },
-            ].map((t) => {
-              const active = activeTab === t.id;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setActiveTab(t.id)}
-                  className="px-3 sm:px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors sm:whitespace-nowrap"
-                  style={{
-                    backgroundColor: active ? 'var(--text-on-light)' : 'transparent',
-                    color: active ? 'var(--bg-light)' : 'var(--text-muted-light)',
-                  }}
-                >
-                  {t.label}
-                </button>
-              );
-            })}
+              <FileDown />
+              Principal brief (PDF)
+            </a>
           </div>
         </div>
 
-        {/* Tab Body */}
-        <AnimatePresence mode="wait">
-          {activeTab === 'schools' ? (
-            <motion.div
-              key="schools-tab"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.3 }}
-              className="space-y-8"
-            >
-              {/* Side-by-Side Comparison Grid */}
-              <div
-                className="grid grid-cols-1 lg:grid-cols-2 border"
-                style={{ borderColor: 'var(--border-light)' }}
+        <ul className="mt-14 md:mt-20 grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+          {TILES.map((t) => (
+            <li key={t.id}>
+              <button
+                type="button"
+                onClick={() => show(t.id)}
+                className={`group w-full h-full min-h-[220px] rounded-card p-7 flex flex-col justify-between text-left transition-transform duration-300 ease-apple-out active:scale-[0.98] ${
+                  t.dark ? 'bg-ink text-white' : 'bg-mist text-ink'
+                }`}
               >
-                {/* Left: School Contribution */}
-                <div
-                  className="p-7 sm:p-10 border-b lg:border-b-0 lg:border-r"
-                  style={{
-                    backgroundColor: 'var(--card-light)',
-                    borderColor: 'var(--border-light)',
-                  }}
+                <span>
+                  <span className="block font-display font-bold text-[24px] leading-tight tracking-[-0.025em]">
+                    {t.title}
+                  </span>
+                  <span className={`block mt-3 text-[16px] leading-relaxed ${t.dark ? 'text-white/70' : 'text-[#6e6e73]'}`}>
+                    {t.text}
+                  </span>
+                </span>
+                <span
+                  className={`mt-6 inline-flex items-center gap-1.5 text-[15px] font-semibold ${t.dark ? 'text-white' : 'text-accent-ink'}`}
                 >
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-60">
-                      POTENTIAL SCHOOL CONTRIBUTION
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] px-2.5 py-1 border" style={{ borderColor: 'var(--border-light)' }}>
-                      MODEST SCOPE
-                    </span>
-                  </div>
-                  <h3 className="font-serif text-3xl mb-6">What ORIGIN asks of a school</h3>
-                  <ul className="space-y-4">
-                    {SCHOOL_GIVES.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-sm leading-relaxed">
-                        <span
-                          className="mt-1 w-4 h-4 flex items-center justify-center shrink-0 border"
-                          style={{ borderColor: 'var(--border-light)' }}
-                        >
-                          <Check className="w-2.5 h-2.5" />
-                        </span>
-                        <span style={{ color: 'var(--text-muted-light)' }}>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Right: What ORIGIN Provides */}
-                <div className="p-7 sm:p-10 bg-[#0b0b0b] text-[#f3efea]">
-                  <div className="flex items-center justify-between mb-6">
-                    <span
-                      className="font-mono text-[10px] uppercase tracking-[0.2em]"
-                      style={{ color: 'var(--accent)' }}
-                    >
-                      PROPOSED ORIGIN DELIVERY
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] px-2.5 py-1 border border-white/15 text-white/75">
-                      13-WEEK PILOT
-                    </span>
-                  </div>
-                  <h3 className="font-serif text-3xl mb-6 text-white">What ORIGIN provides</h3>
-                  <ul className="space-y-4">
-                    {ORIGIN_PROVIDES.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-sm leading-relaxed">
-                        <span
-                          className="mt-1 w-4 h-4 flex items-center justify-center shrink-0"
-                          style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
-                        >
-                          <Check className="w-2.5 h-2.5" />
-                        </span>
-                        <span className="text-white/80">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              {/* Principal Trust Bar + 1-Click Pilot Brief Download */}
-              <div
-                className="p-6 sm:p-8 border flex flex-col lg:flex-row lg:items-center justify-between gap-6"
-                style={{
-                  borderColor: 'var(--border-light)',
-                  backgroundColor: 'var(--card-light)',
-                }}
-              >
-                <div className="flex items-start gap-3.5 max-w-2xl">
-                  <ShieldCheck
-                    className="w-5 h-5 shrink-0 mt-0.5"
-                    style={{ color: 'var(--accent)' }}
-                  />
-                  <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-muted-light)' }}>
-                    <strong style={{ color: 'var(--text-on-light)' }}>School Autonomy Guarantee:</strong>{' '}
-                    Participating schools are never asked to endorse unverified claims, commit
-                    funding, purchase specialist equipment, or surrender authority over student
-                    safeguarding.
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 shrink-0">
-                  <a
-                    href={SITE_CONFIG.principalBriefPdfPath}
-                    download="ORIGIN_Principal_Summary.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-3 border font-mono text-[10px] uppercase tracking-[0.16em] hover:bg-black hover:text-white transition-colors whitespace-nowrap"
-                    style={{ borderColor: 'var(--border-light)' }}
-                  >
-                    <FileDown className="w-3.5 h-3.5" />
-                    <span>2-Page Principal Brief (PDF)</span>
-                  </a>
-                  <RollButton
-                    onClick={() => onOpenModal('school')}
-                    className="px-5 py-3 bg-black text-white font-mono text-[10px] font-semibold uppercase tracking-[0.16em] whitespace-nowrap hover:bg-black/85 transition-colors"
-                    icon={<ArrowUpRight className="w-3.5 h-3.5" />}
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#e63926] mr-1" />
-                    Discuss a Pilot
-                  </RollButton>
-                </div>
-              </div>
-            </motion.div>
-          ) : (
-            <motion.div
-              key="rubric-tab"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.3 }}
-              className="grid grid-cols-1 lg:grid-cols-12 border"
-              style={{ borderColor: 'var(--border-light)' }}
-            >
-              {/* Left: Interactive 8-Criterion Selector */}
-              <div
-                className="lg:col-span-5 border-b lg:border-b-0 lg:border-r divide-y"
-                style={{
-                  borderColor: 'var(--border-light)',
-                  backgroundColor: 'var(--card-light)',
-                }}
-              >
-                {RUBRIC_CRITERIA.map((c, idx) => {
-                  const active = selectedRubric === idx;
-                  return (
-                    <button
-                      key={c.num}
-                      type="button"
-                      onClick={() => setSelectedRubric(idx)}
-                      className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left transition-colors"
-                      style={{
-                        backgroundColor: active ? '#0b0b0b' : 'transparent',
-                        color: active ? '#f3efea' : 'var(--text-on-light)',
-                        borderColor: 'var(--border-light)',
-                      }}
-                    >
-                      <span className="flex items-center gap-3.5">
-                        <span
-                          className="font-mono text-[10px] tracking-[0.18em]"
-                          style={{ color: active ? 'var(--accent)' : 'var(--text-muted-light)' }}
-                        >
-                          {c.num}
-                        </span>
-                        <span className="font-sans font-medium text-sm sm:text-base">
-                          {c.name}
-                        </span>
-                      </span>
-                      <span className="font-mono text-[10px] opacity-55">
-                        {active ? 'VIEWING →' : 'INSPECT'}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Right: Live Rubric Inspector Panel */}
-              <div className="lg:col-span-7 p-7 sm:p-11 bg-[#0b0b0b] text-[#f3efea] flex flex-col justify-between">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={currentCriterion.num}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.25 }}
-                    className="space-y-6"
-                  >
-                    <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
-                      <span style={{ color: 'var(--accent)' }}>
-                        REVIEW STANDARD · CRITERION {currentCriterion.num} / 08
-                      </span>
-                      <span className="text-white/50">WRITTEN FEEDBACK STANDARD</span>
-                    </div>
-
-                    <h3 className="font-serif text-4xl sm:text-5xl leading-tight">
-                      {currentCriterion.name}
-                    </h3>
-
-                    <div className="space-y-5 pt-4 border-t border-white/10">
-                      <div>
-                        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45 mb-1.5">
-                          What Reviewers Look For
-                        </div>
-                        <p className="text-base sm:text-lg text-white leading-relaxed">
-                          {currentCriterion.question}
-                        </p>
-                      </div>
-
-                      <div>
-                        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45 mb-1.5">
-                          Expected Student Artefact
-                        </div>
-                        <p className="text-sm text-white/80 leading-relaxed">
-                          {currentCriterion.evidence}
-                        </p>
-                      </div>
-
-                      <div
-                        className="p-5 border"
-                        style={{
-                          borderColor: 'rgba(255,255,255,0.12)',
-                          backgroundColor: 'rgba(255,255,255,0.03)',
-                        }}
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                          <div
-                            className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em]"
-                            style={{ color: 'var(--accent)' }}
-                          >
-                            <Sparkles className="w-3.5 h-3.5" />
-                            <span>Sample Written Review Format</span>
-                          </div>
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 border border-white/15 font-mono text-[9px] uppercase tracking-[0.16em] text-white/75">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#d97706]" />
-                            <span>Illustrative Example · Not a Completed Pilot</span>
-                          </span>
-                        </div>
-                        <p className="font-serif italic text-lg sm:text-xl text-white/90 leading-snug">
-                          {currentCriterion.feedback}
-                        </p>
-                      </div>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-
-                <div className="mt-8 pt-5 border-t border-white/10 text-xs text-white/50">
-                  Every ORIGIN review delivers written feedback and a concrete next-step
-                  recommendation — never using a numeric score as a proxy for a student’s worth.
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+                  {t.cta}
+                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
+
+      <Sheet
+        open={open}
+        onClose={() => setOpen(false)}
+        title={SHEET_TITLES[which]}
+        kicker="For schools"
+        size={which === 'rubric' ? 'lg' : 'md'}
+        footer={
+          which !== 'rubric' && (
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                requestAnimationFrame(() => onOpenModal('school'));
+              }}
+              className="btn btn-accent w-full sm:w-auto"
+            >
+              Discuss a pilot
+            </button>
+          )
+        }
+      >
+        {which === 'gives' && (
+          <>
+            <SheetList items={SCHOOL_GIVES} />
+            <div className="mt-7 well rounded-[18px] p-5">
+              <h3 className="text-[16px] font-semibold text-white">School autonomy guarantee</h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-white/75">{AUTONOMY}</p>
+            </div>
+          </>
+        )}
+        {which === 'provides' && (
+          <>
+            <p className="text-[16px] text-white/70 mb-5">Proposed delivery for a 13-week pilot.</p>
+            <SheetList items={ORIGIN_PROVIDES} />
+          </>
+        )}
+        {which === 'rubric' && <RubricList />}
+      </Sheet>
     </section>
   );
 }

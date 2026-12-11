@@ -42,7 +42,7 @@
   --ring: #0a84ff;
 
   /* Glass (dark navigation layer) */
-  --glass-tint: rgb(28 28 31 / 0.6);
+  --glass-tint: rgb(28 28 31 / 0.74);
   --glass-tint-thick: rgb(28 28 31 / 0.86);
   --glass-edge: rgb(255 255 255 / 0.14);
   --glass-spec: rgb(255 255 255 / 0.42);
