@@ -1,0 +1,278 @@
+<!doctype html>
+<!--
+  Editable source of public/docs/ORIGIN_Principal_Summary.pdf (two A4 pages).
+  Rebuild from the repo root after editing:
+
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
+      --print-to-pdf=public/docs/ORIGIN_Principal_Summary.pdf \
+      "file://$PWD/docs/principal-summary/principal-summary.html"
+
+  Set in Helvetica, as the original was. Do not switch to SF Pro: Chrome embeds it as
+  Type 3 shapes, and copying or searching the PDF then breaks words (and the email).
+  Each .page is exactly one sheet and clips what overflows, so look at both pages.
+  print.css is the apple-design PDF kit stylesheet, copied unchanged.
+-->
+<html lang="en" class="paper">
+<head>
+<meta charset="utf-8">
+<title>ORIGIN — Principal Summary Brief (First 90-Day School Pilot)</title>
+<link rel="stylesheet" href="print.css">
+<style>
+  /* This is a fixed two-page brief: each page carries its own header and footer. */
+  @page { size: A4; margin: 0; @bottom-left { content: none } @bottom-right { content: none } }
+
+  :root {
+    --font-text: Helvetica, "Helvetica Neue", Arial, sans-serif;
+    --font-display: Helvetica, "Helvetica Neue", Arial, sans-serif;
+    --ink: #0a0a0a; --text: #222; --muted: #555; --line: #dcdcdc; --well: #f5f5f5;
+    --red: #cc2f1d;      /* small red text on white */
+    --red-lit: #e63926;  /* red on black */
+  }
+  body { font: 400 8.2pt/10pt var(--font-text); letter-spacing: 0; color: var(--text); font-variant-ligatures: none; font-feature-settings: "calt" 0; }
+  p, h2 { margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li::before, li::marker { content: none !important; }   /* the brief writes its own list marks */
+  .nw { white-space: nowrap; }
+
+  .page { position: relative; width: 210mm; height: 297mm; overflow: hidden; break-after: page; }
+  .page:last-of-type { break-after: auto; }
+  .body { position: relative; padding: 0 16mm; }   /* positioned like the header, so the PDF reads top to bottom */
+
+  /* header bands */
+  .band { position: relative; background: var(--ink); color: #fff; padding: 0 16mm; }
+  .band-1 { height: 93.5pt; }
+  .band-2 { height: 42.5pt; display: flex; align-items: center; justify-content: space-between; }
+  .brand { position: absolute; left: 41.8pt; top: 29pt; display: flex; align-items: center; }
+  .brand svg { width: 27pt; height: 27pt; }
+  .brand span { font: 700 17pt/1 var(--font-display); margin-left: 2.6pt; white-space: pre; }
+  .tagline { position: absolute; left: 16mm; top: 67.5pt; font-size: 7.8pt; line-height: 9pt; color: #b5b5b5; }
+  .meta { position: absolute; right: 16mm; top: 30pt; text-align: right; }
+  .meta p:nth-child(1) { font: 700 7.5pt/9pt var(--font-text); color: var(--red-lit); }
+  .meta p:nth-child(2) { font-size: 8pt; line-height: 10pt; margin-top: 7pt; }
+  .meta p:nth-child(3) { font-size: 7.3pt; line-height: 9pt; margin-top: 11pt; color: #a8a8a8; }
+  .band-2 h1 { margin: 0; color: #fff; display: flex; align-items: center; font: 700 9pt/11pt var(--font-text); white-space: pre; }
+  .band-2 h1 svg { width: 15pt; height: 15pt; position: absolute; left: 42.8pt; }
+  .band-2 h1 span { margin-left: 14pt; }
+  .band-2 p { font-size: 7.5pt; color: #b5b5b5; }
+
+  /* section headings: number, title, hairline */
+  h2 { display: flex; align-items: baseline; border-bottom: .6pt solid var(--line); padding-bottom: 2.5pt; font: 700 9.5pt/11.5pt var(--font-display); color: var(--ink); }
+  h2 b { width: 20pt; font-size: 7.5pt; color: var(--red); white-space: pre; font-weight: 700; }
+
+  section { margin-top: 18pt; }
+  section.first { margin-top: 16pt; }
+
+  .lead { margin-top: 3pt; font-size: 8.6pt; line-height: 12.2pt; }
+
+  /* three facts */
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6pt; margin-top: 10pt; }
+  .facts div { background: var(--well); border: .6pt solid var(--line); border-radius: 8pt; padding: 4.5pt 7pt 5.5pt; }
+  .facts p:nth-child(1) { font: 700 6.5pt/9pt var(--font-text); color: var(--red); }
+  .facts p:nth-child(2) { font: 700 11pt/14pt var(--font-display); color: var(--ink); }
+  .facts p:nth-child(3) { font-size: 7.2pt; line-height: 10pt; color: var(--muted); }
+
+  /* two-column cards */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2pt 8pt; margin-top: 8pt; }
+  .grid div { border: .5pt solid var(--line); border-radius: 6pt; padding: 3pt 6pt; height: 34.6pt; }
+  .grid h3 { margin: 0; font: 700 8.5pt/10.5pt var(--font-text); color: var(--ink); }
+  .grid h3 b { display: inline-block; width: 15pt; font-size: 7.5pt; color: var(--red); }
+  .grid p { margin: 0; font-size: 7.1pt; line-height: 8.8pt; color: var(--muted); }
+
+  .club { margin-top: 4pt; font-size: 8.2pt; line-height: 11.6pt; }
+
+  /* institutional fit */
+  .fit { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; margin-top: 10pt; }
+  .fit > div { border-radius: 10pt; padding: 8pt 8pt 9pt; min-height: 136pt; }
+  .fit .asks { background: var(--well); border: .6pt solid var(--line); }
+  .fit .gives { background: var(--ink); color: #e8e8e8; }
+  .fit h3 { margin: 0 0 4pt; font: 700 8.5pt/10.5pt var(--font-text); color: var(--ink); }
+  .fit .gives h3 { color: var(--red-lit); }
+  .fit li { display: flex; margin: 0; font-size: 7.6pt; line-height: 13.2pt; }
+  .fit li b { width: 8pt; flex: none; font-size: 8pt; }
+  .fit .gives li b { color: var(--red-lit); }
+
+  /* schedule */
+  table.plan { width: 100%; margin: 10pt 0 0; border-collapse: collapse; table-layout: fixed; font-size: 7.1pt; line-height: 9pt; }
+  .plan th { background: var(--ink); color: #fff; text-align: left; font: 700 7pt/8.4pt var(--font-text); height: 19.3pt; padding: 0 5pt; border: 0; }
+  .plan td { height: 26.1pt; padding: 9pt 5pt 0; border: 0; border-bottom: .45pt solid var(--line); vertical-align: top; }
+  .plan tr:nth-child(odd) td { background: var(--well); }
+  .plan td:nth-child(1) { font: 700 7.2pt/9pt var(--font-text); color: var(--red); white-space: nowrap; }
+  .plan td:nth-child(2) { font: 700 7.5pt/9pt var(--font-text); color: var(--ink); }
+  .plan td:nth-child(4) { font-weight: 700; color: var(--muted); }
+
+  .intro { margin-top: 3pt; font-size: 8pt; color: var(--muted); }
+  .grid.rubric { margin-top: 8pt; gap: 2pt 8pt; }
+  .grid.rubric div { height: 30pt; padding: 4pt 6pt; }
+  .grid.rubric h3 { font-size: 7.8pt; line-height: 10pt; }
+
+  /* charter */
+  .charter { margin-top: 4pt; }
+  .charter li { padding-left: 8pt; text-indent: -8pt; margin: 0 0 2.2pt; font-size: 7.6pt; line-height: 10pt; }
+  .charter li i { display: inline-block; width: 8pt; text-indent: 0; font-style: normal; font-weight: 700; color: var(--red); }
+  .charter li b { font-size: 7.8pt; color: var(--ink); white-space: pre-wrap; }
+
+  .notice { margin-top: 17pt; background: var(--well); border: .9pt solid var(--ink); border-radius: 10pt; padding: 7pt 8pt 9pt; }
+  .notice h3 { margin: 0; font: 700 7.2pt/9pt var(--font-text); color: var(--red); }
+  .notice p { margin-top: 2pt; font-size: 7.3pt; line-height: 10pt; }
+  .notice .sign { display: flex; justify-content: space-between; align-items: baseline; margin-top: 11pt; padding-top: 7pt; border-top: .6pt solid var(--line); }
+  .sign p { margin: 0; white-space: pre; }
+  .sign p:first-child { font: 700 7.8pt/10pt var(--font-text); color: var(--ink); }
+  .sign p:last-child { font-size: 7.6pt; line-height: 10pt; color: var(--muted); }
+
+  footer { position: absolute; left: 16mm; right: 16mm; bottom: 12pt; border-top: .6pt solid var(--line); padding-top: 8pt; display: flex; justify-content: space-between; font-size: 7pt; line-height: 9pt; color: var(--muted); white-space: pre; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="band band-1">
+    <div class="brand">
+      <svg viewBox="42.5 29.5 26 26" aria-hidden="true">
+        <circle cx="55.35" cy="42.52" r="8.5" fill="none" stroke="#fff" stroke-width="2.89"/>
+        <path d="M44.73 53.14 65.98 31.89" stroke="#0a0a0a" stroke-width="3.61"/>
+        <path d="M67.93 29.94 56.34 43.50 42.77 55.10 54.37 41.54Z" fill="#fff"/>
+        <path d="M67.18 30.69 43.53 54.34" stroke="#e63926" stroke-width=".75"/>
+      </svg>
+      <span>R I G I N</span>
+    </div>
+    <p class="tagline">YOUTH ENTREPRENEURSHIP &amp; INNOVATION NETWORK</p>
+    <div class="meta">
+      <p>PRINCIPAL SUMMARY BRIEF</p>
+      <p>First 90-Day School Pilot (13 Weeks)</p>
+      <p>Working Proposal · Dec 2026 · Page 1 of 2</p>
+    </div>
+  </header>
+
+  <div class="body">
+    <section class="first">
+      <h2><b>01  /</b>EXECUTIVE SUMMARY &amp; INSTITUTIONAL POSITIONING</h2>
+      <p class="lead">ORIGIN helps school students turn real-world problems into tested projects through approved campus ORIGIN Clubs, structured challenges, milestone reviews, showcases, and curated pathways to further opportunities. Unlike one-off talks or isolated competitions, ORIGIN focuses on continuity: connecting campus learning with structured portfolios, safe adult oversight, and evidence-backed progression.</p>
+      <div class="facts">
+        <div><p>FOUNDING COHORT</p><p>10–15 Students</p><p>Organised into 3–5 person project squads</p></div>
+        <div><p>SCHOOL CADENCE</p><p>1 Session / 1–2 Weeks</p><p>Adapted strictly to existing school timetable</p></div>
+        <div><p>STUDENT OWNERSHIP</p><p>100% Student IP</p><p>Zero specialist equipment or informal fees</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><b>02  /</b>THE 8-STAGE ORIGIN PATHWAY (CONTINUITY ARCHITECTURE)</h2>
+      <div class="grid">
+        <div><h3><b>01</b>Problem</h3><p>Observe a real setting, interview users with permission, and write a <span class="nw">1-page</span> Problem Brief.</p></div>
+        <div><h3><b>02</b>Idea</h3><p>Compare multiple solution options using an Idea Feasibility &amp; Safety Checklist.</p></div>
+        <div><h3><b>03</b>Build</h3><p>Construct a low-cost mock-up, physical model, software demo, or service flow.</p></div>
+        <div><h3><b>04</b>Test</h3><p>Run risk-screened, supervised user feedback trials and log v1 -&gt; v2 iterations.</p></div>
+        <div><h3><b>05</b>Pitch</h3><p>Present evidence, honest limitations, and next steps at the Week 13 school showcase.</p></div>
+        <div><h3><b>06</b>Connect</h3><p>Join consented inter-school peer reviews and structured mentor feedback sessions.</p></div>
+        <div><h3><b>07</b>Opportunity</h3><p>Navigate verified national/global competitions, fellowships, and showcases.</p></div>
+        <div><h3><b>08</b>Venture</h3><p>Map responsible next-stage roadmaps where sustained project promise exists.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><b>03  /</b>SCHOOL-LEVEL UNIT: THE ORIGIN CLUB</h2>
+      <p class="club">Each participating school hosts one approved ORIGIN Club supervised by a named Faculty Coordinator. Rather than status hierarchies, students rotate across practical functional roles: School Ambassador (coordination), Project Lead (milestones), Research &amp; User Insights, Build &amp; Design, and Communication &amp; Pitch. Not every project needs to become a startup to deliver lasting educational value.</p>
+    </section>
+
+    <section>
+      <h2><b>04  /</b>SECTION 19: CLEAR INSTITUTIONAL FIT (SCHOOL VS. ORIGIN)</h2>
+      <div class="fit">
+        <div class="asks">
+          <h3>WHAT ORIGIN ASKS OF A SCHOOL</h3>
+          <ul>
+            <li><b>-</b>One named Faculty Coordinator as campus point of contact.</li>
+            <li><b>-</b>Written permission to pilot with 10–15 founding students.</li>
+            <li><b>-</b>Existing classroom space &amp; 1 session every 1–2 weeks.</li>
+            <li><b>-</b>Guidance on school rules, safety &amp; parent/guardian consent.</li>
+            <li><b>-</b>Candid Week 13 evaluation feedback on continuation.</li>
+          </ul>
+        </div>
+        <div class="gives">
+          <h3>WHAT ORIGIN PROVIDES</h3>
+          <ul>
+            <li><b>+</b>Structured ORIGIN Club handbook &amp; 8-stage pathway guides.</li>
+            <li><b>+</b>Age-appropriate challenge briefs, problem canvases &amp; test logs.</li>
+            <li><b>+</b>8-criterion written rubric reviews &amp; Week 13 showcase format.</li>
+            <li><b>+</b>Curated noticeboard of verified external competitions &amp; fairs.</li>
+            <li><b>+</b>Complete end-of-pilot evaluation report for leadership.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer><span>ORIGIN — Youth Entrepreneurship &amp; Innovation Network  |  Zero Hype · Evidence Over Claims</span><span>Page 1 of 2</span></footer>
+</div>
+
+<div class="page">
+  <header class="band band-2">
+    <h1>
+      <svg viewBox="42.7 13.7 15.1 15.1" aria-hidden="true">
+        <circle cx="50.35" cy="21.26" r="4.4" fill="none" stroke="#fff" stroke-width="1.5"/>
+        <path d="M44.85 26.76 55.85 15.76" stroke="#0a0a0a" stroke-width="1.87"/>
+        <path d="M56.87 14.75 50.86 21.77 43.84 27.77 49.85 20.75Z" fill="#fff"/>
+        <path d="M56.48 15.14 44.23 27.38" stroke="#e63926" stroke-width=".75"/>
+      </svg>
+      <span>R I G I N   ·   PILOT SCHEDULE, REVIEW RUBRIC &amp; SAFEGUARDING CHARTER</span>
+    </h1>
+    <p>Page 2 of 2</p>
+  </header>
+
+  <div class="body">
+    <section class="first">
+      <h2><b>05  /</b>FIRST 90-DAY SCHOOL PILOT SCHEDULE (WEEKS 1–13)</h2>
+      <table class="plan">
+        <colgroup><col style="width:11.9%"><col style="width:18.5%"><col style="width:43.6%"><col style="width:26%"></colgroup>
+        <tbody>
+          <tr><th>WINDOW</th><th>STAGE</th><th>CORE ACTIVITY</th><th>KEY DELIVERABLE</th></tr>
+          <tr><td>WEEKS 1–2</td><td>Institutional Alignment</td><td>Meet leadership; confirm scope, coordinator &amp; safety rules.</td><td>Approved scope &amp; coordinator</td></tr>
+          <tr><td>WEEKS 3–4</td><td>Club Formation</td><td>Form 10–15 student cohort in 3–5 squads; introduce pathway.</td><td>Cohort list &amp; team charters</td></tr>
+          <tr><td>WEEKS 5–6</td><td>Problem Discovery</td><td>Observe campus/community friction across approved themes.</td><td>Written 1-page Problem Briefs</td></tr>
+          <tr><td>WEEKS 7–8</td><td>Idea &amp; Feasibility</td><td>Compare candidate options on user need, cost &amp; safety.</td><td>Idea note &amp; feasibility check</td></tr>
+          <tr><td>WEEKS 9–10</td><td>Build</td><td>Create low-cost models, mock-ups, demos or service flows.</td><td>Prototype v1 &amp; task log</td></tr>
+          <tr><td>WEEKS 11–12</td><td>Test &amp; Iterate</td><td>Gather supervised feedback, screen risks, refine v1 -&gt; v2.</td><td>Test notes &amp; Prototype v2</td></tr>
+          <tr><td>WEEK 13</td><td>Review &amp; Next Steps</td><td>Host showcase, 8-point rubric review &amp; continuation call.</td><td>Portfolios &amp; Pilot Report</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2><b>06  /</b>APPENDIX B: 8-CRITERION PROJECT REVIEW STANDARD</h2>
+      <p class="intro">Every project receives written feedback and a concrete next-step pathway — never reducing a student's worth to a single score:</p>
+      <div class="grid rubric">
+        <div><h3>01 Problem Definition</h3><p>Specific, understandable problem backed by real observation.</p></div>
+        <div><h3>02 User Understanding</h3><p>Clear insight into who faces the issue and what they need.</p></div>
+        <div><h3>03 Solution Relevance</h3><p>Proposed response directly addresses the stated root problem.</p></div>
+        <div><h3>04 Feasibility</h3><p>Realistic resources, constraints, low-cost tools &amp; next step.</p></div>
+        <div><h3>05 Prototype &amp; Evidence</h3><p>Tangible output demonstrated with documented outcomes.</p></div>
+        <div><h3>06 Iteration Quality</h3><p>Feedback led to real improvement or justified course change.</p></div>
+        <div><h3>07 Ethics &amp; Safety</h3><p>Privacy, inclusion, permissions &amp; pre-test risk screening.</p></div>
+        <div><h3>08 Communication</h3><p>Clear explanation including honest limitations and unknowns.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><b>07  /</b>SAFEGUARDING, PRIVACY &amp; STUDENT IP CHARTER (SECTIONS 9 &amp; 15)</h2>
+      <ul class="charter">
+        <li><i>•</i><b>School Authority First:  </b>School policies always take precedence on campus. No club opens without written leadership approval and a named Faculty Coordinator.</li>
+        <li><i>•</i><b>Minor-Safe Channels:  </b>All mentor/reviewer interactions occur in official, supervised channels. Zero private one-to-one adult–minor messaging is permitted.</li>
+        <li><i>•</i><b>Risk &amp; Data Hygiene:  </b>Projects undergo pre-test safety screening. Minimum personal data is collected; student names or photos are never published without consent.</li>
+        <li><i>•</i><b>100% Student-Owned IP:  </b>Students retain full ownership of original ideas, prototypes, code, designs, and research. ORIGIN never claims equity or ownership.</li>
+        <li><i>•</i><b>No Informal Money or Hype:  </b>No informal student fee collection, no unconfirmed partner endorsements, and zero implied guarantees of funding or competition selection.</li>
+      </ul>
+    </section>
+
+    <div class="notice">
+      <h3>DOCUMENT CONTROL &amp; TRANSPARENCY NOTICE</h3>
+      <p>ORIGIN is presented as a working institutional concept and operating proposal for First 90-Day Pilot planning. It is not a registered company, government programme, funding commitment, or confirmed partner network unless separately documented.</p>
+      <div class="sign">
+        <p>Pilot Leadership: Gurkeerat (Founder &amp; CEO)</p>
+        <p>Institutional Enquiries: contact.originclub@gmail.com  ·  December 2026</p>
+      </div>
+    </div>
+  </div>
+
+  <footer><span>ORIGIN — Principal Summary Brief  |  Derived strictly from Official Institutional Package (Dec 2026)</span><span>Page 2 of 2</span></footer>
+</div>
+
+</body>
+</html>
