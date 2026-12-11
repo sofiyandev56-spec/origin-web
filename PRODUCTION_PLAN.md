@@ -45,6 +45,10 @@ Found in the code:
 
 Status, 11 December: items 1 to 8, 12 and 13 are fixed (`58fe763`) and the launch files are added (`3059f9a`, `95cb620`). Not tested on a real iPhone or in Safari.
 
+Items 9 to 11 are fixed (`342eec0`), checked against a local mock only. Recheck once the real Apps Script is deployed.
+
+Item 19 (from part 3): at 375 px the "Mentor / Partner" tab overflows the registration pop-up. Passed to the redesign.
+
 Left over from part 1, for part 4:
 
 16. Pathway wheel buttons show no keyboard focus.
