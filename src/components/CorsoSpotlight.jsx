@@ -2,12 +2,14 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence, useScroll } from 'framer-motion';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { BUILDER_CYCLE } from '../data/originData';
+import useDialog from '../hooks/useDialog';
 
 export default function CorsoSpotlight({ onOpenModal }) {
   const containerRef = useRef(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const [monographStage, setMonographStage] = useState(null);
   const prevIdxRef = useRef(0);
+  const dialogRef = useDialog(monographStage !== null, () => setMonographStage(null));
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -184,11 +186,17 @@ export default function CorsoSpotlight({ onOpenModal }) {
       <AnimatePresence>
         {monographStage && (
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="monograph-title"
+            tabIndex={-1}
+            data-lenis-prevent
             initial={{ y: '100%' }}
             animate={{ y: '0%' }}
             exit={{ y: '100%' }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[100] bg-[#FAF8F5] text-[#141312] overflow-y-auto"
+            className="fixed inset-0 z-[100] bg-[#FAF8F5] text-[#141312] overflow-y-auto overscroll-contain focus:outline-none"
           >
             {/* Top Sticky Close Bar */}
             <div className="sticky top-0 z-20 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-black/10 px-6 md:px-12 h-16 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
@@ -212,7 +220,7 @@ export default function CorsoSpotlight({ onOpenModal }) {
                   <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-black/45 mb-3">
                     ORIGIN BUILDER CYCLE · STAGE {monographStage.num}
                   </div>
-                  <h2 className="font-serif text-6xl md:text-7xl leading-[0.95] tracking-[-0.03em]">
+                  <h2 id="monograph-title" className="font-serif text-6xl md:text-7xl leading-[0.95] tracking-[-0.03em]">
                     {monographStage.title}
                   </h2>
                 </div>

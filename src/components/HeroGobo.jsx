@@ -4,6 +4,8 @@ import { ArrowUpRight, X } from 'lucide-react';
 import { HERO_CARDS } from '../data/originData';
 import { OriginMark } from './OriginLogo';
 import { RollButton } from './Navbar';
+import useDialog from '../hooks/useDialog';
+import { useMediaQuery } from '../hooks/useViewport';
 
 const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#×';
 
@@ -46,6 +48,9 @@ export default function HeroGobo({ onOpenModal }) {
   const [hoveredId, setHoveredId] = useState(HERO_CARDS[2].id);
   const [selectedCard, setSelectedCard] = useState(null);
   const [oTilt, setOTilt] = useState({ rx: 0, ry: 0 });
+  // Touch screens and phones cannot hover, so every tile shows its title at rest
+  const showAll = useMediaQuery('(hover: none), (max-width: 767px)');
+  const dialogRef = useDialog(selectedCard !== null, () => setSelectedCard(null));
 
   const handleMouseMove = (e) => {
     const { innerWidth, innerHeight } = window;
@@ -70,42 +75,28 @@ export default function HeroGobo({ onOpenModal }) {
     const isOtherRowActive = hoveredRow !== 0 && hoveredRow !== rowNum;
 
     return (
-      <div
-        className="flex flex-col md:flex-row gap-2.5 w-full transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-        style={{
-          height: undefined,
-        }}
-      >
+      <div className="flex flex-col md:flex-row gap-2.5 w-full transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]">
         {cards.map((card) => {
           const isHovered = hoveredId === card.id;
           // Exact Spector flex-grow accordion physics on desktop!
-          const flexGrow = isRowActive ? (isHovered ? 2.45 : 0.78) : 1;
+          const flexGrow = !showAll && isRowActive ? (isHovered ? 2.45 : 0.78) : 1;
+          const height =
+            showAll ? '355px' : isRowActive ? '410px' : isOtherRowActive ? '300px' : '355px';
+          const revealed = showAll || isHovered;
 
           return (
             <div
               key={card.id}
               onMouseEnter={() => setHoveredId(card.id)}
-              onClick={() => setSelectedCard(card)}
-              className="relative overflow-hidden rounded-[12px] cursor-pointer group bg-black transition-[flex-grow,height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] min-h-[260px]"
-              style={{
-                flexGrow,
-                flexBasis: '0%',
-                height:
-                  typeof window !== 'undefined' && window.innerWidth < 768
-                    ? '280px'
-                    : isRowActive
-                    ? '410px'
-                    : isOtherRowActive
-                    ? '300px'
-                    : '355px',
-              }}
+              className="relative overflow-hidden rounded-[12px] cursor-pointer group bg-black transition-[flex-grow,height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] min-h-[260px] h-[280px] md:h-[var(--tile-h)] md:basis-0 md:grow-[var(--tile-grow)]"
+              style={{ '--tile-grow': flexGrow, '--tile-h': height }}
             >
               {/* Monochrome at rest -> blooms into crisp color smoothly on hover! */}
               <img
                 src={card.image}
                 alt={card.title}
                 draggable={false}
-                className="w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{
                   transform: isHovered ? 'scale(1.05)' : 'scale(1.0)',
                   filter: isHovered ? 'grayscale(0%) contrast(1.04)' : 'grayscale(100%) contrast(1.08)',
@@ -118,7 +109,7 @@ export default function HeroGobo({ onOpenModal }) {
                 style={{
                   background:
                     'linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.14) 45%, rgba(0,0,0,0.82) 100%)',
-                  opacity: isHovered ? 1 : 0.4,
+                  opacity: revealed ? 1 : 0.4,
                 }}
               />
 
@@ -126,8 +117,8 @@ export default function HeroGobo({ onOpenModal }) {
               <div
                 className="absolute top-4 left-5 right-5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-white/90 transition-all duration-500"
                 style={{
-                  opacity: isHovered ? 1 : 0,
-                  transform: isHovered ? 'translateY(0px)' : 'translateY(-8px)',
+                  opacity: revealed ? 1 : 0,
+                  transform: revealed ? 'translateY(0px)' : 'translateY(-8px)',
                 }}
               >
                 <span>{card.code}</span>
@@ -144,17 +135,29 @@ export default function HeroGobo({ onOpenModal }) {
               <div
                 className="absolute inset-x-0 bottom-0 p-6 sm:p-7 text-center text-white transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{
-                  opacity: isHovered ? 1 : 0,
-                  transform: isHovered ? 'translateY(0px)' : 'translateY(22px)',
+                  opacity: revealed ? 1 : 0,
+                  transform: revealed ? 'translateY(0px)' : 'translateY(22px)',
                 }}
               >
-                <h3 className="font-sans font-medium text-2xl sm:text-3xl md:text-[34px] tracking-[-0.03em] leading-tight drop-shadow-md">
+                <h3
+                  className={`font-sans font-medium text-2xl sm:text-3xl tracking-[-0.03em] leading-tight drop-shadow-md ${
+                    showAll ? 'md:text-2xl lg:text-[28px]' : 'md:text-[34px]'
+                  }`}
+                >
                   {card.title}
                 </h3>
                 <div className="mt-1 font-sans text-xs sm:text-sm text-white/75 tracking-wide">
                   {card.tag} · ORIGIN Network
                 </div>
               </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedCard(card)}
+                onFocus={() => setHoveredId(card.id)}
+                aria-label={`${card.title}: view details`}
+                className="absolute inset-0 z-10 rounded-[12px] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+              />
             </div>
           );
         })}
@@ -302,12 +305,18 @@ export default function HeroGobo({ onOpenModal }) {
             className="fixed inset-0 z-[120] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
           >
             <motion.div
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="pillar-dialog-title"
+              tabIndex={-1}
+              data-lenis-prevent
               initial={{ opacity: 0, y: 24, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 16, scale: 0.96 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl border shadow-2xl overflow-hidden bg-[#0a0a0a] text-[#f3efea]"
+              className="w-full max-w-xl max-h-[92vh] overflow-y-auto overscroll-contain focus:outline-none border shadow-2xl bg-[#0a0a0a] text-[#f3efea]"
               style={{ borderColor: 'rgba(255,255,255,0.16)' }}
             >
               <div className="relative h-60 overflow-hidden">
@@ -331,7 +340,7 @@ export default function HeroGobo({ onOpenModal }) {
               </div>
 
               <div className="p-6 sm:p-8">
-                <h3 className="font-serif text-3xl sm:text-4xl mb-3">{selectedCard.title}</h3>
+                <h3 id="pillar-dialog-title" className="font-serif text-3xl sm:text-4xl mb-3">{selectedCard.title}</h3>
                 <p className="text-sm text-white/75 leading-relaxed mb-5">{selectedCard.summary}</p>
                 <ul className="space-y-2.5 mb-7 border-t border-white/10 pt-4">
                   {selectedCard.bullets.map((b) => (

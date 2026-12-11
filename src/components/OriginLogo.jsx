@@ -33,9 +33,17 @@ export function OriginMark({ className = 'w-8 h-8', color = 'currentColor' }) {
 // Full Official ORIGIN Wordmark (Slashed-O Mark + wide-tracked geometric R I G I N)
 export function OriginWordmark({ className = 'h-7', color = 'currentColor' }) {
   return (
-    <span className={`inline-flex items-center gap-2 select-none ${className}`} style={{ color }}>
+    <span
+      role="img"
+      aria-label="ORIGIN"
+      className={`inline-flex items-center gap-2 select-none ${className}`}
+      style={{ color }}
+    >
       <OriginMark className="h-full w-auto" color={color} />
-      <span className="font-sans font-semibold tracking-[0.28em] text-[0.78em] leading-none uppercase">
+      <span
+        aria-hidden="true"
+        className="font-sans font-semibold tracking-[0.28em] text-[0.78em] leading-none uppercase"
+      >
         RIGIN
       </span>
     </span>

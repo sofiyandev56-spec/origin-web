@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { OriginMark } from './OriginLogo';
+import { useViewportWidth } from '../hooks/useViewport';
 
 // Architectural coordinate callouts radiating cleanly from Origin (0,0)
 // Completely original Swiss/blueprint aesthetic — zero puffy stickers or Polaroids!
@@ -75,13 +76,14 @@ const EXPANSION_PHASES = [
   ['05', 'Responsible Scale'],
 ];
 
-function RadialCallout({ node, scrollYProgress, index }) {
+function RadialCallout({ node, scrollYProgress, index, spread }) {
   const start = 0.06 + index * 0.025;
   const peak = start + 0.14;
   const fadeStart = 0.44;
   const fadeEnd = 0.54;
 
-  const x = useTransform(scrollYProgress, [start, peak, fadeEnd], [0, node.targetX, node.targetX * 1.15]);
+  const targetX = node.targetX * spread;
+  const x = useTransform(scrollYProgress, [start, peak, fadeEnd], [0, targetX, targetX * 1.15]);
   const y = useTransform(scrollYProgress, [start, peak, fadeEnd], [0, node.targetY, node.targetY * 0.85]);
   const opacity = useTransform(scrollYProgress, [start, peak, fadeStart, fadeEnd], [0, 1, 1, 0]);
   const scale = useTransform(scrollYProgress, [start, peak], [0.72, 1]);
@@ -108,6 +110,9 @@ function RadialCallout({ node, scrollYProgress, index }) {
 
 export default function OriginGenesis() {
   const trackRef = useRef(null);
+  // Pull the callouts inward when the widest one (420px out, plus half its width)
+  // would leave the screen
+  const spread = Math.min(1, (useViewportWidth() / 2 - 130) / 420);
   const { scrollYProgress } = useScroll({
     target: trackRef,
     offset: ['start start', 'end end'],
@@ -245,7 +250,13 @@ export default function OriginGenesis() {
 
         {/* 6 Radiating Architectural Callout Tags (Desktop) */}
         {RADIAL_NODES.map((node, idx) => (
-          <RadialCallout key={node.id} node={node} scrollYProgress={scrollYProgress} index={idx} />
+          <RadialCallout
+            key={node.id}
+            node={node}
+            scrollYProgress={scrollYProgress}
+            index={idx}
+            spread={spread}
+          />
         ))}
 
         {/* Phase 2 -> 3: Crisp Architectural Film Frames + Central Drawing Vermilion Axis Spine */}
@@ -256,7 +267,7 @@ export default function OriginGenesis() {
           {/* Left Crisp Minimal Monochrome Film Frame */}
           <motion.div
             style={{ x: leftFrameX, y: leftFrameY }}
-            className="hidden md:block w-[290px] lg:w-[340px] bg-white p-2.5 border border-black/15 shadow-[0_24px_65px_rgba(0,0,0,0.08)]"
+            className="hidden md:block w-[180px] lg:w-[240px] xl:w-[340px] bg-white p-2.5 border border-black/15 shadow-[0_24px_65px_rgba(0,0,0,0.08)]"
           >
             <div className="aspect-[4/3.1] overflow-hidden bg-black">
               <img
@@ -265,7 +276,7 @@ export default function OriginGenesis() {
                 className="w-full h-full object-cover grayscale contrast-[1.08]"
               />
             </div>
-            <div className="pt-2.5 px-1 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-black/60">
+            <div className="pt-2.5 px-1 flex flex-wrap items-center justify-between gap-1 font-mono text-[9px] uppercase tracking-[0.18em] text-black/60">
               <span>FRAME 01 · CAMPUS CLUB</span>
               <span className="inline-flex items-center gap-1.5 text-black">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#2563eb]" />
@@ -314,7 +325,7 @@ export default function OriginGenesis() {
           {/* Right Crisp Minimal Monochrome Film Frame */}
           <motion.div
             style={{ x: rightFrameX, y: rightFrameY }}
-            className="hidden md:block w-[290px] lg:w-[340px] bg-white p-2.5 border border-black/15 shadow-[0_24px_65px_rgba(0,0,0,0.08)]"
+            className="hidden md:block w-[180px] lg:w-[240px] xl:w-[340px] bg-white p-2.5 border border-black/15 shadow-[0_24px_65px_rgba(0,0,0,0.08)]"
           >
             <div className="aspect-[4/3.1] overflow-hidden bg-black">
               <img
@@ -323,7 +334,7 @@ export default function OriginGenesis() {
                 className="w-full h-full object-cover grayscale contrast-[1.08]"
               />
             </div>
-            <div className="pt-2.5 px-1 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-black/60">
+            <div className="pt-2.5 px-1 flex flex-wrap items-center justify-between gap-1 font-mono text-[9px] uppercase tracking-[0.18em] text-black/60">
               <span>FRAME 02 · PROTOTYPE</span>
               <span className="inline-flex items-center gap-1.5 text-black">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#16a34a]" />

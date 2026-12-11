@@ -111,7 +111,7 @@ export default function PrincipalBriefRubric({ onOpenModal }) {
           </div>
 
           {/* Crisp Architectural Mode Tabs */}
-          <div className="flex items-center border p-1 self-start lg:self-end" style={{ borderColor: 'var(--border-light)' }}>
+          <div className="flex items-stretch max-w-full border p-1 self-start lg:self-end" style={{ borderColor: 'var(--border-light)' }}>
             {[
               { id: 'schools', label: '01 · What Schools Get' },
               { id: 'rubric', label: '02 · 8-Point Review Rubric' },
@@ -122,7 +122,7 @@ export default function PrincipalBriefRubric({ onOpenModal }) {
                   key={t.id}
                   type="button"
                   onClick={() => setActiveTab(t.id)}
-                  className="px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors whitespace-nowrap"
+                  className="px-3 sm:px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors sm:whitespace-nowrap"
                   style={{
                     backgroundColor: active ? 'var(--text-on-light)' : 'transparent',
                     color: active ? 'var(--bg-light)' : 'var(--text-muted-light)',

@@ -444,10 +444,11 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
                   {/* Row 1: Name & Email */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                      <label htmlFor="intern-name" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
                         Full Name *
                       </label>
                       <input
+                        id="intern-name"
                         required
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -456,10 +457,11 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
                       />
                     </div>
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                      <label htmlFor="intern-email" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
                         Email Address *
                       </label>
                       <input
+                        id="intern-email"
                         required
                         type="email"
                         value={form.email}
@@ -473,10 +475,11 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
                   {/* Row 2: Phone & City */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                      <label htmlFor="intern-phone" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
                         Phone / WhatsApp *
                       </label>
                       <input
+                        id="intern-phone"
                         required
                         type="tel"
                         value={form.phone}
@@ -486,10 +489,11 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
                       />
                     </div>
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                      <label htmlFor="intern-city" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
                         City *
                       </label>
                       <input
+                        id="intern-city"
                         required
                         value={form.city}
                         onChange={(e) => setForm({ ...form, city: e.target.value })}
@@ -501,10 +505,11 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
 
                   {/* Row 3: College & Year */}
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                    <label htmlFor="intern-college" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
                       College / School &amp; Current Year *
                     </label>
                     <input
+                      id="intern-college"
                       required
                       value={form.college}
                       onChange={(e) => setForm({ ...form, college: e.target.value })}
@@ -516,10 +521,11 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
                   {/* Row 4: Intern Role & Availability */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                      <label htmlFor="intern-role" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
                         Intern Track *
                       </label>
                       <select
+                        id="intern-role"
                         required
                         value={form.role}
                         onChange={(e) => setForm({ ...form, role: e.target.value })}
@@ -536,10 +542,11 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
                       </select>
                     </div>
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                      <label htmlFor="intern-availability" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
                         Weekly Availability *
                       </label>
                       <select
+                        id="intern-availability"
                         required
                         value={form.availability}
                         onChange={(e) => setForm({ ...form, availability: e.target.value })}
@@ -556,10 +563,11 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
 
                   {/* Row 5: Portfolio / Resume Link */}
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                    <label htmlFor="intern-portfolio" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
                       LinkedIn / GitHub / Portfolio / Resume Link
                     </label>
                     <input
+                      id="intern-portfolio"
                       type="url"
                       value={form.portfolio}
                       onChange={(e) => setForm({ ...form, portfolio: e.target.value })}
@@ -570,10 +578,11 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
 
                   {/* Row 6: Short Note */}
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
+                    <label htmlFor="intern-notes" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 mb-1.5">
                       Why ORIGIN &amp; One Thing You’ve Built or Organised *
                     </label>
                     <textarea
+                      id="intern-notes"
                       required
                       rows={4}
                       value={form.notes}

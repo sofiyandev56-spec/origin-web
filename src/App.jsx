@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import HeroAldena from './components/HeroAldena';
@@ -14,13 +14,14 @@ import ClosingCtaFooter from './components/ClosingCtaFooter';
 import RegistrationModal from './components/RegistrationModal';
 import PrivacyNoticeModal from './components/PrivacyNoticeModal';
 import HiringPage from './components/HiringPage';
+import { registerLenis } from './hooks/useDialog';
 
 function isHiringRoute() {
   if (typeof window === 'undefined') return false;
   return (
     window.location.hash === '#/hiring' ||
     window.location.hash === '#hiring' ||
-    window.location.pathname === '/hiring'
+    /\/hiring\/?$/.test(window.location.pathname)
   );
 }
 
@@ -47,8 +48,10 @@ export default function App() {
   }, []);
 
   const openHome = useCallback(() => {
-    if (window.location.hash === '#/hiring' || window.location.hash === '#hiring') {
-      window.history.pushState(null, '', window.location.pathname || '/');
+    // Leave both forms of the route (/hiring and #/hiring), so a refresh stays home
+    if (isHiringRoute()) {
+      const path = window.location.pathname.replace(/\/hiring\/?$/, '/');
+      window.history.pushState(null, '', path + window.location.search);
     }
     setPage('home');
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -69,11 +72,24 @@ export default function App() {
       rafId = requestAnimationFrame(raf);
     }
     rafId = requestAnimationFrame(raf);
+    registerLenis(lenis);
 
     return () => {
+      registerLenis(null);
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
+  }, [page]);
+
+  // Links and hash changes keep the old scroll position, so reset it on arrival.
+  // Declared after the Lenis effect so the old instance is gone before we scroll.
+  const prevPageRef = useRef(page);
+  useEffect(() => {
+    if (prevPageRef.current === page) return;
+    prevPageRef.current = page;
+    setModalState((s) => ({ ...s, open: false }));
+    setPrivacyOpen(false);
+    if (page === 'hiring') window.scrollTo({ top: 0, behavior: 'instant' });
   }, [page]);
 
   const openModal = (tab = 'school') => setModalState({ open: true, tab });

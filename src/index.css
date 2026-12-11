@@ -35,6 +35,7 @@
 }
 
 html {
+  position: relative; /* framer-motion measures scroll offsets against <html> */
   scroll-behavior: auto;
   background-color: var(--bg-hero);
   color: var(--text-on-dark);

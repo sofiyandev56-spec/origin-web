@@ -32,8 +32,7 @@ export default function JoinAndFaq({ onOpenModal }) {
           {JOIN_TRACKS.map((track) => (
             <article
               key={track.id}
-              onClick={() => onOpenModal(track.id)}
-              className="group cursor-pointer flex flex-col"
+              className="group relative cursor-pointer flex flex-col"
             >
               <div className="relative aspect-[4/4.3] overflow-hidden mb-4 bg-black">
                 <img
@@ -43,13 +42,13 @@ export default function JoinAndFaq({ onOpenModal }) {
                 />
 
                 {/* Top-Left Clean Mono Stamp (Aldena exact — no multi-line pill wrapping!) */}
-                <div className="absolute top-3.5 left-4 z-10 font-mono text-[10px] uppercase tracking-[0.16em] text-white drop-shadow whitespace-nowrap">
+                <div className="absolute top-3.5 left-4 right-4 z-10 font-mono text-[10px] uppercase tracking-[0.16em] text-white drop-shadow sm:whitespace-nowrap md:whitespace-normal xl:whitespace-nowrap">
                   {track.category} <span className="mx-1.5 opacity-60">·</span> {track.meta}
                 </div>
 
                 {/* Hover Dark Wash Curtain + Rising Bottom Summary */}
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 text-white">
-                  <p className="text-xs sm:text-sm leading-relaxed text-white/95 translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
+                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 text-white">
+                  <p className="text-xs sm:text-sm leading-relaxed text-white/95 translate-y-3 group-hover:translate-y-0 group-focus-within:translate-y-0 [@media(hover:none)]:translate-y-0 transition-transform duration-300">
                     {track.hoverText}
                   </p>
                 </div>
@@ -58,12 +57,16 @@ export default function JoinAndFaq({ onOpenModal }) {
               <h3 className="font-sans font-medium text-lg sm:text-xl leading-snug mb-2 group-hover:opacity-75 transition-opacity">
                 {track.title}
               </h3>
-              <span
-                className="font-mono text-[10px] uppercase tracking-[0.18em] font-semibold whitespace-nowrap"
+              {/* One real button whose ::after stretches over the whole card */}
+              <button
+                type="button"
+                onClick={() => onOpenModal(track.id)}
+                aria-label={`${track.cta}: ${track.title}`}
+                className="self-start text-left font-mono text-[10px] uppercase tracking-[0.18em] font-semibold whitespace-nowrap after:absolute after:inset-0 after:z-20 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-[#e63926]"
                 style={{ color: 'var(--accent)' }}
               >
                 {track.cta} →
-              </span>
+              </button>
             </article>
           ))}
         </div>

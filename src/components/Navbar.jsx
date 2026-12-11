@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -92,6 +92,18 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const exploreRef = useRef(null);
+  const drawerToggleRef = useRef(null);
+
+  // The mega-panel exists from md up; below that, Explore opens the bottom menu
+  const isPhone = () => window.matchMedia('(max-width: 767px)').matches;
+
+  // Move focus to a control that stays on screen before a menu button disappears,
+  // so closing the pop-up it opens has somewhere to return to
+  const openModalFrom = (anchorRef) => {
+    anchorRef.current?.focus({ preventScroll: true });
+    onOpenModal('school');
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 560);
@@ -121,19 +133,25 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
             scrolled || megaOpen ? '1px solid rgba(255,255,255,0.09)' : '1px solid transparent',
         }}
       >
-        <div className="max-w-[1480px] mx-auto px-5 md:px-10 h-16 flex items-center justify-center relative">
+        <div className="max-w-[1480px] mx-auto px-5 md:px-10 min-h-16 flex items-center justify-center relative">
           {scrolled && (
             <a href="#top" className="hidden lg:inline-flex items-center absolute left-10">
               <OriginWordmark className="h-6 text-base" color="#ffffff" />
             </a>
           )}
 
-          <nav className="flex items-center gap-4 sm:gap-6 md:gap-7">
+          <nav className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 md:gap-x-7">
             <button
+              ref={exploreRef}
               type="button"
-              onClick={() => setMegaOpen((v) => !v)}
-              onMouseEnter={() => setMegaOpen(true)}
-              className="inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/90 hover:text-white transition-opacity whitespace-nowrap"
+              onClick={() => {
+                if (isPhone()) setDrawerOpen((v) => !v);
+                else setMegaOpen((v) => !v);
+              }}
+              onMouseEnter={() => {
+                if (!isPhone()) setMegaOpen(true);
+              }}
+              className="inline-flex items-center gap-1 py-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/90 hover:text-white transition-opacity whitespace-nowrap"
             >
               <span>Explore</span>
               <ChevronDown
@@ -147,7 +165,7 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMegaOpen(false)}
-                className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/80 hover:text-white transition-opacity whitespace-nowrap"
+                className="py-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/80 hover:text-white transition-opacity whitespace-nowrap"
               >
                 {item.label}
               </a>
@@ -158,7 +176,7 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
                 setMegaOpen(false);
                 if (onOpenHiring) onOpenHiring();
               }}
-              className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white hover:opacity-80 transition-opacity whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 py-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white hover:opacity-80 transition-opacity whitespace-nowrap"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#e63926]" />
               <span>Hiring</span>
@@ -254,7 +272,7 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
                       type="button"
                       onClick={() => {
                         setMegaOpen(false);
-                        onOpenModal('school');
+                        openModalFrom(exploreRef);
                       }}
                       className="w-full py-2.5 bg-white text-black font-mono text-[10px] font-semibold uppercase tracking-[0.18em] flex items-center justify-center gap-1.5 hover:bg-white/90 transition-colors"
                     >
@@ -279,7 +297,7 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute bottom-14 left-1/2 -translate-x-1/2 w-[300px] p-4 border shadow-2xl backdrop-blur-xl"
+              className="absolute bottom-14 left-1/2 -ml-[150px] w-[300px] p-4 border shadow-2xl backdrop-blur-xl"
               style={{
                 backgroundColor: 'rgba(10, 10, 10, 0.95)',
                 borderColor: 'rgba(255, 255, 255, 0.14)',
@@ -323,7 +341,7 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
                 type="button"
                 onClick={() => {
                   setDrawerOpen(false);
-                  onOpenModal('school');
+                  openModalFrom(drawerToggleRef);
                 }}
                 className="w-full py-2.5 bg-white text-black font-mono text-[10px] font-semibold uppercase tracking-[0.18em] hover:bg-white/90 transition-colors"
               >
@@ -334,8 +352,10 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
         </AnimatePresence>
 
         <button
+          ref={drawerToggleRef}
           type="button"
           onClick={() => setDrawerOpen((v) => !v)}
+          aria-expanded={drawerOpen}
           className="h-10 w-10 border flex items-center justify-center backdrop-blur-xl shadow-2xl transition-transform hover:scale-105"
           style={{
             backgroundColor: 'rgba(12, 12, 12, 0.88)',

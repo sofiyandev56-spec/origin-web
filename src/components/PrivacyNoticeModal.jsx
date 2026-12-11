@@ -2,8 +2,11 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ShieldCheck, Lock, FileCheck2, Mail } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
+import useDialog from '../hooks/useDialog';
 
 export default function PrivacyNoticeModal({ isOpen, onClose }) {
+  const dialogRef = useDialog(isOpen, onClose);
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -15,12 +18,18 @@ export default function PrivacyNoticeModal({ isOpen, onClose }) {
           className="fixed inset-0 z-[120] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="privacy-title"
+            tabIndex={-1}
+            data-lenis-prevent
             initial={{ opacity: 0, y: 18, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.97 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl max-h-[86vh] overflow-y-auto border bg-[#0a0a0a] text-[#f3efea] shadow-2xl"
+            className="w-full max-w-2xl max-h-[86vh] overflow-y-auto overscroll-contain focus:outline-none border bg-[#0a0a0a] text-[#f3efea] shadow-2xl"
             style={{ borderColor: 'rgba(255,255,255,0.16)' }}
           >
             {/* Header */}
@@ -32,7 +41,7 @@ export default function PrivacyNoticeModal({ isOpen, onClose }) {
                 >
                   SAFEGUARDING &amp; PRIVACY CHARTER
                 </div>
-                <h3 className="font-serif text-3xl text-white">
+                <h3 id="privacy-title" className="font-serif text-3xl text-white">
                   Data, Privacy & Minor Safeguarding Notice
                 </h3>
               </div>

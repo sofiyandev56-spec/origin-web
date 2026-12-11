@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle2, Shield, Loader2, Mail, AlertCircle } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
+import useDialog from '../hooks/useDialog';
 
 const TABS = [
   { id: 'school', label: 'ORIGIN Club' },
@@ -32,6 +33,8 @@ export default function RegistrationModal({
     setStatus('idle');
     setErrorMsg('');
   }, [initialTab, isOpen]);
+
+  const dialogRef = useDialog(isOpen, onClose);
 
   const mailtoHref = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
     `ORIGIN ${tab.toUpperCase()} Enquiry — ${form.name}`
@@ -108,12 +111,18 @@ export default function RegistrationModal({
           className="fixed inset-0 z-[110] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="registration-title"
+            tabIndex={-1}
+            data-lenis-prevent
             initial={{ opacity: 0, y: 20, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg max-h-[92vh] overflow-y-auto border shadow-2xl bg-[#0a0a0a] text-[#f3efea]"
+            className="w-full max-w-lg max-h-[92vh] overflow-y-auto overscroll-contain focus:outline-none border shadow-2xl bg-[#0a0a0a] text-[#f3efea]"
             style={{ borderColor: 'rgba(255,255,255,0.16)' }}
           >
             {/* Header */}
@@ -125,7 +134,7 @@ export default function RegistrationModal({
                 >
                   ORIGIN · PILOT COORDINATION DESK
                 </div>
-                <h3 className="font-serif text-3xl text-white">Connect with Origin</h3>
+                <h3 id="registration-title" className="font-serif text-3xl text-white">Connect with Origin</h3>
               </div>
               <button
                 type="button"
@@ -244,10 +253,11 @@ export default function RegistrationModal({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
+                      <label htmlFor="reg-name" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
                         Full Name *
                       </label>
                       <input
+                        id="reg-name"
                         required
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -256,10 +266,11 @@ export default function RegistrationModal({
                       />
                     </div>
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
+                      <label htmlFor="reg-email" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
                         Email Address *
                       </label>
                       <input
+                        id="reg-email"
                         required
                         type="email"
                         value={form.email}
@@ -272,7 +283,7 @@ export default function RegistrationModal({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
+                      <label htmlFor="reg-org" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
                         {tab === 'school'
                           ? 'School Name *'
                           : tab === 'student'
@@ -280,6 +291,7 @@ export default function RegistrationModal({
                           : 'Organisation / Domain *'}
                       </label>
                       <input
+                        id="reg-org"
                         required
                         value={form.org}
                         onChange={(e) => setForm({ ...form, org: e.target.value })}
@@ -294,10 +306,11 @@ export default function RegistrationModal({
                       />
                     </div>
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
+                      <label htmlFor="reg-city" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
                         City *
                       </label>
                       <input
+                        id="reg-city"
                         required
                         value={form.city}
                         onChange={(e) => setForm({ ...form, city: e.target.value })}
@@ -308,10 +321,11 @@ export default function RegistrationModal({
                   </div>
 
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
+                    <label htmlFor="reg-notes" className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50 mb-1">
                       Notes
                     </label>
                     <textarea
+                      id="reg-notes"
                       rows={3}
                       value={form.notes}
                       onChange={(e) => setForm({ ...form, notes: e.target.value })}
