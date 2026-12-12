@@ -31,10 +31,10 @@ const EXECUTIVES = [
     initials: 'SS',
   },
   {
-    name: 'Yachna',
+    name: 'Yachna Kamaliya',
     role: 'Executive, Digital Media & Content Creation',
-    photo: null,
-    initials: 'Y',
+    photo: '/images/team/yachna-kamaliya.webp',
+    initials: 'YK',
   },
   {
     name: 'Archi Chovatiya',
