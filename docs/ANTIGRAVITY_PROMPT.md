@@ -25,7 +25,7 @@ import askAI from '../lib/askAI';
   (`src/components/ClosingCtaFooter.jsx`), next to the other page links.
 - The AI backend is already deployed and wired (`src/lib/askAI.js` calls a Neon function). If
   `VITE_NEON_IDEAS_URL` is unset in `.env.local`, the box correctly shows "coming soon" — that's
-  expected until the owner adds the Gemini key.
+  expected until the owner adds the Groq key.
 
 ## 2. Check the About / Team page
 

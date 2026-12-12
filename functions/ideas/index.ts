@@ -4,11 +4,11 @@ import { Pool } from 'pg';
 import { attachDatabasePool } from '@neon/functions';
 
 // Idea Box "out-of-the-box" helper: a student's short prompt -> a few idea
-// ideas via Google Gemini. The built-in list in src/data/ideas.js is primary;
-// this is only the fallback for out-of-the-box requests (see IdeaBox.jsx).
+// ideas via Groq (free tier, OpenAI-compatible). The built-in list in
+// src/data/ideas.js is primary; this is only the fallback (see IdeaBox.jsx).
 
-const GEMINI_KEY = process.env.GEMINI_API_KEY;
-const MODEL = 'gemini-2.5-flash';
+const GROQ_KEY = process.env.GROQ_API_KEY;
+const MODEL = 'llama-3.3-70b-versatile';
 const MAX_PROMPT = 300;
 const MAX_IDEAS = 6;
 
@@ -52,24 +52,27 @@ const SYSTEM_PROMPT =
   'and cheaply: no medical, financial-advice, or personal-data-collecting projects. Keep each field ' +
   'under 200 characters, plain language, no markdown.';
 
-async function askGemini(prompt: string) {
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${GEMINI_KEY}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: `${SYSTEM_PROMPT}\n\nStudent's request: ${prompt}` }] }],
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.8, maxOutputTokens: 1024 },
-      }),
-    }
-  );
-  if (!res.ok) throw new Error(`gemini_${res.status}`);
+async function askGroq(prompt: string) {
+  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ_KEY}` },
+    body: JSON.stringify({
+      model: MODEL,
+      messages: [
+        { role: 'system', content: SYSTEM_PROMPT },
+        { role: 'user', content: `Student's request: ${prompt}` },
+      ],
+      response_format: { type: 'json_object' },
+      temperature: 0.8,
+      max_tokens: 1024,
+    }),
+  });
+  if (!res.ok) throw new Error(`groq_${res.status}`);
   const data = await res.json();
-  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!text) throw new Error('gemini_empty');
+  const text = data?.choices?.[0]?.message?.content;
+  if (!text) throw new Error('groq_empty');
   const parsed = JSON.parse(text);
-  if (!Array.isArray(parsed?.ideas)) throw new Error('gemini_shape');
+  if (!Array.isArray(parsed?.ideas)) throw new Error('groq_shape');
   return parsed.ideas.slice(0, MAX_IDEAS);
 }
 
@@ -77,10 +80,10 @@ const app = new Hono();
 
 app.use('*', cors({ origin: '*', allowMethods: ['POST', 'OPTIONS'], allowHeaders: ['Content-Type'], maxAge: 86400 }));
 
-app.get('/health', (c) => c.json({ ok: true, service: 'origin-ideas', configured: Boolean(GEMINI_KEY) }));
+app.get('/health', (c) => c.json({ ok: true, service: 'origin-ideas', configured: Boolean(GROQ_KEY) }));
 
 async function handleAsk(c: any) {
-  if (!GEMINI_KEY) return c.json({ ok: false, error: 'not_configured' }, 503);
+  if (!GROQ_KEY) return c.json({ ok: false, error: 'not_configured' }, 503);
 
   let body: Record<string, unknown>;
   try {
@@ -96,7 +99,7 @@ async function handleAsk(c: any) {
   if (!(await rateLimit(ip))) return c.json({ ok: false, error: 'busy' }, 429);
 
   try {
-    const ideas = await askGemini(prompt);
+    const ideas = await askGroq(prompt);
     return c.json({ ok: true, ideas });
   } catch {
     return c.json({ ok: false, error: 'ai_failed' }, 502);
