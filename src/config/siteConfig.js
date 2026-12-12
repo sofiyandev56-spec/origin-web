@@ -19,11 +19,14 @@ export const SITE_CONFIG = {
   // Official contact email, given by ORIGIN's CTO (Dec 2026). Override with VITE_CONTACT_EMAIL.
   contactEmail: import.meta.env.VITE_CONTACT_EMAIL || 'contact.originclub@gmail.com',
 
-  // Neon Function URL that stores form submissions in Lakebase Postgres
+  // Neon Function URL that stores form submissions in Postgres
   formsUrl:
     import.meta.env.VITE_NEON_FORMS_URL ||
     import.meta.env.VITE_SUPABASE_FORMS_URL ||
     '',
+
+  // Neon Function URL for the Idea Box's "out-of-the-box" AI helper (functions/ideas/)
+  ideasAiUrl: import.meta.env.VITE_NEON_IDEAS_URL || '',
 
   // Principal Summary 2-Page PDF (generated strictly from Dec 2026 Official Package)
   principalBriefPdfPath: '/docs/ORIGIN_Principal_Summary.pdf',

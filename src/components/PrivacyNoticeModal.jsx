@@ -80,10 +80,10 @@ export default function PrivacyNoticeModal({ isOpen, onClose }) {
 
         <Part title="How submissions are stored and used">
           <p>
-            Submitted enquiries and applications are logged into ORIGIN’s restricted pilot
-            coordination register (Google Sheets) accessible solely to the Founder & Pilot
-            Coordination desk. Data is used strictly to respond to your enquiry or review your
-            application, and never sold, rented, or shared with third parties.
+            Submitted enquiries and applications are stored in ORIGIN’s restricted database
+            (Neon Postgres), accessible solely to the Founder & Pilot Coordination desk. Data is
+            used strictly to respond to your enquiry or review your application, and never sold,
+            rented, or shared with third parties.
           </p>
           <p className="mt-3">
             A form you have not sent is kept as a draft in this browser tab only, and the draft is

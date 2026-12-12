@@ -6,7 +6,7 @@ import { SITE_CONFIG } from '../config/siteConfig';
 
 const TIMEOUT_MS = 30000;
 
-// Keep in step with MAX_LENGTH in google-apps-script/Code.gs
+// Keep in step with MAX_LENGTH in functions/forms/index.ts
 export const FIELD_LIMITS = {
   name: 100,
   email: 254,

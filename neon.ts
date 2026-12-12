@@ -10,5 +10,9 @@ export default defineConfig({
       name: 'ORIGIN Forms API',
       source: 'functions/forms/index.ts',
     },
+    ideas: {
+      name: 'ORIGIN Idea Box AI',
+      source: 'functions/ideas/index.ts',
+    },
   },
 });
