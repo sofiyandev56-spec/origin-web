@@ -6,6 +6,7 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/about", "destination": "/about.html" },
+    { "source": "/about-us", "destination": "/about-us.html" },
     { "source": "/schools", "destination": "/schools.html" },
     { "source": "/opportunities", "destination": "/opportunities.html" },
     { "source": "/hiring", "destination": "/hiring.html" }

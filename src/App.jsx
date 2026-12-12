@@ -13,6 +13,7 @@ import OpportunityBoard from './components/OpportunityBoard';
 import SprintAccordion from './components/SprintAccordion';
 import { JoinCards, Faq } from './components/JoinAndFaq';
 import ClosingCtaFooter from './components/ClosingCtaFooter';
+import AboutUsSection from './components/AboutUsSection';
 import RegistrationModal from './components/RegistrationModal';
 import PrivacyNoticeModal from './components/PrivacyNoticeModal';
 import HiringPage from './components/HiringPage';
@@ -77,10 +78,23 @@ function OpportunitiesPage({ onOpenModal }) {
   );
 }
 
+function AboutUsPage() {
+  return (
+    <>
+      <PageHeader
+        title="About Us"
+        lead="The founder, CTO and executive team building ORIGIN from the ground up."
+      />
+      <AboutUsSection />
+    </>
+  );
+}
+
 // One line per page, keyed by `page` in src/routes.js
 const PAGE_COMPONENTS = {
   home: HomePage,
   about: AboutPage,
+  'about-us': AboutUsPage,
   schools: SchoolsPage,
   opportunities: OpportunitiesPage,
 };

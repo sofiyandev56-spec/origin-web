@@ -22,6 +22,14 @@ export const ROUTES = [
       'ORIGIN is a youth entrepreneurship and innovation network helping school students turn real-world problems into tested projects, not isolated one-day talks.',
   },
   {
+    path: '/about-us',
+    page: 'about-us',
+    nav: 'About Us',
+    title: 'About Us — The team behind ORIGIN',
+    description:
+      'Meet the founder, CTO, and executive team building ORIGIN.',
+  },
+  {
     path: '/schools',
     page: 'schools',
     nav: 'Schools',
