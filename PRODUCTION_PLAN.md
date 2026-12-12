@@ -14,7 +14,7 @@ Written Friday 11 December 2026. Target: production-ready by Monday 14 December.
 
 | Item | Why |
 |---|---|
-| A working contact email | **Done (Dec 2026):** the CTO gave `contact.originclub@gmail.com`; the site now uses it. Still open: the Principal PDF prints the old `contact@originnetwork.in`, which cannot receive mail, so the PDF needs a new export. |
+| A working contact email | **Done (Dec 2026):** the CTO gave `contact.originclub@gmail.com`; the site now uses it. The Principal PDF was remade on 12 December with the same address (source in `docs/principal-summary/`); no other use of the old `contact@originnetwork.in` remains in the repo or the built site. |
 | Google Sheet and Apps Script web app URL | The Sheet and script go in **[REDACTED_EMAIL]** (CTO's choice, Dec 2026); steps in `GOOGLE_SHEETS_SETUP.md`. Until its URL is set as `VITE_SHEETS_WEBHOOK_URL` on Vercel, forms only offer an email draft. |
 | Domain and hosting (Vercel, Netlify, other) | Hosting: **Vercel**, from the GitHub repo in the intern's account (CTO's choice, Dec 2026). Domain not decided yet; set `VITE_SITE_URL` once it is. |
 | Founder full name, social links | Optional. Empty social links stay hidden. |
@@ -47,6 +47,13 @@ Status, 11 December: items 1 to 8, 12 and 13 are fixed (`58fe763`) and the launc
 
 Items 9 to 11 are fixed (`342eec0`), checked against a local mock only. Recheck once the real Apps Script is deployed.
 
+Status, 12 December (final checks, branch `production-ready`):
+
+- **Deadlines and claims (item 15):** every opportunity was checked against the organiser's own site on 11 December 2026 and `OpportunityBoard.jsx` was corrected. The four dates stand: Conrad 7 Jan 2027, Diamond 14 Jan, Blue Ocean 21 Feb, Technovation 11 Mar. Changes: Conrad is closed to new teams (entry ended 29 Oct), costs \$499 per team and its link moved to `conrad.spacecenter.org`; IRIS costs ₹5,000 plus tax per project, not free; Technovation now has a co-ed track; the ATL Marathon shows no open cycle; Smart India Hackathon Junior was removed (its official site still shows 2023); "Not stated" replaces cost or age claims the organisers do not publish. Sources are listed in `side-session-notes/.../qa-report.md`.
+- **Principal PDF:** remade, words identical to the old file except the email (checked by text extraction).
+- **Tested:** every page, button, pop-up, link and form track at 375, 1024 and 1440 px on the live site and a local build; keyboard; 404; PDF download; Web Vitals and an accessibility pass (no serious problems). One TEST application was sent through the live intern form: the reply was not seen before the test closed, so check the Sheet for it.
+- **Not tested:** Safari and a real iPhone (this Mac has no Xcode or WebKit); the Sheet row from the live test; Lighthouse itself (not installed).
+
 Item 19 (from part 3): at 375 px the "Mentor / Partner" tab overflows the registration pop-up. Passed to the redesign.
 
 Left over from part 1, for part 4:
@@ -57,7 +64,7 @@ Left over from part 1, for part 4:
 
 Launch gaps: share image URL is relative; no robots.txt, sitemap, canonical, touch icon or 404 page; four photos of 1.4 to 1.7 MB; one 442 KB script bundle; very small text (9 to 10 px) in many places.
 
-Already fine: build passes, `npm audit` reports 0 vulnerabilities, 8 of 9 external links respond. The Conrad Challenge site did not respond to two requests. Deadline dates have **not** been verified.
+Already fine: build passes, `npm audit` reports 0 vulnerabilities, 8 of 9 external links respond. The Conrad Challenge site did not respond to two requests. 
 
 ## 3. New features
 
