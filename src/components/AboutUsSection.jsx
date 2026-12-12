@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 
 const DEFAULT_BG = '/images/team/bg-default.webp';
 
@@ -11,19 +10,19 @@ const LEADERSHIP = [
     initials: 'GS',
   },
   {
-    name: 'Priya',
+    name: 'Priya Patel',
     role: 'CTO',
     photo: '/images/team/priya.webp',
-    initials: 'P',
+    initials: 'PP',
   },
 ];
 
 const EXECUTIVES = [
   {
-    name: 'Tanishka',
+    name: 'Tanishka Sah',
     role: 'Executive, Events & Resource Planning',
     photo: '/images/team/tanishka.webp',
-    initials: 'T',
+    initials: 'TS',
   },
   {
     name: 'Sofiyan Shaikh',
@@ -45,17 +44,9 @@ const EXECUTIVES = [
   },
 ];
 
-function MemberCard({ member, index = 0 }) {
-  const reduce = useReducedMotion();
-
+function MemberCard({ member }) {
   return (
-    <motion.article
-      initial={reduce ? false : { opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, delay: index * 0.05, ease: [0.32, 0.72, 0, 1] }}
-      className="group rounded-card bg-white border border-black/[0.08] overflow-hidden flex flex-col"
-    >
+    <article className="group rounded-card bg-white border border-black/[0.08] overflow-hidden flex flex-col">
       <div className="relative w-full aspect-[4/4.5] overflow-hidden bg-[#1a3a42]">
         <img
           src={DEFAULT_BG}
@@ -93,7 +84,7 @@ function MemberCard({ member, index = 0 }) {
           </h3>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
@@ -111,8 +102,8 @@ export default function AboutUsSection() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-[820px]">
-            {LEADERSHIP.map((member, i) => (
-              <MemberCard key={member.name} member={member} index={i} />
+            {LEADERSHIP.map((member) => (
+              <MemberCard key={member.name} member={member} />
             ))}
           </div>
         </div>
@@ -127,8 +118,8 @@ export default function AboutUsSection() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {EXECUTIVES.map((member, i) => (
-              <MemberCard key={member.name} member={member} index={i} />
+            {EXECUTIVES.map((member) => (
+              <MemberCard key={member.name} member={member} />
             ))}
           </div>
         </div>

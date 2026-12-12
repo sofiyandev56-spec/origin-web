@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, ChevronRight, Search, Shuffle } from 'lucide-react';
 import Sheet, { SheetFacts } from './Sheet';
 import { BUILDER_CYCLE } from '../data/originData';
@@ -290,6 +291,7 @@ function AskAI({ onAskAI, prompt, setPrompt, textareaRef }) {
 }
 
 export default function IdeaBox({ onAskAI, id = 'ideas' }) {
+  const reduce = useReducedMotion();
   const searchId = useId();
   const [category, setCategory] = useState('all');
   const [query, setQuery] = useState('');
@@ -416,9 +418,19 @@ export default function IdeaBox({ onAskAI, id = 'ideas' }) {
                 type="button"
                 onClick={() => chooseCategory(c.id)}
                 aria-pressed={active}
-                className={`btn btn-sm shrink-0 ${active ? 'btn-white' : 'btn-ghost-dark'}`}
+                className={`btn btn-sm shrink-0 ${active ? 'text-[#0a0a0a]' : 'btn-ghost-dark'}`}
               >
-                {c.label}
+                {active && (
+                  <motion.span
+                    layoutId="idea-category-platter"
+                    transition={
+                      reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }
+                    }
+                    className="absolute inset-0 -z-10 rounded-full bg-white"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10">{c.label}</span>
               </button>
             );
           })}

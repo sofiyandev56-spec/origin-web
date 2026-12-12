@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, CalendarPlus, ChevronRight, Search } from 'lucide-react';
 import Sheet, { SheetFacts } from './Sheet';
 import { deadlineCalendar, downloadCalendar } from '../lib/calendarFile';
@@ -198,6 +199,7 @@ function StatusText({ opp, status }) {
 }
 
 export default function OpportunityBoard({ onOpenModal }) {
+  const reduce = useReducedMotion();
   const [filter, setFilter] = useState('all');
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState(OPPORTUNITIES[0].id);
@@ -261,9 +263,19 @@ export default function OpportunityBoard({ onOpenModal }) {
                 type="button"
                 onClick={() => setFilter(f.id)}
                 aria-pressed={active}
-                className={`btn btn-sm ${active ? 'btn-white' : 'btn-ghost-dark'}`}
+                className={`btn btn-sm ${active ? 'text-[#0a0a0a]' : 'btn-ghost-dark'}`}
               >
-                {f.label}
+                {active && (
+                  <motion.span
+                    layoutId="opp-filter-platter"
+                    transition={
+                      reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }
+                    }
+                    className="absolute inset-0 -z-10 rounded-full bg-white"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10">{f.label}</span>
               </button>
             );
           })}

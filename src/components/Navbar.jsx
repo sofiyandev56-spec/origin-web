@@ -54,17 +54,34 @@ export default function Navbar({ currentPath, onOpenModal }) {
 
           <nav aria-label="Pages" className="hidden lg:block">
             <ul className="flex items-center gap-0.5">
-              {NAV_ROUTES.map((item) => (
-                <li key={item.path}>
-                  <a
-                    href={item.path}
-                    aria-current={isCurrent(item) ? 'page' : undefined}
-                    className={`block px-3.5 py-2 rounded-full text-[14px] font-medium transition-colors ${isCurrent(item) ? currentTone : linkTone}`}
-                  >
-                    {item.nav}
-                  </a>
-                </li>
-              ))}
+              {NAV_ROUTES.map((item) => {
+                const active = isCurrent(item);
+                return (
+                  <li key={item.path}>
+                    <a
+                      href={item.path}
+                      aria-current={active ? 'page' : undefined}
+                      className={`relative block px-3.5 py-2 rounded-full text-[14px] font-medium transition-colors ${
+                        active ? (light ? 'text-ink' : 'text-white') : linkTone
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="nav-platter"
+                          transition={
+                            reduce
+                              ? { duration: 0 }
+                              : { type: 'spring', stiffness: 420, damping: 34 }
+                          }
+                          className={`absolute inset-0 z-0 rounded-full ${currentTone}`}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="relative z-10">{item.nav}</span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 

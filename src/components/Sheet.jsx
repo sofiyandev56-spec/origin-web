@@ -72,35 +72,51 @@ export default function Sheet({
               <span className="w-9 h-1.5 rounded-full bg-white/30" />
             </div>
 
-            <div className="flex items-start justify-between gap-4 px-6 sm:px-8 pt-4 sm:pt-7 pb-4">
-              <div className="min-w-0">
-                {kicker && <p className="text-[15px] font-medium text-white/60 mb-1">{kicker}</p>}
-                <h2
-                  id={titleId}
-                  className="font-display font-bold text-[26px] sm:text-[32px] leading-[1.1] tracking-[-0.03em] text-white text-balance"
+            <motion.div
+              initial={reduce ? false : { opacity: 0, filter: 'blur(8px)' }}
+              animate={{
+                opacity: 1,
+                filter: 'blur(0px)',
+                transition: { duration: 0.24, ease: [0.23, 1, 0.32, 1] },
+                transitionEnd: { filter: 'none' },
+              }}
+              exit={
+                reduce
+                  ? { opacity: 0 }
+                  : { opacity: 0, filter: 'blur(4px)', transition: { duration: 0.16, ease: [0.4, 0, 1, 1] } }
+              }
+              className="flex flex-col min-h-0 flex-1"
+            >
+              <div className="flex items-start justify-between gap-4 px-6 sm:px-8 pt-4 sm:pt-7 pb-4">
+                <div className="min-w-0">
+                  {kicker && <p className="text-[15px] font-medium text-white/60 mb-1">{kicker}</p>}
+                  <h2
+                    id={titleId}
+                    className="font-display font-bold text-[26px] sm:text-[32px] leading-[1.1] tracking-[-0.03em] text-white text-balance"
+                  >
+                    {title}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label={closeLabel}
+                  className="btn btn-icon well text-white shrink-0 -mr-2 hover:bg-white/15"
                 >
-                  {title}
-                </h2>
+                  <X />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label={closeLabel}
-                className="btn btn-icon well text-white shrink-0 -mr-2 hover:bg-white/15"
-              >
-                <X />
-              </button>
-            </div>
 
-            <div className="flex-1 overflow-y-auto overscroll-contain px-6 sm:px-8 pb-8">
-              {children}
-            </div>
-
-            {footer && (
-              <div className="px-6 sm:px-8 py-4 border-t border-white/10 flex flex-wrap items-center gap-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
-                {footer}
+              <div className="flex-1 overflow-y-auto overscroll-contain px-6 sm:px-8 pb-8">
+                {children}
               </div>
-            )}
+
+              {footer && (
+                <div className="px-6 sm:px-8 py-4 border-t border-white/10 flex flex-wrap items-center gap-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                  {footer}
+                </div>
+              )}
+            </motion.div>
           </motion.div>
         </div>
       )}
