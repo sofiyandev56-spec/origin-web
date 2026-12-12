@@ -41,15 +41,15 @@ export default function HeroGobo({ onOpenModal }) {
                   style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.4) 62%, rgba(0,0,0,0.86) 100%)' }}
                   aria-hidden="true"
                 />
-                <span className="absolute inset-x-0 bottom-0 p-4 sm:p-6 flex items-end justify-between gap-3">
+                <span className="absolute inset-x-0 bottom-0 p-3 sm:p-6 flex items-end justify-between gap-2 sm:gap-3">
                   <span className="min-w-0">
                     <span className="hidden sm:block text-[14px] text-white/70 mb-1">{item.tag}</span>
-                    <span className="block font-display font-bold text-[18px] sm:text-[26px] leading-[1.1] tracking-[-0.025em]">
+                    <span className="block font-display font-bold text-[15px] min-[400px]:text-[18px] sm:text-[26px] leading-[1.1] tracking-[-0.025em]">
                       {item.title}
                     </span>
                   </span>
                   <span
-                    className="shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 text-black flex items-center justify-center group-hover:bg-white transition-colors"
+                    className="shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/90 text-black hidden min-[360px]:flex items-center justify-center group-hover:bg-white transition-colors"
                     aria-hidden="true"
                   >
                     <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
