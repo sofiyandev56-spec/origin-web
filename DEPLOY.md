@@ -35,7 +35,7 @@ Then point the domain at the host, set `VITE_SITE_URL` to the final address
 
 ## Check after deploying
 
-1. `/` and `/hiring` load; reloading `/hiring` keeps the hiring page.
+1. `/`, `/about`, `/schools`, `/opportunities` and `/hiring` load, and reloading each keeps that page.
 2. A made-up path such as `/nothing-here` shows the 404 page **with status 404**.
 3. `/robots.txt` and `/sitemap.xml` show the real domain.
 4. The browser console has no "Content Security Policy" errors.
@@ -45,9 +45,11 @@ Then point the domain at the host, set `VITE_SITE_URL` to the final address
 
 ## When changing the site
 
-- **New page:** add it to `ROUTES` in `vite.config.js`, `rewrites` in
-  `vercel.json` and `public/_redirects`. Only `/hiring` gets its own HTML file
-  today, so a new page also needs one generated there.
+- **New page:** add one entry to `src/routes.js` (path, nav label, title,
+  description), one line to `PAGE_COMPONENTS` in `src/App.jsx`, and a rewrite in
+  both `vercel.json` and `public/_redirects`. The top bar,
+  sitemap and the page's own HTML file follow from `src/routes.js`; add a footer
+  link in `ClosingCtaFooter.jsx`.
 - **New outside service** (analytics, embeds, a different form backend, another
   font or image host): add it to the Content-Security-Policy in **both**
   `vercel.json` and `public/_headers`, or the browser will block it.

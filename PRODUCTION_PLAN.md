@@ -92,6 +92,20 @@ Checked: `npm run build`; 453 automated checks in Chromium at 375, 1024 and 1440
 
 Not built (outside this round): a separate URL for the privacy notice, and inline form errors.
 
+**Separate pages, 12 December** (owner: the home page was too long): **committed on `production-ready`, not pushed or deployed.**
+
+| Page | Holds |
+|---|---|
+| `/` | Hero, story scroll, pathway wheel, the three join cards, footer |
+| `/about` | Manifesto, six pillars, 13-week pilot, FAQ |
+| `/schools` | School terms, rubric, principal brief |
+| `/opportunities` | Opportunity board |
+| `/hiring` | Unchanged |
+
+The top bar and footer link to the pages (`aria-current="page"`); this replaces the home-section highlight, and the scroll-progress line stays. Old links (`/#models`, `/#sprint`, `/#manifesto`, `/#schools`, `/#opportunities`, `#/hiring`) move to the new page. Pages are listed in `src/routes.js`; no router library was added. Also fixed: two pillar titles ran under their + button on narrow phones.
+
+Checked: `npm run build`; per-page title, description, canonical and sitemap in `dist/`; in Chrome at 375, 1024 and 1440 px, with and without reduced motion: direct loads, nav, Back/Forward, old links, pop-ups, keyboard, no overflow, no console errors (442 checks on the dev server). A second run against the built `dist/` was stopped part-way to save usage. **Not checked:** Safari, a real iPhone, and Vercel's own rewrites (only after a deploy).
+
 Later: editing opportunities without code, student portfolio accounts, analytics, Hindi version.
 
 ## 4. Parts (one session each)
