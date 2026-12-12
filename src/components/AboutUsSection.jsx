@@ -1,19 +1,19 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
-const DEFAULT_BG = '/images/team/bg-default.png';
+const DEFAULT_BG = '/images/team/bg-default.webp';
 
 const LEADERSHIP = [
   {
     name: 'Gurkeerat Singh',
     role: 'Founder',
-    photo: '/images/team/gurkeerat-singh.png',
+    photo: '/images/team/gurkeerat-singh.webp',
     initials: 'GS',
   },
   {
     name: 'Priya',
     role: 'CTO',
-    photo: '/images/team/priya.png',
+    photo: '/images/team/priya.webp',
     initials: 'P',
   },
 ];
@@ -22,13 +22,13 @@ const EXECUTIVES = [
   {
     name: 'Tanishka',
     role: 'Executive, Events & Resource Planning',
-    photo: '/images/team/tanishka.png',
+    photo: '/images/team/tanishka.webp',
     initials: 'T',
   },
   {
     name: 'Sofiyan Shaikh',
     role: 'Executive, Technology & Media',
-    photo: '/images/team/sofiyan-shaikh.png',
+    photo: '/images/team/sofiyan-shaikh.webp',
     initials: 'SS',
   },
   {
@@ -46,7 +46,7 @@ const EXECUTIVES = [
   {
     name: 'Archi Chovatiya',
     role: 'Executive, Human Resources (HR)',
-    photo: '/images/team/archi-chovatiya.png',
+    photo: '/images/team/archi-chovatiya.webp',
     initials: 'AC',
   },
 ];
@@ -91,10 +91,10 @@ function MemberCard({ member, index = 0 }) {
 
       <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-2">
         <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-accent">
+          <p className="text-[14px] font-medium text-accent-ink">
             {member.role}
           </p>
-          <h3 className="mt-1.5 font-display font-bold text-[22px] sm:text-[24px] leading-[1.15] tracking-[-0.025em] text-ink">
+          <h3 className="mt-1 font-display font-bold text-[22px] sm:text-[24px] leading-[1.15] tracking-[-0.025em] text-ink">
             {member.name}
           </h3>
         </div>
@@ -149,7 +149,7 @@ export default function AboutUsSection() {
               Part-time internships open for college students and young builders.
             </p>
           </div>
-          <a href="/hiring" className="btn btn-dark shrink-0 self-start sm:self-auto">
+          <a href="/hiring" className="btn btn-black shrink-0 self-start sm:self-auto">
             View open roles
           </a>
         </div>
