@@ -8,7 +8,7 @@ import { attachDatabasePool } from '@neon/functions';
 // src/data/ideas.js is primary; this is only the fallback (see IdeaBox.jsx).
 
 const GROQ_KEY = process.env.GROQ_API_KEY;
-const MODEL = 'llama-3.3-70b-versatile';
+const MODEL = 'openai/gpt-oss-120b';
 const MAX_PROMPT = 300;
 const MAX_IDEAS = 6;
 
