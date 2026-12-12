@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { SITE_CONFIG } from '../config/siteConfig';
 
-// Sends a form to the Apps Script web app (google-apps-script/Code.gs) and
-// reports success only when the script itself answers { ok: true }.
+// Sends a form to the Neon Function (functions/forms/index.ts) and
+// reports success only when the backend itself answers { ok: true }.
 
 const TIMEOUT_MS = 30000;
 
@@ -38,10 +38,9 @@ async function send(url, payload) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
-    // text/plain keeps this a "simple" request: Apps Script cannot answer a CORS preflight
     const response = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
@@ -70,9 +69,9 @@ export default function useFormSubmit() {
   const submit = async (payload) => {
     if (inFlight.current) return;
 
-    const url = SITE_CONFIG.sheetsWebhookUrl.trim();
+    const url = SITE_CONFIG.formsUrl.trim();
     if (!url) {
-      // Honest fallback when the Google Sheets webhook isn't configured yet
+      // Honest fallback when the Neon Function URL isn't configured yet
       setState({ status: 'mailto_ready', errorMsg: '' });
       return;
     }

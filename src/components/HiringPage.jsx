@@ -538,7 +538,7 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
                       )}
                     </button>
                     <p className="text-center text-[13px] text-white/50">
-                      {SITE_CONFIG.sheetsWebhookUrl
+                      {SITE_CONFIG.formsUrl
                         ? 'Saved straight to ORIGIN’s intern hiring sheet.'
                         : `Goes to ${SITE_CONFIG.contactEmail}.`}
                     </p>

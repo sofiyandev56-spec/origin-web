@@ -299,7 +299,7 @@ export default function RegistrationModal({ isOpen, initialTab = 'school', onClo
               )}
             </button>
             <p className="text-center text-[13px] text-white/50">
-              {SITE_CONFIG.sheetsWebhookUrl
+              {SITE_CONFIG.formsUrl
                 ? 'Saved straight to ORIGIN’s coordination register.'
                 : `Goes to ${SITE_CONFIG.contactEmail}.`}
             </p>
