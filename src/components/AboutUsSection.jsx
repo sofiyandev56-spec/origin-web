@@ -38,12 +38,6 @@ const EXECUTIVES = [
     initials: 'Y',
   },
   {
-    name: 'Vishesh',
-    role: 'Executive, Partnerships & Outreach',
-    photo: null,
-    initials: 'V',
-  },
-  {
     name: 'Archi Chovatiya',
     role: 'Executive, Human Resources (HR)',
     photo: '/images/team/archi-chovatiya.webp',
