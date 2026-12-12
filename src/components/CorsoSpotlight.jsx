@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence, useScroll, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Link2 } from 'lucide-react';
 import { BUILDER_CYCLE } from '../data/originData';
 import { useMediaQuery } from '../hooks/useViewport';
 import Sheet, { SheetFacts } from './Sheet';
@@ -8,11 +8,22 @@ import Sheet, { SheetFacts } from './Sheet';
 const TOTAL = BUILDER_CYCLE.length;
 const FADE_MASK = 'linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent)';
 
+// Shareable links: /#stage-problem … /#stage-venture
+const STAGE_HASH = '#stage-';
+const stageFromHash = () =>
+  window.location.hash.startsWith(STAGE_HASH)
+    ? BUILDER_CYCLE.findIndex((s) => s.id === window.location.hash.slice(STAGE_HASH.length))
+    : -1;
+// Replace, not push: choosing stages should not fill up the Back button
+const writeStageHash = (idx) =>
+  window.history.replaceState(window.history.state, '', STAGE_HASH + BUILDER_CYCLE[idx].id);
+
 export default function CorsoSpotlight({ onOpenModal }) {
   const containerRef = useRef(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const [sheetIdx, setSheetIdx] = useState(0);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [copy, setCopy] = useState(null); // { idx, ok } after "Copy link"
   const prevIdxRef = useRef(0);
   const reduce = useReducedMotion();
   const sm = useMediaQuery('(min-width: 640px)');
@@ -36,15 +47,75 @@ export default function CorsoSpotlight({ onOpenModal }) {
   const select = useCallback((idx) => {
     setActiveIdx(idx);
     prevIdxRef.current = idx;
+    writeStageHash(idx);
   }, []);
 
-  const openStage = (idx) => {
+  const showInSheet = useCallback((idx) => {
     setSheetIdx(idx);
-    setSheetOpen(true);
-  };
+    setCopy(null);
+    writeStageHash(idx);
+  }, []);
+
+  const openStage = useCallback(
+    (idx) => {
+      showInSheet(idx);
+      setSheetOpen(true);
+    },
+    [showInSheet]
+  );
+
+  // A stage link scrolls to that point of the pathway, then opens the stage
+  useEffect(() => {
+    let frame = 0;
+    const jump = () => {
+      const idx = stageFromHash();
+      const section = containerRef.current;
+      if (idx < 0 || !section) return;
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      const travel = section.offsetHeight - window.innerHeight;
+      // The middle of the stage's share of the scroll, so the wheel shows it
+      window.scrollTo({ top: top + ((idx + 0.5) / TOTAL) * travel, behavior: 'instant' });
+    };
+    const follow = () => {
+      const idx = stageFromHash();
+      if (idx < 0) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        jump();
+        select(idx);
+        frame = requestAnimationFrame(() => {
+          // Focus the stage first, so closing the pop-up returns there
+          containerRef.current
+            ?.querySelector(`[data-stage="${BUILDER_CYCLE[idx].id}"]`)
+            ?.focus({ preventScroll: true });
+          openStage(idx);
+        });
+      });
+    };
+    follow();
+    // Late images or the browser restoring an old position can move the page
+    if (document.readyState !== 'complete') window.addEventListener('load', jump, { once: true });
+    window.addEventListener('hashchange', follow);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('load', jump);
+      window.removeEventListener('hashchange', follow);
+    };
+  }, [select, openStage]);
 
   const current = BUILDER_CYCLE[activeIdx];
   const stage = BUILDER_CYCLE[sheetIdx];
+  const stageLink = `${window.location.origin}${window.location.pathname}${STAGE_HASH}${stage.id}`;
+  const copied = copy?.idx === sheetIdx ? copy : null;
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(stageLink);
+      setCopy({ idx: sheetIdx, ok: true });
+    } catch {
+      setCopy({ idx: sheetIdx, ok: false }); // blocked: show the link to copy by hand
+    }
+  };
 
   return (
     <section id="cycle" ref={containerRef} className="relative scroll-mt-20 h-[300vh] bg-black text-white">
@@ -114,6 +185,7 @@ export default function CorsoSpotlight({ onOpenModal }) {
                   >
                     <button
                       type="button"
+                      data-stage={s.id}
                       onClick={() => (isActive ? openStage(idx) : select(idx))}
                       tabIndex={isActive ? 0 : -1}
                       aria-current={isActive ? 'step' : undefined}
@@ -174,7 +246,7 @@ export default function CorsoSpotlight({ onOpenModal }) {
             <div className="ml-auto flex gap-2">
               <button
                 type="button"
-                onClick={() => setSheetIdx((sheetIdx - 1 + TOTAL) % TOTAL)}
+                onClick={() => showInSheet((sheetIdx - 1 + TOTAL) % TOTAL)}
                 className="btn btn-icon well text-white hover:bg-white/15"
                 aria-label="Previous stage"
               >
@@ -182,7 +254,7 @@ export default function CorsoSpotlight({ onOpenModal }) {
               </button>
               <button
                 type="button"
-                onClick={() => setSheetIdx((sheetIdx + 1) % TOTAL)}
+                onClick={() => showInSheet((sheetIdx + 1) % TOTAL)}
                 className="btn btn-icon well text-white hover:bg-white/15"
                 aria-label="Next stage"
               >
@@ -194,6 +266,18 @@ export default function CorsoSpotlight({ onOpenModal }) {
       >
         <p className="text-[20px] font-semibold leading-snug tracking-[-0.02em] text-white">{stage.subtitle}</p>
         <p className="mt-4 text-[17px] leading-relaxed text-white/80">{stage.detail}</p>
+        <button type="button" onClick={copyLink} className="btn btn-ghost-dark mt-4">
+          {copied?.ok ? <Check /> : <Link2 />}
+          {copied?.ok ? 'Link copied' : 'Copy link to this stage'}
+        </button>
+        <p role="status" className={copied && !copied.ok ? 'mt-2 text-[14px] text-white/70' : 'sr-only'}>
+          {copied?.ok && 'Link copied'}
+          {copied && !copied.ok && (
+            <>
+              Copying was blocked. Copy this link: <span className="break-all select-all text-white">{stageLink}</span>
+            </>
+          )}
+        </p>
         <img src={stage.image} alt="" className="mt-6 w-full aspect-[16/8] object-cover rounded-[20px]" />
         <div className="mt-6 space-y-4">
           {stage.essay.map((para) => (
