@@ -76,6 +76,22 @@ For Monday:
 - Forms: keep a draft if closed, inline errors, clear confirmation.
 - Shareable links to each pathway stage.
 
+Status, 12 December (branch `production-ready`, committed, **not pushed or deployed**):
+
+| Feature | Status |
+|---|---|
+| Opportunity search | Done. Filters by name, organiser and eligibility, together with the group buttons. Listing data unchanged. |
+| Add to calendar | Done. In each listing's pop-up, only while its date is ahead (Conrad, Diamond, Blue Ocean, Technovation). One-day all-day `.ics` (`src/lib/calendarFile.js`). |
+| Form drafts | Done for both forms (`src/hooks/useDraft.js`): `sessionStorage` only, never the tick, cleared on a confirmed save, "Clear form", "Done" or "Submit another". One sentence added to the privacy notice. |
+| Pathway stage links | Done. `/#stage-problem` to `/#stage-venture` open that stage; choosing a stage updates the address without adding history; "Copy link to this stage" in the pop-up. |
+| Nav highlight and progress | Done (`src/hooks/useScrollSpy.js`). Sections with no nav link (manifesto, 90-day pilot) mark nothing. |
+
+Each feature is its own commit, so `git revert` removes one without touching the others.
+
+Checked: `npm run build`; 453 automated checks in Chromium at 375, 1024 and 1440 px (375 and 1440 also with reduced motion), including keyboard use, no overflow, and both forms' success and failure paths against a local mock of `Code.gs` (nothing was sent to the live Sheet). The only console errors were the mock dropping a connection on purpose. **Not checked:** Safari, a real iPhone, and opening the `.ics` file in Google, Apple or Outlook calendar.
+
+Not built (outside this round): a separate URL for the privacy notice, and inline form errors.
+
 Later: editing opportunities without code, student portfolio accounts, analytics, Hindi version.
 
 ## 4. Parts (one session each)
