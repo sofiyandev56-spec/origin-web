@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { OriginWordmark } from './OriginLogo';
 import useDialog from '../hooks/useDialog';
 import useGlassTone from '../hooks/useGlassTone';
+import useScrollSpy from '../hooks/useScrollSpy';
 
 const NAV_LINKS = [
   { label: 'Story', href: '#story' },
@@ -12,6 +13,8 @@ const NAV_LINKS = [
   { label: 'Opportunities', href: '#opportunities' },
   { label: 'Join', href: '#join' },
 ];
+
+const SECTION_IDS = NAV_LINKS.map((item) => item.href.slice(1));
 
 // Three bars that fold into an X (adapted from uiverse.io, Galahhad "old-falcon-43", MIT)
 function MenuIcon({ open }) {
@@ -35,6 +38,10 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
   const linkTone = light
     ? 'text-ink/70 hover:text-ink hover:bg-black/5'
     : 'text-white/75 hover:text-white hover:bg-white/10';
+  // The section being read is filled in, in the bar and in the menu
+  const [activeId, progressRef] = useScrollSpy(SECTION_IDS);
+  const currentTone = light ? 'text-ink bg-black/[0.08]' : 'text-white bg-white/[0.16]';
+  const isCurrent = (item) => item.href === `#${activeId}`;
 
   // Close first, so focus returns to the menu button before the next pop-up opens
   const fromMenu = (fn) => () => {
@@ -57,7 +64,8 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className={`block px-3.5 py-2 rounded-full text-[14px] font-medium transition-colors ${linkTone}`}
+                    aria-current={isCurrent(item) ? 'location' : undefined}
+                    className={`block px-3.5 py-2 rounded-full text-[14px] font-medium transition-colors ${isCurrent(item) ? currentTone : linkTone}`}
                   >
                     {item.label}
                   </a>
@@ -94,6 +102,11 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
               <MenuIcon open={menuOpen} />
             </button>
           </div>
+
+          {/* How far down the page: a hairline along the foot of the bar */}
+          <span ref={progressRef} className="pointer-events-none absolute left-7 right-7 bottom-0 h-[2px] rounded-full overflow-hidden" aria-hidden="true">
+            <span className="block h-full origin-left bg-accent" style={{ transform: 'scaleX(var(--progress, 0))' }} />
+          </span>
         </div>
       </header>
 
@@ -133,7 +146,8 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
                     <a
                       href={item.href}
                       onClick={closeMenu}
-                      className="flex items-center min-h-[48px] px-4 rounded-[18px] text-[19px] font-semibold tracking-[-0.02em] text-white hover:bg-white/10 transition-colors"
+                      aria-current={isCurrent(item) ? 'location' : undefined}
+                      className={`flex items-center min-h-[48px] px-4 rounded-[18px] text-[19px] font-semibold tracking-[-0.02em] text-white hover:bg-white/10 transition-colors ${isCurrent(item) ? 'bg-white/[0.14]' : ''}`}
                     >
                       {item.label}
                     </a>
