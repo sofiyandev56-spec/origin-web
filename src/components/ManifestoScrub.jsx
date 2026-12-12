@@ -36,9 +36,9 @@ export default function ManifestoScrub() {
   const words = STATEMENT.split(' ');
 
   return (
-    <section id="manifesto" ref={sectionRef} className="relative scroll-mt-20 bg-black text-white pt-16 pb-24 md:pt-20 md:pb-36">
+    <section id="manifesto" ref={sectionRef} className="relative scroll-mt-20 bg-black text-white pt-12 pb-16 sm:pt-16 sm:pb-24 md:pt-20 md:pb-36">
       <div className="max-w-[1180px] mx-auto px-5 md:px-10">
-        <p className="font-display font-semibold text-[30px] sm:text-[44px] md:text-[58px] leading-[1.1] tracking-[-0.035em]">
+        <p className="font-display font-semibold text-[26px] sm:text-[44px] md:text-[58px] leading-[1.12] sm:leading-[1.1] tracking-[-0.035em]">
           {reduce
             ? STATEMENT
             : words.map((word, i) => (

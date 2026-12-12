@@ -45,7 +45,7 @@ function FooterMark() {
   ];
 
   return (
-    <div ref={stageRef} className="relative w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-16 pb-6 select-none">
+    <div ref={stageRef} className="relative w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-10 pb-4 sm:pt-16 sm:pb-6 select-none">
       <svg viewBox="0 -115 1190 365" className="w-full h-auto overflow-visible" role="img" aria-label="ORIGIN">
         <defs>
           <mask id="origin-o-cut-mask">
@@ -131,23 +131,23 @@ export default function ClosingCtaFooter({ currentPath, onOpenModal, onOpenPriva
   const activeSocials = SITE_CONFIG.socials.filter((s) => Boolean(s.url && s.url.trim()));
 
   return (
-    <footer data-tone="light" className="relative pt-24 pb-10 overflow-hidden bg-white text-ink">
+    <footer data-tone="light" className="relative pt-16 pb-8 sm:pt-24 sm:pb-10 overflow-hidden bg-white text-ink">
       <div className="max-w-[1240px] mx-auto px-5 md:px-10">
         {/* Closing call to action */}
         <div className="max-w-[760px]">
           <h2 className="t-section">Bring ORIGIN to your school.</h2>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <button type="button" onClick={() => onOpenModal('school')} className="btn btn-lg btn-accent">
+          <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
+            <button type="button" onClick={() => onOpenModal('school')} className="btn btn-lg btn-accent w-full sm:w-auto">
               Start a conversation
             </button>
-            <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="btn btn-lg btn-ghost-light">
+            <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="btn btn-lg btn-ghost-light w-full sm:w-auto">
               <Mail />
               {SITE_CONFIG.contactEmail}
             </a>
           </div>
         </div>
 
-        <div className="mt-20 pt-10 border-t border-black/10 grid grid-cols-1 md:grid-cols-12 gap-10">
+        <div className="mt-14 sm:mt-20 pt-8 sm:pt-10 border-t border-black/10 grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10">
           <div className="md:col-span-6 space-y-4">
             <OriginWordmark className="h-7 text-lg" color="#0a0a0a" />
             <p className="text-[13px] leading-relaxed text-[#6e6e73] max-w-[520px]">

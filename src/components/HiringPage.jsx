@@ -156,15 +156,15 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
       </header>
 
       {/* Hero */}
-      <section className="pt-40 pb-20 md:pt-48 md:pb-28">
+      <section className="pt-28 pb-14 sm:pt-40 sm:pb-20 md:pt-48 md:pb-28">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
           className="max-w-[1180px] mx-auto px-5 md:px-10"
         >
-          <p className="text-[17px] font-semibold text-accent mb-4">Intern hiring for the first pilot</p>
-          <h1 className="t-display text-[44px] sm:text-[64px] md:text-[84px] text-balance max-w-[900px]">Build ORIGIN from the ground up.</h1>
+          <p className="text-[16px] sm:text-[17px] font-semibold text-accent mb-3 sm:mb-4">Intern hiring for the first pilot</p>
+          <h1 className="t-display text-[40px] sm:text-[64px] md:text-[84px] text-balance max-w-[900px]">Build ORIGIN from the ground up.</h1>
           <p className="t-lead mt-6 max-w-[640px] text-white/70">
             For college students and young builders. Part-time and flexible around exams, remote or
             hybrid in India, with your scope confirmed in writing.
@@ -181,9 +181,9 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
       </section>
 
       {/* Roles: four tiles, each opens a sheet */}
-      <section data-tone="light" id="roles" className="scroll-mt-24 py-20 md:py-28 bg-white text-ink">
+      <section data-tone="light" id="roles" className="scroll-mt-24 py-14 sm:py-20 md:py-28 bg-white text-ink">
         <div className="max-w-[1180px] mx-auto px-5 md:px-10">
-          <div className="max-w-[680px] mb-12">
+          <div className="max-w-[680px] mb-8 sm:mb-12">
             <h2 className="t-section">Four open roles.</h2>
             <p className="t-lead mt-5 text-[#6e6e73]">
               No polished résumé needed. Show curiosity, reliability and one thing you have built,
@@ -257,8 +257,8 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
       </Sheet>
 
       {/* Application form */}
-      <section ref={formRef} id="apply" className="scroll-mt-24 py-20 md:py-28 bg-black text-white">
-        <div className="max-w-[1100px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <section ref={formRef} id="apply" className="scroll-mt-24 py-14 sm:py-20 md:py-28 bg-black text-white">
+        <div className="max-w-[1100px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12">
           <div className="lg:col-span-5 space-y-6">
             <h2 className="t-section">Tell us who you are.</h2>
             <p className="text-[16px] leading-relaxed text-white/65">

@@ -279,7 +279,7 @@ function ParticleOriginLogo({ reduce }) {
       aria-hidden="true"
       className="relative w-full h-[140px] sm:h-[200px] md:h-[250px] lg:h-[300px] xl:h-[330px] select-none"
     >
-      <canvas ref={canvasRef} className="block w-full h-full" />
+      <canvas ref={canvasRef} style={{ touchAction: 'pan-y' }} className="block w-full h-full" />
     </div>
   );
 }
@@ -308,24 +308,24 @@ export default function HeroAldena({ onOpenModal }) {
         />
       </div>
 
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 sm:px-6 pt-28 pb-24 md:pb-28">
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 sm:px-6 pt-24 pb-12 sm:pt-28 sm:pb-24 md:pb-28">
         <div className="w-full max-w-[1320px]">
           <ParticleOriginLogo reduce={reduce} />
         </div>
 
-        <div className="mt-8 md:mt-10 max-w-[720px] text-center">
+        <div className="mt-6 sm:mt-8 md:mt-10 max-w-[720px] text-center">
           <h1 className="font-display font-bold text-[28px] sm:text-[36px] md:text-[44px] leading-[1.05] tracking-[-0.035em] text-balance">
             <span className="sr-only">ORIGIN: </span>
             Youth entrepreneurship and innovation network
           </h1>
-          <p className="t-lead mt-4 text-white/70 max-w-[560px] mx-auto">
+          <p className="t-lead mt-3 sm:mt-4 text-white/70 max-w-[560px] mx-auto">
             School students turn real-world problems into tested projects, through ORIGIN Clubs run
             with their school.
           </p>
         </div>
 
         {/* One glass dock holds the primary action */}
-        <div className="glass-bar glass-prism mt-9 p-1.5 rounded-[30px] sm:rounded-full flex flex-col sm:flex-row items-stretch gap-1.5 w-full max-w-[340px] sm:w-auto sm:max-w-none">
+        <div className="glass-bar glass-prism mt-6 sm:mt-9 p-1.5 rounded-[30px] sm:rounded-full flex flex-col sm:flex-row items-stretch gap-1.5 w-full max-w-[340px] sm:w-auto sm:max-w-none">
           <button type="button" onClick={() => onOpenModal('school')} className="btn btn-lg btn-accent">
             Start an ORIGIN Club
           </button>
@@ -338,6 +338,11 @@ export default function HeroAldena({ onOpenModal }) {
             <FileDown />
             Principal brief
           </a>
+        </div>
+
+        <div className="md:hidden mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12px] text-white/55 text-center">
+          <span>8-stage pathway</span>
+          <span>100% student IP</span>
         </div>
       </div>
 

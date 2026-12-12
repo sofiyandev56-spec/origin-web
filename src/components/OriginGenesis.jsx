@@ -1,9 +1,9 @@
 import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { useViewportWidth } from '../hooks/useViewport';
+import { useMediaQuery, useViewportWidth } from '../hooks/useViewport';
 import Sheet from './Sheet';
 
-// Six facts that radiate from the mark on wide screens (all also in the sheet)
+// Six facts that radiate from the mark on wide screens (and form a grid on phones/tablets)
 const CALLOUTS = [
   { label: 'Youth-led network', sub: 'Independent and student-driven', x: -330, y: -170 },
   { label: 'School to network', sub: 'ORIGIN Clubs, then inter-school', x: 330, y: -170 },
@@ -60,6 +60,21 @@ function Callout({ item, index, progress, spread }) {
   );
 }
 
+function CalloutGrid() {
+  return (
+    <ul className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 max-w-[760px] mx-auto px-5">
+      {CALLOUTS.map((item) => (
+        <li key={item.label} className="surface-light rounded-[18px] p-3.5 sm:p-4 text-left">
+          <div className="text-[15px] font-semibold tracking-[-0.015em] text-ink leading-snug">
+            {item.label}
+          </div>
+          <div className="text-[13px] text-[#6e6e73] mt-1 leading-snug">{item.sub}</div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function StorySheet({ open, onClose }) {
   return (
     <Sheet open={open} onClose={onClose} title="How ORIGIN works" kicker="The story">
@@ -92,10 +107,10 @@ function Thesis({ onOpen, onFocus }) {
   return (
     <div className="text-center max-w-[680px] mx-auto px-5">
       <h2 className="t-section text-ink">Not another isolated weekend event.</h2>
-      <p className="t-lead mt-5 text-[#6e6e73] max-w-[520px] mx-auto">
+      <p className="t-lead mt-4 sm:mt-5 text-[#6e6e73] max-w-[520px] mx-auto">
         One continuous path, from a school club to reviews, mentors and verified opportunities.
       </p>
-      <button type="button" onClick={onOpen} onFocus={onFocus} className="btn btn-black mt-8">
+      <button type="button" onClick={onOpen} onFocus={onFocus} className="btn btn-black mt-6 sm:mt-8">
         How ORIGIN works
       </button>
     </div>
@@ -106,6 +121,7 @@ export default function OriginGenesis() {
   const trackRef = useRef(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const reduce = useReducedMotion();
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
   // Pull the callouts inward when the widest would leave the screen
   const spread = Math.min(1, (useViewportWidth() / 2 - 140) / 420);
 
@@ -128,25 +144,36 @@ export default function OriginGenesis() {
     if (scrollYProgress.get() < 0.7) window.scrollTo({ top: top + travel * 0.75, behavior: 'instant' });
   };
 
-  // Reduced motion: the finished picture, no scroll choreography
-  if (reduce) {
+  // Phones, tablets, or reduced motion: show the mark, all 6 factors, and the thesis cleanly without a blank scroll trap
+  if (reduce || !isDesktop) {
     return (
-      <section data-tone="light" id="story" className="relative scroll-mt-20 bg-white text-ink py-28 md:py-36">
-        <Mark className="w-24 h-24 mx-auto mb-10" />
-        <Thesis onOpen={() => setSheetOpen(true)} />
+      <section data-tone="light" id="story" className="relative scroll-mt-20 bg-white text-ink pt-24 pb-16 sm:pt-28 sm:pb-24">
+        <div className="flex flex-col items-center mb-8 sm:mb-10">
+          <Mark className="w-20 h-20 sm:w-24 sm:h-24" />
+          <div
+            className="mt-3 font-display font-bold text-[22px] sm:text-[26px] tracking-[0.28em] pl-[0.28em]"
+            aria-hidden="true"
+          >
+            ORIGIN
+          </div>
+        </div>
+        <CalloutGrid />
+        <div className="mt-12 sm:mt-16">
+          <Thesis onOpen={() => setSheetOpen(true)} />
+        </div>
         <StorySheet open={sheetOpen} onClose={() => setSheetOpen(false)} />
       </section>
     );
   }
 
   return (
-    <section data-tone="light" id="story" ref={trackRef} className="relative h-[210vh] lg:h-[250vh] bg-white text-ink">
+    <section data-tone="light" id="story" ref={trackRef} className="relative h-[250vh] bg-white text-ink">
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex items-center justify-center">
         <motion.div style={{ y: markY, scale: markScale }} className="relative z-30 flex flex-col items-center">
-          <Mark ringDraw={ringDraw} bladeScale={bladeScale} className="w-32 h-32 sm:w-44 sm:h-44" />
+          <Mark ringDraw={ringDraw} bladeScale={bladeScale} className="w-44 h-44" />
           <motion.div
             style={{ opacity: wordOpacity }}
-            className="mt-4 font-display font-bold text-[30px] sm:text-[38px] tracking-[0.32em] pl-[0.32em]"
+            className="mt-4 font-display font-bold text-[38px] tracking-[0.32em] pl-[0.32em]"
             aria-hidden="true"
           >
             ORIGIN
@@ -159,7 +186,7 @@ export default function OriginGenesis() {
 
         <motion.div
           style={{ opacity: thesisOpacity, y: thesisY }}
-          className="absolute inset-x-0 top-[44%] sm:top-[42%] z-30"
+          className="absolute inset-x-0 top-[42%] z-30"
         >
           <Thesis onOpen={() => setSheetOpen(true)} onFocus={revealThesis} />
         </motion.div>

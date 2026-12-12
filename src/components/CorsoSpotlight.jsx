@@ -28,8 +28,8 @@ export default function CorsoSpotlight({ onOpenModal }) {
   const reduce = useReducedMotion();
   const sm = useMediaQuery('(min-width: 640px)');
   const md = useMediaQuery('(min-width: 768px)');
-  // Row pitch follows the type size (44 / 64 / 84px) so names never overlap
-  const rowPitch = md ? 96 : sm ? 74 : 52;
+  // Row pitch follows the type size (38 / 64 / 84px) so names never overlap
+  const rowPitch = md ? 96 : sm ? 74 : 46;
 
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start start', 'end end'] });
 
@@ -118,7 +118,7 @@ export default function CorsoSpotlight({ onOpenModal }) {
   };
 
   return (
-    <section id="cycle" ref={containerRef} className="relative scroll-mt-20 h-[300vh] bg-black text-white">
+    <section id="cycle" ref={containerRef} className="relative scroll-mt-20 h-[280vh] lg:h-[300vh] bg-black text-white">
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex items-center">
         {/* Photograph for the current stage, cross-fading */}
         <AnimatePresence mode="sync">
@@ -139,10 +139,10 @@ export default function CorsoSpotlight({ onOpenModal }) {
           </motion.div>
         </AnimatePresence>
 
-        <div className="relative z-20 max-w-[1240px] w-full mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        <div className="relative z-20 max-w-[1240px] w-full mx-auto px-5 md:px-10 pt-14 pb-16 sm:pt-16 sm:pb-20 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-center">
           {/* Section title and the current stage, one sentence */}
           <div className="lg:col-span-5 order-2 lg:order-1">
-            <h2 className="text-[15px] font-semibold text-white/60 mb-3">The 8-stage pathway</h2>
+            <h2 className="text-[14px] sm:text-[15px] font-semibold text-white/60 mb-2 sm:mb-3">The 8-stage pathway</h2>
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id}
@@ -151,13 +151,13 @@ export default function CorsoSpotlight({ onOpenModal }) {
                 exit={{ opacity: 0, y: reduce ? 0 : -8 }}
                 transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
               >
-                <p className="text-[14px] text-white/55 mb-2 tabular-nums">
+                <p className="text-[13px] sm:text-[14px] text-white/55 mb-1.5 sm:mb-2 tabular-nums">
                   Stage {activeIdx + 1} of {TOTAL}
                 </p>
                 <p className="t-title text-white">{current.subtitle}</p>
               </motion.div>
             </AnimatePresence>
-            <button type="button" onClick={() => openStage(activeIdx)} className="btn btn-white mt-7">
+            <button type="button" onClick={() => openStage(activeIdx)} className="btn btn-white mt-5 sm:mt-7">
               Read the {current.title} stage
             </button>
           </div>
@@ -166,7 +166,7 @@ export default function CorsoSpotlight({ onOpenModal }) {
           <div className="lg:col-span-7 order-1 lg:order-2">
             <ol
               aria-label="Pathway stages"
-              className="relative h-[230px] sm:h-[360px] md:h-[440px] flex items-center justify-center overflow-hidden"
+              className="relative h-[180px] sm:h-[320px] md:h-[440px] flex items-center justify-center overflow-hidden"
               style={{ maskImage: FADE_MASK, WebkitMaskImage: FADE_MASK }}
             >
               {BUILDER_CYCLE.map((s, idx) => {
@@ -190,7 +190,7 @@ export default function CorsoSpotlight({ onOpenModal }) {
                       tabIndex={isActive ? 0 : -1}
                       aria-current={isActive ? 'step' : undefined}
                       aria-label={isActive ? `${s.title}: read about this stage` : `Show stage ${idx + 1}, ${s.title}`}
-                      className="px-3 rounded-[14px] font-display font-extrabold text-[44px] sm:text-[64px] md:text-[84px] leading-none tracking-[-0.045em] whitespace-nowrap text-white"
+                      className="px-3 rounded-[14px] font-display font-extrabold text-[38px] sm:text-[64px] md:text-[84px] leading-none tracking-[-0.045em] whitespace-nowrap text-white"
                     >
                       {s.title}
                     </button>
@@ -202,7 +202,7 @@ export default function CorsoSpotlight({ onOpenModal }) {
         </div>
 
         {/* Progress rail: eight jump buttons with 44px targets */}
-        <div className="absolute bottom-6 md:bottom-10 inset-x-5 md:inset-x-10 z-20 flex justify-center">
+        <div className="absolute bottom-3 sm:bottom-6 md:bottom-10 inset-x-5 md:inset-x-10 z-20 flex justify-center">
           <div className="flex w-full max-w-md">
             {BUILDER_CYCLE.map((s, idx) => (
               <button

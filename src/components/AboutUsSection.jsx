@@ -90,13 +90,13 @@ function MemberCard({ member }) {
 
 export default function AboutUsSection() {
   return (
-    <section data-tone="light" className="relative bg-mist text-ink py-20 md:py-28">
+    <section data-tone="light" className="relative bg-mist text-ink py-14 sm:py-20 md:py-28">
       <div className="max-w-[1240px] mx-auto px-5 md:px-10">
         {/* Leadership */}
-        <div className="mb-16 md:mb-24">
-          <div className="max-w-[640px] mb-8 md:mb-10">
+        <div className="mb-12 sm:mb-16 md:mb-24">
+          <div className="max-w-[640px] mb-6 sm:mb-8 md:mb-10">
             <h2 className="t-section">Leadership.</h2>
-            <p className="t-lead mt-4 text-[#6e6e73]">
+            <p className="t-lead mt-3 sm:mt-4 text-[#6e6e73]">
               Setting the vision, technology and direction for ORIGIN.
             </p>
           </div>
@@ -110,9 +110,9 @@ export default function AboutUsSection() {
 
         {/* Executive Team */}
         <div>
-          <div className="max-w-[640px] mb-8 md:mb-10">
+          <div className="max-w-[640px] mb-6 sm:mb-8 md:mb-10">
             <h2 className="t-section">Executive team.</h2>
-            <p className="t-lead mt-4 text-[#6e6e73]">
+            <p className="t-lead mt-3 sm:mt-4 text-[#6e6e73]">
               The people running events, technology, media, partnerships and people operations.
             </p>
           </div>
@@ -125,7 +125,7 @@ export default function AboutUsSection() {
         </div>
 
         {/* Hiring link */}
-        <div className="mt-16 md:mt-20 pt-10 border-t border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-12 sm:mt-16 md:mt-20 pt-8 sm:pt-10 border-t border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="font-display font-bold text-[20px] tracking-[-0.02em] text-ink">
               Want to build ORIGIN with us?

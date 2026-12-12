@@ -10,7 +10,7 @@ export default function SprintAccordion() {
   const totalWeeks = SPRINT_PHASES.reduce((sum, p) => sum + p.weeks, 0);
 
   return (
-    <section data-tone="light" id="sprint" className="relative scroll-mt-20 bg-white text-ink py-24 md:py-36">
+    <section data-tone="light" id="sprint" className="relative scroll-mt-20 bg-white text-ink py-16 sm:py-24 md:py-36">
       <div className="max-w-[1080px] mx-auto px-5 md:px-10">
         <div className="max-w-[720px]">
           <h2 className="t-section">A 13-week pilot to test the model.</h2>

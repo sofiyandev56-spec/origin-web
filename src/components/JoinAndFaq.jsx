@@ -6,9 +6,9 @@ import { JOIN_TRACKS, FAQS } from '../data/originData';
 // Home: the three ways in. Each whole card is one button.
 export function JoinCards({ onOpenModal }) {
   return (
-    <section id="join" className="relative scroll-mt-20 bg-black text-white py-24 md:py-36">
+    <section id="join" className="relative scroll-mt-20 bg-black text-white py-16 sm:py-24 md:py-36">
       <div className="max-w-[1240px] mx-auto px-5 md:px-10">
-        <div className="max-w-[720px] mb-12 md:mb-16">
+        <div className="max-w-[720px] mb-10 sm:mb-12 md:mb-16">
           <h2 className="t-section">Join the network.</h2>
           <p className="t-lead mt-5 text-white/65">Three ways in: for schools, for students and for mentors.</p>
         </div>
@@ -52,7 +52,7 @@ export function Faq() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="faq" className="relative scroll-mt-20 bg-black text-white py-24 md:py-36">
+    <section id="faq" className="relative scroll-mt-20 bg-black text-white py-16 sm:py-24 md:py-36">
       <div className="max-w-[1240px] mx-auto px-5 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           <div className="lg:col-span-4">

@@ -367,18 +367,18 @@ export default function IdeaBox({ onAskAI, id = 'ideas' }) {
   const sameCategory = STARTERS.filter((s) => s.categoryId === selected.categoryId);
 
   return (
-    <section id={id} className="relative scroll-mt-20 bg-black text-white py-24 md:py-36">
+    <section id={id} className="relative scroll-mt-20 bg-black text-white pt-14 pb-20 md:pt-20 md:pb-36">
       <div className="max-w-[1080px] mx-auto px-5 md:px-10">
         <div className="max-w-[720px]">
           <h2 className="t-section">Find an idea worth building.</h2>
-          <p className="t-lead mt-5 text-white/65">
+          <p className="t-lead mt-4 sm:mt-5 text-white/65">
             Start from a real problem. Browse idea starters you can test at school, and see real
             companies that raised funding in the same space.
           </p>
         </div>
 
         {/* Find an idea */}
-        <div className="mt-10 flex gap-2 max-w-[560px]">
+        <div className="mt-8 sm:mt-10 flex flex-col min-[430px]:flex-row gap-2.5 max-w-[560px]">
           <div className="relative flex-1 min-w-0">
             <label htmlFor={searchId} className="sr-only">
               Find an idea by topic, problem or keyword

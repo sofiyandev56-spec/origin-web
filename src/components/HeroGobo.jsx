@@ -9,9 +9,9 @@ export default function HeroGobo({ onOpenModal }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <section data-tone="light" id="models" className="relative scroll-mt-20 bg-mist text-ink py-24 md:py-36">
+    <section data-tone="light" id="models" className="relative scroll-mt-20 bg-mist text-ink py-16 sm:py-24 md:py-36">
       <div className="max-w-[1240px] mx-auto px-5 md:px-10">
-        <div className="max-w-[720px] mb-12 md:mb-16">
+        <div className="max-w-[720px] mb-10 sm:mb-12 md:mb-16">
           <h2 className="t-section">Six pillars.</h2>
           <p className="t-lead mt-5 text-[#6e6e73]">
             How ORIGIN works inside a school, from the club itself to safeguarding.
