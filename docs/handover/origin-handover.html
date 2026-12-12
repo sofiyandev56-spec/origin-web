@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!--
+  ORIGIN website handover brief: what the site does and how it is built, for the
+  founder and CTO. Rebuild after editing with:
+    node <apple-design-skill>/scripts/html_to_pdf.mjs origin-handover.html ORIGIN_Website_Handover.pdf
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ORIGIN Website · Handover Brief</title>
+  <link rel="stylesheet" href="print.css" />
+  <style>
+    @page { @bottom-left { content: "ORIGIN  ·  Website handover brief  ·  December 2026"; } }
+    @page cover, @page cover-dark, @page cover-paper { @bottom-left { content: none; } }
+    :root { --sys-red: #e63926; }
+    .mark { width: 28pt; height: 28pt; }
+    .cover .app-icon { background: #0a0a0a; }
+    code, .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.6pt; }
+    h3 code { font-size: 8.5pt; font-weight: 600; color: var(--hue-text); margin-right: 5pt; }
+    .grid h3 { display: flex; align-items: baseline; }
+    .kv { display: grid; grid-template-columns: 110pt 1fr; gap: 3pt 10pt; margin: 6pt 0; }
+    .kv dt { color: var(--label-2); font-weight: 600; }
+    .kv dd { margin: 0; }
+    .stack { margin: 6pt 0; padding-left: 0; list-style: none; }
+    .stack li { display: flex; justify-content: space-between; padding: 4pt 0; border-bottom: .5pt solid var(--hairline); font-size: 9pt; }
+    .stack li:last-child { border-bottom: 0; }
+    .stack b { font-weight: 600; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 5pt; margin: 6pt 0; }
+  </style>
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"></div>
+  <main class="sheet">
+
+    <!-- ============ Cover ============ -->
+    <section class="cover">
+      <div class="app-icon" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none">
+          <path d="M 80 28 A 34 34 0 1 0 32 80" stroke="#fff" stroke-width="11.5"/>
+          <path d="M 40 92 A 34 34 0 1 0 88 40" stroke="#fff" stroke-width="11.5"/>
+          <polygon points="106,14 58,64 14,106 62,56" fill="#e63926"/>
+        </svg>
+      </div>
+      <p class="eyebrow" style="--hue:var(--sys-red)">ORIGIN · Website handover</p>
+      <h1 class="display">The ORIGIN<br/>website</h1>
+      <p class="lede">What the site is, how it works for a visitor, and the technical detail a CTO needs: the stack, the backend, the APIs, and what to watch.</p>
+      <div class="chips">
+        <span class="chip glass"><span class="dot" style="--hue:var(--sys-blue)"></span>React + Vite</span>
+        <span class="chip glass"><span class="dot" style="--hue:var(--sys-green)"></span>Neon Postgres</span>
+        <span class="chip glass"><span class="dot" style="--hue:var(--sys-purple)"></span>Groq AI</span>
+        <span class="chip glass"><span class="dot" style="--hue:var(--sys-orange)"></span>Vercel</span>
+      </div>
+      <div class="card meta">
+        <div><p class="k">Prepared for</p><p class="v">Founder &amp; CTO</p></div>
+        <div><p class="k">Site</p><p class="v">origin-web-iota.vercel.app</p></div>
+        <div><p class="k">Date</p><p class="v">December 2026</p></div>
+      </div>
+    </section>
+
+    <!-- ============ Contents ============ -->
+    <h1>Contents</h1>
+    <div class="card">
+      <ol class="toc">
+        <li><span class="tile" style="--hue:var(--sys-blue)">1</span><a class="t" href="#s1">What ORIGIN is<span class="d">The organisation, in one page</span></a></li>
+        <li><span class="tile" style="--hue:var(--sys-indigo)">2</span><a class="t" href="#s2">The website, page by page<span class="d">What a visitor sees and does</span></a></li>
+        <li><span class="tile" style="--hue:var(--sys-teal)">3</span><a class="t" href="#s3">How a form submission works<span class="d">From a click to a saved record</span></a></li>
+        <li><span class="tile" style="--hue:var(--sys-purple)">4</span><a class="t" href="#s4">The Idea Box and AI<span class="d">Built-in ideas, plus an AI fallback</span></a></li>
+        <li><span class="tile" style="--hue:var(--sys-green)">5</span><a class="t" href="#s5">Architecture<span class="d">How the pieces fit together</span></a></li>
+        <li><span class="tile" style="--hue:var(--sys-orange)">6</span><a class="t" href="#s6">APIs and integrations<span class="d">Every external service in play</span></a></li>
+        <li><span class="tile" style="--hue:var(--sys-pink)">7</span><a class="t" href="#s7">Where things live<span class="d">Accounts, repositories, keys</span></a></li>
+        <li><span class="tile" style="--hue:var(--sys-mint)">8</span><a class="t" href="#s8">What to know and what's next<span class="d">Risks, gaps, and open decisions</span></a></li>
+      </ol>
+    </div>
+
+    <!-- ============ 1 ============ -->
+    <h2 id="s1" style="--hue:var(--sys-blue)"><span class="sec">1</span>What ORIGIN is</h2>
+    <p>ORIGIN is a youth entrepreneurship and innovation network for school students in India. It is currently a working proposal and pilot, not yet an incorporated company. The website is its public front door: it explains the model to principals, lets students and mentors express interest, and runs the first 90-day school pilot's intern hiring.</p>
+    <div class="card k-def">
+      <p class="label">The pitch, in one line</p>
+      <p>School students turn real-world problems into tested projects, through ORIGIN Clubs run with their school, across an 8-stage pathway from <b>Problem</b> to <b>Venture</b>.</p>
+    </div>
+    <div class="card k-note">
+      <p class="label">Status</p>
+      <p>The site states plainly, in its footer and FAQ, that ORIGIN is a working concept and not a registered company, government programme or confirmed partner network until formally documented. No fake stats, testimonials or partners appear anywhere on the site.</p>
+    </div>
+
+    <!-- ============ 2 ============ -->
+    <h2 id="s2" style="--hue:var(--sys-indigo)"><span class="sec">2</span>The website, page by page</h2>
+    <p>The home page is deliberately short: the signature hero, the story, the pathway, and a way to join. Everything else is its own page, reached from the top bar.</p>
+    <div class="grid">
+      <div><h3><code>/</code> Home</h3><p>Particle-logo hero, the "story" scroll, the 8-stage pathway wheel, three join cards, and the footer.</p></div>
+      <div><h3><code>/about</code> About</h3><p>The manifesto, six pillars of the model, the 13-week pilot plan, and the FAQ.</p></div>
+      <div><h3><code>/about-us</code> Team</h3><p>Founder, CTO and executive team, with photos and roles.</p></div>
+      <div><h3><code>/schools</code> Schools</h3><p>What a school gives and gets, the 8-point review rubric, and the Principal Brief PDF.</p></div>
+      <div><h3><code>/opportunities</code> Opportunities</h3><p>Verified external competitions and programmes, with search and "add to calendar".</p></div>
+      <div><h3><code>/ideas</code> Idea Box</h3><p>Browsable idea starters and real funded companies, plus an AI helper for open-ended requests.</p></div>
+      <div><h3><code>/hiring</code> Hiring</h3><p>The four open intern roles and the application form.</p></div>
+      <div><h3>Everywhere</h3><p>A registration pop-up (Club, Student or Mentor) and a privacy notice are reachable from every page.</p></div>
+    </div>
+    <div class="card k-tip">
+      <p class="label">Design</p>
+      <p>Black, white and vermilion, the system font (SF Pro on Apple devices), Apple-style glass navigation and spring motion, built with the house <b>apple-design</b> skill. It respects reduced motion and works keyboard-only.</p>
+    </div>
+
+    <!-- ============ 3 ============ -->
+    <h2 id="s3" style="--hue:var(--sys-teal)"><span class="sec">3</span>How a form submission works</h2>
+    <p>Four forms share one path: the Club / Student / Mentor registration, and the intern application.</p>
+    <ol>
+      <li>The visitor fills the form. A hidden "honeypot" field catches simple bots; anything a human would not see or fill is rejected.</li>
+      <li>The browser sends the data as JSON to a small backend function (not Google Sheets any more — see §5).</li>
+      <li>The function checks every field's length and shape, confirms the consent box was ticked, and checks it is not a repeat of the last 10 minutes or more than 5 from that email in the last hour.</li>
+      <li>A valid entry is written to the <code>submissions</code> table in Postgres. The reply is only ever <code>{"ok":true}</code> or <code>{"ok":false,"error":"…"}</code>; the page shows "success" only on a true reply.</li>
+      <li>If anything fails — offline, timeout, rejected — the visitor sees a plain-language reason and a mailto link as a fallback, and what they typed is kept, not lost.</li>
+    </ol>
+    <div class="card k-formula">
+      <p class="label">Where it lands</p>
+      <p>One Postgres table, <code>submissions</code>, with a <code>track</code> column (<code>school</code>, <code>student</code>, <code>contributor</code>, <code>intern</code>). There is no spreadsheet and no email alert on a new entry today — someone checks the database directly (see §8).</p>
+    </div>
+
+    <!-- ============ 4 ============ -->
+    <h2 id="s4" style="--hue:var(--sys-purple)"><span class="sec">4</span>The Idea Box and AI</h2>
+    <p>The Idea Box gives students two kinds of ideas, built in, with no AI needed: idea starters they can test at school, and real Indian startups that raised funding, each with a dated source link. Forty starters across ten categories, and 15 checked companies.</p>
+    <div class="card k-key">
+      <p class="label">The AI fallback</p>
+      <p>Only when a student searches for something the built-in list does not cover does the site call an AI model, through a small backend function, to suggest 3–4 fresh ideas. The student's text never reaches the AI provider directly from their browser — the key stays on the server.</p>
+    </div>
+    <ul>
+      <li>The prompt is capped at 300 characters, and anything that looks like an email address or a phone number is refused before it is sent anywhere.</li>
+      <li>A simple per-visitor limit (20 requests an hour) stops one person running up the bill.</li>
+      <li>The box tells the student plainly that AI ideas are generated and may be wrong, and asks them not to type personal details.</li>
+    </ul>
+
+    <!-- ============ 5 ============ -->
+    <h2 id="s5" style="--hue:var(--sys-green)"><span class="sec">5</span>Architecture</h2>
+    <p>The site is a static front end with two small backend functions and one database behind it — no server to manage day to day.</p>
+    <figure>
+      <svg viewBox="0 0 600 190" role="img" aria-label="Architecture diagram">
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="arrowhead" d="M0 0 10 5 0 10z"/></marker>
+        </defs>
+        <path class="edge" d="M110 55 L220 55" marker-end="url(#arrow2)"/>
+        <path class="edge" d="M110 95 L220 95" marker-end="url(#arrow2)"/>
+        <path class="edge" d="M330 55 L430 55" marker-end="url(#arrow2)"/>
+        <path class="edge" d="M330 95 L430 95" marker-end="url(#arrow2)"/>
+        <text class="edge-label" x="165" y="47">POST</text>
+        <text class="edge-label" x="165" y="87">POST</text>
+        <text class="edge-label" x="380" y="47">SQL</text>
+        <text class="edge-label" x="380" y="87">HTTPS</text>
+        <g class="node" style="--hue:var(--sys-blue)"><rect x="10" y="30" width="100" height="50" rx="10"/><text x="60" y="50" text-anchor="middle">Browser</text><text x="60" y="65" text-anchor="middle" font-size="9">React site</text></g>
+        <g class="node" style="--hue:var(--sys-teal)"><rect x="220" y="30" width="110" height="50" rx="10"/><text x="275" y="50" text-anchor="middle">functions/forms</text><text x="275" y="65" text-anchor="middle" font-size="9">Neon Function</text></g>
+        <g class="node" style="--hue:var(--sys-purple)"><rect x="220" y="75" width="110" height="50" rx="10"/><text x="275" y="95" text-anchor="middle">functions/ideas</text><text x="275" y="110" text-anchor="middle" font-size="9">Neon Function</text></g>
+        <g class="node" style="--hue:var(--sys-green)"><rect x="430" y="30" width="110" height="50" rx="10"/><text x="485" y="50" text-anchor="middle">Postgres</text><text x="485" y="65" text-anchor="middle" font-size="9">submissions table</text></g>
+        <g class="node" style="--hue:var(--sys-orange)"><rect x="430" y="75" width="110" height="50" rx="10"/><text x="485" y="95" text-anchor="middle">Groq</text><text x="485" y="110" text-anchor="middle" font-size="9">AI model API</text></g>
+        <g class="node" style="--hue:var(--sys-gray)"><rect x="10" y="130" width="100" height="40" rx="10"/><text x="60" y="155" text-anchor="middle">Vercel</text></g>
+        <text x="60" y="186" text-anchor="middle" font-size="8.5" fill="var(--label-2)">serves the static front end</text>
+      </svg>
+    </figure>
+    <ul class="stack">
+      <li><b>Front end</b><span>React 18, Vite, Tailwind, framer-motion, Lenis — built to static files, served by Vercel</span></li>
+      <li><b>Routing</b><span>A small client router; every page has its own HTML file, title and description for SEO</span></li>
+      <li><b>Backend</b><span>Two Neon Functions (TypeScript, the Hono web framework): <code>functions/forms</code> and <code>functions/ideas</code></span></li>
+      <li><b>Database</b><span>Neon serverless Postgres — one project, one <code>submissions</code> table</span></li>
+      <li><b>AI</b><span>Groq's hosted API, called server-side only, never from the browser</span></li>
+    </ul>
+
+    <!-- ============ 6 ============ -->
+    <h2 id="s6" style="--hue:var(--sys-orange)"><span class="sec">6</span>APIs and integrations</h2>
+    <div class="grid">
+      <div><h3>Forms function</h3><p><code>POST /</code> and <code>/submit</code> — stores an enquiry or application. Returns <code>{ok,error?}</code>. Public, rate-limited, no login needed.</p></div>
+      <div><h3>Ideas function</h3><p><code>POST /</code> and <code>/ask</code> — forwards a prompt to Groq, returns <code>{ok,ideas:[...]}</code>. Public, rate-limited per visitor.</p></div>
+      <div><h3>Groq (chat completions)</h3><p>OpenAI-compatible API, model <code>openai/gpt-oss-120b</code>. Free tier; a paid key would only be needed at high volume.</p></div>
+      <div><h3>Neon</h3><p>Hosts the Postgres database and both backend functions. One project, under the founder's own Neon account.</p></div>
+      <div><h3>Vercel</h3><p>Hosts and deploys the site from GitHub on every push to <code>main</code>. Also runs cookieless analytics and page-speed tracking.</p></div>
+      <div><h3>Fonts</h3><p>Google Fonts (Inter), loaded only as a fallback — Apple devices use their own system font and never download it.</p></div>
+    </div>
+    <div class="card k-warn">
+      <p class="label">Security</p>
+      <p>A Content-Security-Policy header restricts the site to loading scripts from itself only, and network calls to its own domain and <code>*.neon.tech</code>. No analytics or ad trackers beyond Vercel's own cookieless counters.</p>
+    </div>
+
+    <!-- ============ 7 ============ -->
+    <h2 id="s7" style="--hue:var(--sys-pink)"><span class="sec">7</span>Where things live</h2>
+    <dl class="kv">
+      <dt>Live site</dt><dd class="mono">origin-web-iota.vercel.app</dd>
+      <dt>GitHub repo</dt><dd class="mono">github.com/sofiyandev56-spec/origin-web (private)</dd>
+      <dt>Hosting</dt><dd>Vercel, deploys <code>main</code> automatically on push</dd>
+      <dt>Database &amp; functions</dt><dd>Neon, project under the founder's account, org "Origin"</dd>
+      <dt>AI provider</dt><dd>Groq, free-tier API key, stored only in Neon's function environment</dd>
+      <dt>Domain</dt><dd>Not yet purchased — site runs on its Vercel subdomain</dd>
+    </dl>
+    <div class="card k-note">
+      <p class="label">A plain word on secrets</p>
+      <p>The Groq key and the database connection string live only as environment variables on Neon's servers. They are never written into the website's code, so they are not visible to a visitor's browser or in the public GitHub repository.</p>
+    </div>
+
+    <!-- ============ 8 ============ -->
+    <h2 id="s8" style="--hue:var(--sys-mint)"><span class="sec">8</span>What to know and what's next</h2>
+    <div class="card k-sum">
+      <p class="label">Working well</p>
+      <p>All seven pages are live, forms save to the database end to end, the Idea Box's AI helper is live and tested, and the site passed a manual check at phone, tablet and desktop widths.</p>
+    </div>
+    <ul>
+      <li><b>No new-entry alert yet.</b> Unlike the earlier email-on-submit setup, nobody is notified when a form is saved — someone needs to check the database, or this should be added.</li>
+      <li><b>No domain yet.</b> The site is reachable only at its Vercel subdomain.</li>
+      <li><b>Parental consent.</b> The form collects data from students who may be under 18 with no separate guardian consent step; this is worth a legal look under India's DPDP Act.</li>
+      <li><b>Not tested in Safari or on a real iPhone</b> — only in Chrome-family browsers so far.</li>
+      <li><b>Competition dates</b> on the Opportunities page were checked against each organiser's own site on 11 December 2026 and should be re-verified periodically.</li>
+    </ul>
+    <div class="card k-tip">
+      <p class="label">For the CTO</p>
+      <p>Both backend functions and the database are plain, inspectable code — <code>functions/forms/index.ts</code>, <code>functions/ideas/index.ts</code> and <code>db/schema.sql</code> in the repository. Nothing here depends on a proprietary no-code tool; any developer who knows TypeScript and SQL can read and change it directly.</p>
+    </div>
+
+  </main>
+</body>
+</html>
