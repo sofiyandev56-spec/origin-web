@@ -224,7 +224,7 @@ export default function OpportunityBoard({ onOpenModal }) {
   const selectedStatus = statusOf(selected, now);
 
   return (
-    <section id="opportunities" className="relative scroll-mt-20 bg-black text-white py-24 md:py-36">
+    <section id="opportunities" className="relative scroll-mt-20 bg-black text-white pt-14 pb-24 md:pt-20 md:pb-36">
       <div className="max-w-[1080px] mx-auto px-5 md:px-10">
         <div className="max-w-[720px]">
           <h2 className="t-section">Verified opportunities for students.</h2>

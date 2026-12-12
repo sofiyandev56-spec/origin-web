@@ -167,7 +167,7 @@ export default function PrincipalBriefRubric({ onOpenModal }) {
   };
 
   return (
-    <section data-tone="light" id="schools" className="relative scroll-mt-20 bg-white text-ink py-24 md:py-36">
+    <section data-tone="light" id="schools" className="relative scroll-mt-20 bg-white text-ink pt-16 pb-24 md:pt-24 md:pb-36">
       <div className="max-w-[1240px] mx-auto px-5 md:px-10">
         <div className="max-w-[760px]">
           <h2 className="t-section">Clear terms for every school.</h2>

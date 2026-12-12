@@ -3,10 +3,8 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import { JOIN_TRACKS, FAQS } from '../data/originData';
 
-export default function JoinAndFaq({ onOpenModal }) {
-  const [openFaq, setOpenFaq] = useState(-1);
-  const reduce = useReducedMotion();
-
+// Home: the three ways in. Each whole card is one button.
+export function JoinCards({ onOpenModal }) {
   return (
     <section id="join" className="relative scroll-mt-20 bg-black text-white py-24 md:py-36">
       <div className="max-w-[1240px] mx-auto px-5 md:px-10">
@@ -15,7 +13,6 @@ export default function JoinAndFaq({ onOpenModal }) {
           <p className="t-lead mt-5 text-white/65">Three ways in: for schools, for students and for mentors.</p>
         </div>
 
-        {/* Three cards; each whole card is one button */}
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
           {JOIN_TRACKS.map((track) => (
             <li key={track.id}>
@@ -44,13 +41,24 @@ export default function JoinAndFaq({ onOpenModal }) {
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+  );
+}
 
-        {/* FAQ */}
-        <div className="mt-24 md:mt-32 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+// About page: questions and answers, one open at a time
+export function Faq() {
+  const [openFaq, setOpenFaq] = useState(-1);
+  const reduce = useReducedMotion();
+
+  return (
+    <section id="faq" className="relative scroll-mt-20 bg-black text-white py-24 md:py-36">
+      <div className="max-w-[1240px] mx-auto px-5 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           <div className="lg:col-span-4">
-            <h3 className="font-display font-bold text-[32px] sm:text-[40px] leading-[1.05] tracking-[-0.035em]">
+            <h2 className="font-display font-bold text-[32px] sm:text-[40px] leading-[1.05] tracking-[-0.035em]">
               Honest answers before you commit.
-            </h3>
+            </h2>
             <p className="mt-4 text-[16px] leading-relaxed text-white/60">
               What is a working proposal today, and what is confirmed.
             </p>

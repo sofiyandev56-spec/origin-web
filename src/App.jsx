@@ -1,7 +1,8 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import Lenis from 'lenis';
 import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
+import PageHeader from './components/PageHeader';
 import HeroAldena from './components/HeroAldena';
 import OriginGenesis from './components/OriginGenesis';
 import ManifestoScrub from './components/ManifestoScrub';
@@ -10,57 +11,95 @@ import CorsoSpotlight from './components/CorsoSpotlight';
 import PrincipalBriefRubric from './components/PrincipalBriefRubric';
 import OpportunityBoard from './components/OpportunityBoard';
 import SprintAccordion from './components/SprintAccordion';
-import JoinAndFaq from './components/JoinAndFaq';
+import { JoinCards, Faq } from './components/JoinAndFaq';
 import ClosingCtaFooter from './components/ClosingCtaFooter';
 import RegistrationModal from './components/RegistrationModal';
 import PrivacyNoticeModal from './components/PrivacyNoticeModal';
 import HiringPage from './components/HiringPage';
 import { registerLenis } from './hooks/useDialog';
+import useRouter, { applyPageMeta } from './hooks/useRouter';
+import { findRoute, ROUTES } from './routes';
 
-function isHiringRoute() {
-  if (typeof window === 'undefined') return false;
+// Home keeps the signature pieces only; the rest have their own pages
+function HomePage({ onOpenModal }) {
   return (
-    window.location.hash === '#/hiring' ||
-    window.location.hash === '#hiring' ||
-    /\/hiring\/?$/.test(window.location.pathname)
+    <>
+      {/* Particle logo hero */}
+      <HeroAldena onOpenModal={onOpenModal} />
+      {/* Story scroll: the mark draws, then one statement */}
+      <OriginGenesis />
+      {/* 8-stage pathway wheel; /#stage-… opens a stage */}
+      <CorsoSpotlight onOpenModal={onOpenModal} />
+      {/* Three ways in: schools, students, mentors */}
+      <JoinCards onOpenModal={onOpenModal} />
+    </>
   );
 }
 
+function AboutPage({ onOpenModal }) {
+  return (
+    <>
+      <PageHeader
+        title="About ORIGIN"
+        lead="The idea behind ORIGIN, its six pillars, the 13-week pilot and honest answers to common questions."
+        width="max-w-[1180px]"
+      />
+      <ManifestoScrub onOpenModal={onOpenModal} />
+      <HeroGobo onOpenModal={onOpenModal} />
+      <SprintAccordion />
+      <Faq />
+    </>
+  );
+}
+
+function SchoolsPage({ onOpenModal }) {
+  return (
+    <>
+      <PageHeader
+        title="For schools"
+        lead="What a pilot asks of a school, what ORIGIN provides, how projects are reviewed, and a brief to share with your principal."
+      />
+      <PrincipalBriefRubric onOpenModal={onOpenModal} />
+    </>
+  );
+}
+
+function OpportunitiesPage({ onOpenModal }) {
+  return (
+    <>
+      <PageHeader
+        title="Opportunities"
+        lead="Competitions and programmes for students. Search, see the days left and add a deadline to your calendar."
+        width="max-w-[1080px]"
+      />
+      <OpportunityBoard onOpenModal={onOpenModal} />
+    </>
+  );
+}
+
+// One line per page, keyed by `page` in src/routes.js
+const PAGE_COMPONENTS = {
+  home: HomePage,
+  about: AboutPage,
+  schools: SchoolsPage,
+  opportunities: OpportunitiesPage,
+};
+
 export default function App() {
-  const [page, setPage] = useState(() => (isHiringRoute() ? 'hiring' : 'home'));
+  const [loc, navigate] = useRouter();
+  // Unknown paths only reach the app in development: hosts serve 404.html
+  const route = findRoute(loc.path) || ROUTES[0];
+  const page = route.page;
   const [modalState, setModalState] = useState({ open: false, tab: 'school' });
   const [privacyOpen, setPrivacyOpen] = useState(false);
 
-  // Sync browser back/forward & direct #/hiring links
+  useEffect(() => applyPageMeta(route), [route]);
+
+  // Smooth scrolling on content pages (not for visitors who ask for reduced
+  // motion). A fresh instance for every arrival, so none carries the last
+  // page's height or a scroll still in flight.
   useEffect(() => {
-    const syncRoute = () => setPage(isHiringRoute() ? 'hiring' : 'home');
-    window.addEventListener('hashchange', syncRoute);
-    window.addEventListener('popstate', syncRoute);
-    return () => {
-      window.removeEventListener('hashchange', syncRoute);
-      window.removeEventListener('popstate', syncRoute);
-    };
-  }, []);
-
-  const openHiring = useCallback(() => {
-    window.location.hash = '#/hiring';
-    setPage('hiring');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, []);
-
-  const openHome = useCallback(() => {
-    // Leave both forms of the route (/hiring and #/hiring), so a refresh stays home
-    if (isHiringRoute()) {
-      const path = window.location.pathname.replace(/\/hiring\/?$/, '/');
-      window.history.pushState(null, '', path + window.location.search);
-    }
-    setPage('home');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, []);
-
-  // Smooth scrolling on main showcase page (not for visitors who ask for reduced motion)
-  useEffect(() => {
-    if (page !== 'home') return;
+    if (page === 'hiring') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const lenis = new Lenis({
       duration: 1.1,
@@ -81,90 +120,62 @@ export default function App() {
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, [page]);
+  }, [page, loc.id]);
 
-  // Links and hash changes keep the old scroll position, so reset it on arrival.
+  // On arrival: open pop-ups close, then go to the linked section or the top.
   // Declared after the Lenis effect so the old instance is gone before we scroll.
-  const prevPageRef = useRef(page);
   useEffect(() => {
-    if (prevPageRef.current === page) return;
-    prevPageRef.current = page;
-    setModalState((s) => ({ ...s, open: false }));
-    setPrivacyOpen(false);
-    if (page === 'hiring') window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [page]);
+    const first = loc.arrival === 'load';
+    if (!first) {
+      setModalState((s) => ({ ...s, open: false }));
+      setPrivacyOpen(false);
+    }
+    const id = loc.hash.length > 1 ? decodeURIComponent(loc.hash.slice(1)) : '';
+    const target = id ? document.getElementById(id) : null;
+    if (target && loc.arrival !== 'pop') {
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    } else if (!first) {
+      // A link starts the new page at the top (#stage-… links are scrolled by
+      // the pathway itself, after this). Back and Forward keep the place the
+      // browser restores, as on any site.
+      if (loc.arrival === 'push') window.scrollTo({ top: 0, behavior: 'instant' });
+      // Screen readers and keyboards start at the new page's heading
+      const heading = document.querySelector('h1');
+      if (heading && !heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+      heading?.focus({ preventScroll: true });
+    }
+  }, [loc]);
 
   const openModal = (tab = 'school') => setModalState({ open: true, tab });
   const closeModal = () => setModalState((s) => ({ ...s, open: false }));
+  const openPrivacy = () => setPrivacyOpen(true);
 
-  if (page === 'hiring') {
-    return (
-      <MotionConfig reducedMotion="user">
-        <HiringPage
-          onBack={openHome}
-          onOpenPrivacy={() => setPrivacyOpen(true)}
-        />
-        <PrivacyNoticeModal
-          isOpen={privacyOpen}
-          onClose={() => setPrivacyOpen(false)}
-        />
-      </MotionConfig>
-    );
-  }
+  const Page = PAGE_COMPONENTS[page];
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="min-h-screen selection:bg-accent selection:text-white">
-      <Navbar onOpenModal={openModal} onOpenHiring={openHiring} />
+      {page === 'hiring' ? (
+        <HiringPage onBack={() => navigate('/')} onOpenPrivacy={openPrivacy} />
+      ) : (
+        <div className="min-h-screen selection:bg-accent selection:text-white">
+          {/* Remounted per page, so the bar reads the new page's tone and length */}
+          <Navbar key={route.path} currentPath={route.path} onOpenModal={openModal} />
+          <main>
+            <Page onOpenModal={openModal} />
+            {/* Closing call, links and legal notice, with the footer slash */}
+            <ClosingCtaFooter currentPath={route.path} onOpenModal={openModal} onOpenPrivacy={openPrivacy} />
+          </main>
+        </div>
+      )}
 
-      <main>
-        {/* 1. Particle-Shatter Official ORIGIN Hero */}
-        <HeroAldena onOpenModal={openModal} />
-
-        {/* 2. Coordinate (0,0) Scroll Choreography */}
-        <OriginGenesis />
-
-        {/* 3. Word-by-Word Manifesto & 6 Operating Principles */}
-        <ManifestoScrub onOpenModal={openModal} />
-
-        {/* 4. 2x3 Expanding Archive Grid + 3D Rotating Official Slashed-O */}
-        <HeroGobo onOpenModal={openModal} />
-
-        {/* 5. 8-Stage ORIGIN Pathway (Problem -> Venture) + Monographs */}
-        <CorsoSpotlight onOpenModal={openModal} />
-
-        {/* 6. For Schools: Give vs. Get + 2-Page PDF + 8-Point Rubric */}
-        <PrincipalBriefRubric onOpenModal={openModal} />
-
-        {/* 7. Curated Opportunity Noticeboard */}
-        <OpportunityBoard onOpenModal={openModal} />
-
-        {/* 8. First 90-Day School Pilot Accordion (Weeks 1–13) */}
-        <SprintAccordion />
-
-        {/* 9. Join Pathways & Institutional Transparency FAQ */}
-        <JoinAndFaq onOpenModal={openModal} />
-
-        {/* 10. Editorial Footer + Blockbuster I-to-O Slash Finale */}
-        <ClosingCtaFooter
-          onOpenModal={openModal}
-          onOpenPrivacy={() => setPrivacyOpen(true)}
-          onOpenHiring={openHiring}
-        />
-      </main>
-
+      {/* On every page, so any page can open them */}
       <RegistrationModal
         isOpen={modalState.open}
         initialTab={modalState.tab}
         onClose={closeModal}
-        onOpenPrivacy={() => setPrivacyOpen(true)}
+        onOpenPrivacy={openPrivacy}
       />
-
-      <PrivacyNoticeModal
-        isOpen={privacyOpen}
-        onClose={() => setPrivacyOpen(false)}
-      />
-    </div>
+      <PrivacyNoticeModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
     </MotionConfig>
   );
 }

@@ -114,17 +114,18 @@ function Letter({ item, progress }) {
   );
 }
 
+// Sections of the home page, then the pages (src/routes.js) and the FAQ
 const LINKS = [
-  ['Story', '#story'],
-  ['Pillars', '#models'],
-  ['Pathway', '#cycle'],
-  ['For schools', '#schools'],
-  ['Opportunities', '#opportunities'],
-  ['Pilot', '#sprint'],
-  ['Join and FAQ', '#join'],
+  ['Story', '/#story'],
+  ['Pathway', '/#cycle'],
+  ['Join', '/#join'],
+  ['About ORIGIN', '/about'],
+  ['For schools', '/schools'],
+  ['Opportunities', '/opportunities'],
+  ['FAQ', '/about#faq'],
 ];
 
-export default function ClosingCtaFooter({ onOpenModal, onOpenPrivacy, onOpenHiring }) {
+export default function ClosingCtaFooter({ currentPath, onOpenModal, onOpenPrivacy }) {
   const activeSocials = SITE_CONFIG.socials.filter((s) => Boolean(s.url && s.url.trim()));
 
   return (
@@ -163,19 +164,18 @@ export default function ClosingCtaFooter({ onOpenModal, onOpenPrivacy, onOpenHir
             <ul className="space-y-1 text-[15px]">
               {LINKS.map(([label, href]) => (
                 <li key={href}>
-                  <a href={href} className="inline-flex min-h-[32px] items-center text-[#3a3a3c] hover:text-ink hover:underline underline-offset-4">
+                  <a href={href} aria-current={href === currentPath ? 'page' : undefined} className="inline-flex min-h-[32px] items-center text-[#3a3a3c] hover:text-ink hover:underline underline-offset-4 aria-[current=page]:text-ink aria-[current=page]:font-semibold">
                     {label}
                   </a>
                 </li>
               ))}
               <li>
-                <button
-                  type="button"
-                  onClick={onOpenHiring}
+                <a
+                  href="/hiring"
                   className="inline-flex min-h-[32px] items-center font-semibold text-accent-ink hover:underline underline-offset-4"
                 >
                   Hiring: apply for an internship
-                </button>
+                </a>
               </li>
             </ul>
           </nav>

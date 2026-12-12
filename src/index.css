@@ -84,6 +84,11 @@ body {
   outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
+/* A page heading holds focus only because the router put it there on a new
+   page (a starting point for keyboards and screen readers), not to be used */
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
 
 @layer components {
   /* ── Type ─────────────────────────────────────────────── */

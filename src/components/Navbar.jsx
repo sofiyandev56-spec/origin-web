@@ -4,17 +4,11 @@ import { OriginWordmark } from './OriginLogo';
 import useDialog from '../hooks/useDialog';
 import useGlassTone from '../hooks/useGlassTone';
 import useScrollSpy from '../hooks/useScrollSpy';
+import { NAV_ROUTES } from '../routes';
 
-const NAV_LINKS = [
-  { label: 'Story', href: '#story' },
-  { label: 'Pillars', href: '#models' },
-  { label: 'Pathway', href: '#cycle' },
-  { label: 'Schools', href: '#schools' },
-  { label: 'Opportunities', href: '#opportunities' },
-  { label: 'Join', href: '#join' },
-];
-
-const SECTION_IDS = NAV_LINKS.map((item) => item.href.slice(1));
+// Each link opens its own page (src/routes.js). With no section links left
+// in the bar, only the scroll-progress hairline is used from useScrollSpy.
+const NO_SECTIONS = [];
 
 // Three bars that fold into an X (adapted from uiverse.io, Galahhad "old-falcon-43", MIT)
 function MenuIcon({ open }) {
@@ -28,7 +22,7 @@ function MenuIcon({ open }) {
   );
 }
 
-export default function Navbar({ onOpenModal, onOpenHiring }) {
+export default function Navbar({ currentPath, onOpenModal }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const reduce = useReducedMotion();
   const closeMenu = () => setMenuOpen(false);
@@ -38,10 +32,10 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
   const linkTone = light
     ? 'text-ink/70 hover:text-ink hover:bg-black/5'
     : 'text-white/75 hover:text-white hover:bg-white/10';
-  // The section being read is filled in, in the bar and in the menu
-  const [activeId, progressRef] = useScrollSpy(SECTION_IDS);
+  const [, progressRef] = useScrollSpy(NO_SECTIONS);
+  // The page being read is filled in, in the bar and in the menu
   const currentTone = light ? 'text-ink bg-black/[0.08]' : 'text-white bg-white/[0.16]';
-  const isCurrent = (item) => item.href === `#${activeId}`;
+  const isCurrent = (item) => item.path === currentPath;
 
   // Close first, so focus returns to the menu button before the next pop-up opens
   const fromMenu = (fn) => () => {
@@ -53,33 +47,24 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
     <>
       <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-5 pt-3 pointer-events-none">
         <div className={`glass-bar ${light ? 'glass-light' : ''} pointer-events-auto mx-auto max-w-[1180px] h-14 rounded-full flex items-center justify-between gap-3 pl-5 pr-1.5`}>
-          <a href="#top" className="shrink-0 rounded-full">
+          <a href="/" aria-current={currentPath === '/' ? 'page' : undefined} className="shrink-0 rounded-full">
             <OriginWordmark className="h-[18px] text-[15px]" color={light ? '#1d1d1f' : '#ffffff'} />
-            <span className="sr-only">, back to top</span>
+            <span className="sr-only">, home</span>
           </a>
 
-          <nav aria-label="Sections" className="hidden lg:block">
+          <nav aria-label="Pages" className="hidden lg:block">
             <ul className="flex items-center gap-0.5">
-              {NAV_LINKS.map((item) => (
-                <li key={item.href}>
+              {NAV_ROUTES.map((item) => (
+                <li key={item.path}>
                   <a
-                    href={item.href}
-                    aria-current={isCurrent(item) ? 'location' : undefined}
+                    href={item.path}
+                    aria-current={isCurrent(item) ? 'page' : undefined}
                     className={`block px-3.5 py-2 rounded-full text-[14px] font-medium transition-colors ${isCurrent(item) ? currentTone : linkTone}`}
                   >
-                    {item.label}
+                    {item.nav}
                   </a>
                 </li>
               ))}
-              <li>
-                <button
-                  type="button"
-                  onClick={onOpenHiring}
-                  className={`px-3.5 py-2 rounded-full text-[14px] font-medium transition-colors ${linkTone}`}
-                >
-                  Hiring
-                </button>
-              </li>
             </ul>
           </nav>
 
@@ -141,27 +126,18 @@ export default function Navbar({ onOpenModal, onOpenHiring }) {
               className="glass-sheet absolute top-[76px] left-3 right-3 sm:left-auto sm:right-5 sm:w-[360px] rounded-panel p-3 max-h-[calc(100dvh-92px)] overflow-y-auto focus:outline-none"
             >
               <ul>
-                {NAV_LINKS.map((item) => (
-                  <li key={item.href}>
+                {NAV_ROUTES.map((item) => (
+                  <li key={item.path}>
                     <a
-                      href={item.href}
+                      href={item.path}
                       onClick={closeMenu}
-                      aria-current={isCurrent(item) ? 'location' : undefined}
+                      aria-current={isCurrent(item) ? 'page' : undefined}
                       className={`flex items-center min-h-[48px] px-4 rounded-[18px] text-[19px] font-semibold tracking-[-0.02em] text-white hover:bg-white/10 transition-colors ${isCurrent(item) ? 'bg-white/[0.14]' : ''}`}
                     >
-                      {item.label}
+                      {item.nav}
                     </a>
                   </li>
                 ))}
-                <li>
-                  <button
-                    type="button"
-                    onClick={fromMenu(onOpenHiring)}
-                    className="w-full flex items-center min-h-[48px] px-4 rounded-[18px] text-[19px] font-semibold tracking-[-0.02em] text-white hover:bg-white/10 transition-colors"
-                  >
-                    Hiring
-                  </button>
-                </li>
               </ul>
               <button
                 type="button"
