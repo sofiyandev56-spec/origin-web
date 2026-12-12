@@ -4,6 +4,7 @@ import { SITE_CONFIG } from '../config/siteConfig';
 import useFormSubmit, { FIELD_LIMITS, focusOnMount } from '../hooks/useFormSubmit';
 import Honeypot, { HONEYPOT_NAME } from './Honeypot';
 import Sheet from './Sheet';
+import useDraft from '../hooks/useDraft';
 
 const TABS = [
   { id: 'school', label: 'ORIGIN Club' },
@@ -14,18 +15,14 @@ const TABS = [
 const FIELD =
   'w-full min-h-[48px] px-4 py-3 rounded-[14px] bg-white/[0.07] border border-white/15 text-[16px] text-white placeholder:text-white/35 transition-colors focus:border-white/70 focus:bg-white/[0.1]';
 const LABEL = 'block text-[14px] font-medium text-white/70 mb-1.5';
+const EMPTY_FORM = { name: '', email: '', org: '', city: '', notes: '', consent: false };
 
 export default function RegistrationModal({ isOpen, initialTab = 'school', onClose, onOpenPrivacy }) {
   const [tab, setTab] = useState(initialTab);
   const { status, errorMsg, submit, reset } = useFormSubmit();
   const sending = status === 'submitting';
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    org: '',
-    city: '',
-    notes: '',
-    consent: false,
+  const [form, setForm, clearForm, dirty] = useDraft('origin-draft-enquiry', EMPTY_FORM, {
+    saved: status === 'synced',
   });
 
   // A send can finish while the pop-up is shut, so reopening keeps its result
@@ -36,7 +33,7 @@ export default function RegistrationModal({ isOpen, initialTab = 'school', onClo
   }, [initialTab, isOpen]);
 
   const resetAndClose = () => {
-    setForm({ name: '', email: '', org: '', city: '', notes: '', consent: false });
+    clearForm();
     reset();
     onClose();
   };
@@ -306,6 +303,20 @@ export default function RegistrationModal({ isOpen, initialTab = 'school', onClo
                 ? 'Saved straight to ORIGIN’s coordination register.'
                 : `Goes to ${SITE_CONFIG.contactEmail}.`}
             </p>
+            {dirty && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  // The button goes once the form is empty, so move focus to the first field
+                  e.currentTarget.form.querySelector('#reg-name').focus();
+                  clearForm();
+                  reset();
+                }}
+                className="mx-auto block min-h-[44px] px-4 rounded-full text-[14px] text-white/70 underline underline-offset-4 hover:text-white"
+              >
+                Clear form
+              </button>
+            )}
           </fieldset>
         </form>
       )}

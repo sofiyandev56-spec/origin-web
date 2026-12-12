@@ -7,6 +7,7 @@ import useFormSubmit, { FIELD_LIMITS, focusOnMount } from '../hooks/useFormSubmi
 import Honeypot, { HONEYPOT_NAME } from './Honeypot';
 import Sheet, { SheetList } from './Sheet';
 import useGlassTone from '../hooks/useGlassTone';
+import useDraft from '../hooks/useDraft';
 
 // Titles are stored in the hiring register as sent: keep them unchanged
 const INTERN_ROLES = [
@@ -50,6 +51,19 @@ const AVAILABILITY_OPTIONS = [
   '12+ hrs / week (Break / Full-focus)',
 ];
 
+const EMPTY_FORM = {
+  name: '',
+  email: '',
+  phone: '',
+  college: '',
+  city: '',
+  role: INTERN_ROLES[0].title,
+  availability: AVAILABILITY_OPTIONS[0],
+  portfolio: '',
+  notes: '',
+  consent: false,
+};
+
 const FIELD =
   'w-full min-h-[48px] px-4 py-3 rounded-[14px] bg-white/[0.07] border border-white/15 text-[16px] text-white placeholder:text-white/35 transition-colors focus:border-white/70 focus:bg-white/[0.1]';
 const SELECT =
@@ -63,17 +77,8 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
   const sending = status === 'submitting';
   const [detail, setDetail] = useState(INTERN_ROLES[0]);
   const [detailOpen, setDetailOpen] = useState(false);
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    college: '',
-    city: '',
-    role: INTERN_ROLES[0].title,
-    availability: AVAILABILITY_OPTIONS[0],
-    portfolio: '',
-    notes: '',
-    consent: false,
+  const [form, setForm, clearForm, dirty] = useDraft('origin-draft-intern', EMPTY_FORM, {
+    saved: status === 'synced',
   });
 
   const scrollToForm = () =>
@@ -125,18 +130,7 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
   };
 
   const resetForm = () => {
-    setForm({
-      name: '',
-      email: '',
-      phone: '',
-      college: '',
-      city: '',
-      role: INTERN_ROLES[0].title,
-      availability: AVAILABILITY_OPTIONS[0],
-      portfolio: '',
-      notes: '',
-      consent: false,
-    });
+    clearForm();
     reset();
   };
 
@@ -548,6 +542,19 @@ export default function HiringPage({ onBack, onOpenPrivacy }) {
                         ? 'Saved straight to ORIGIN’s intern hiring sheet.'
                         : `Goes to ${SITE_CONFIG.contactEmail}.`}
                     </p>
+                    {dirty && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          // The button goes once the form is empty, so move focus to the first field
+                          e.currentTarget.form.querySelector('#intern-name').focus();
+                          resetForm();
+                        }}
+                        className="mx-auto block min-h-[44px] px-4 rounded-full text-[14px] text-white/70 underline underline-offset-4 hover:text-white"
+                      >
+                        Clear form
+                      </button>
+                    )}
                   </fieldset>
                 </form>
               )}

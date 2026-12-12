@@ -85,6 +85,10 @@ export default function PrivacyNoticeModal({ isOpen, onClose }) {
             Coordination desk. Data is used strictly to respond to your enquiry or review your
             application, and never sold, rented, or shared with third parties.
           </p>
+          <p className="mt-3">
+            A form you have not sent is kept as a draft in this browser tab only, and the draft is
+            not sent anywhere.
+          </p>
         </Part>
 
         <Part title="Student and minor participation rules">
