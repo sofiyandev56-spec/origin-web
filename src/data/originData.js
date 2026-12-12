@@ -273,7 +273,7 @@ export const JOIN_TRACKS = [
   },
   {
     id: 'student',
-    category: 'School students',
+    category: 'Students in Classes IX–XII',
     title: 'Move from curiosity to tested projects',
     blurb:
       'No startup idea or expensive kit needed. Bring curiosity in research, design, tech or communication, and build evidence-backed prototypes in 3–5 person squads.',
@@ -298,6 +298,10 @@ export const FAQS = [
     a: 'No. The ORIGIN Club is the school-level entry point, but the model is built around continuity: a shared 8-stage progression pathway (Problem → Venture), project portfolios, milestone reviews, inter-school connectivity, and verified opportunity navigation.',
   },
   {
+    q: 'Who can join ORIGIN?',
+    a: 'ORIGIN Clubs are designed first for students in Classes IX–XII, through a club their school has approved. The first phase is a school pilot network in Delhi. College students and young founders are part of the longer-term plan.',
+  },
+  {
     q: 'Does every student need a startup idea to join?',
     a: 'No. Students can join to explore problems, learn teamwork, research, design, build, communicate, or test ideas. A project does not need to become a company to be deeply valuable.',
   },
@@ -314,6 +318,10 @@ export const FAQS = [
     a: 'Students retain 100% ownership of their original ideas, prototypes, code, designs, and research. ORIGIN never claims ownership merely because work was developed through a club or challenge.',
   },
   {
+    q: 'Does it cost students or schools anything?',
+    a: 'No ORIGIN membership fee is proposed for students. A school’s first year of affiliation is proposed to be free of ORIGIN fees, and any later terms would be agreed with the school in writing.',
+  },
+  {
     q: 'Will ORIGIN provide funding or certificates?',
     a: 'No funding commitment is established in our current proposal—ORIGIN helps students navigate verified external opportunities without promising investment. Any certificate policy is defined jointly with the school and never replaces real project evidence.',
   },
@@ -323,6 +331,6 @@ export const FAQS = [
   },
   {
     q: 'Is ORIGIN currently registered or government-recognised?',
-    a: 'No. In keeping with our transparency charter, ORIGIN is currently presented as a working institutional concept and pilot proposal—not a registered company, government programme, or confirmed partner network until formally documented.',
+    a: 'No. In keeping with our transparency charter, ORIGIN is currently presented as a working institutional concept and pilot proposal—not a registered company, government programme, or confirmed partner network until formally documented. It is an initiative proposing incorporation as a Section 8 (not-for-profit) company.',
   },
 ];

@@ -20,7 +20,7 @@ const ORIGIN_PROVIDES = [
 ];
 
 const AUTONOMY =
-  'Participating schools are never asked to endorse unverified claims, commit funding, purchase specialist equipment, or surrender authority over student safeguarding.';
+  'Participating schools are never asked to endorse unverified claims, purchase specialist equipment, or surrender authority over student safeguarding.';
 
 const RUBRIC_CRITERIA = [
   {
