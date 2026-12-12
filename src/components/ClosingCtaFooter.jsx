@@ -125,6 +125,7 @@ const LINKS = [
   ['Opportunities', '/opportunities'],
   ['Idea Box', '/ideas'],
   ['FAQ', '/about#faq'],
+  ['Photo credits', '/credits'],
 ];
 
 export default function ClosingCtaFooter({ currentPath, onOpenModal, onOpenPrivacy }) {

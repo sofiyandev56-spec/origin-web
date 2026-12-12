@@ -54,6 +54,12 @@ export const ROUTES = [
       'Project starters across ten categories for Classes IX to XII, real Indian companies that raised funding, and an AI helper for out-of-the-box ideas.',
   },
   {
+    path: '/credits',
+    page: 'credits',
+    title: 'Photo credits — ORIGIN',
+    description: 'Source and photographer for every stock photo used on the ORIGIN website.',
+  },
+  {
     path: '/hiring',
     page: 'hiring',
     nav: 'Hiring',

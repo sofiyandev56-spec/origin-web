@@ -59,7 +59,8 @@ lines of CSS or JSX rewritten for this theme.
 ## Photos
 
 All 18 photos are from Unsplash, on the free Unsplash Licence (commercial use allowed, no credit
-required; none are Unsplash+). They illustrate the kind of work described, and are not ORIGIN
+required; none are Unsplash+). The site credits them anyway, at `/credits`
+(`src/data/photoCredits.js`), linked from the footer. They illustrate the kind of work described, and are not ORIGIN
 students or partner schools, so every one is decorative (`alt=""`) and no caption claims
 otherwise. Replace them with real ORIGIN photos once the club has its own (ask the seniors).
 Files: `public/images/photos/`, WebP, 3 MB in all.

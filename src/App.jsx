@@ -16,6 +16,7 @@ import ClosingCtaFooter from './components/ClosingCtaFooter';
 import AboutUsSection from './components/AboutUsSection';
 import IdeaBox from './components/IdeaBox';
 import askAI from './lib/askAI';
+import { PHOTO_CREDITS } from './data/photoCredits';
 import { SITE_CONFIG } from './config/siteConfig';
 import RegistrationModal from './components/RegistrationModal';
 import PrivacyNoticeModal from './components/PrivacyNoticeModal';
@@ -106,11 +107,41 @@ function IdeasPage() {
   );
 }
 
+function CreditsPage() {
+  return (
+    <>
+      <PageHeader
+        title="Photo credits"
+        lead="None of these photos show ORIGIN students or partner schools. Each illustrates the kind of work described nearby; all are the free Unsplash Licence, which allows commercial use with no credit required."
+        width="max-w-[720px]"
+      />
+      <section data-tone="light" className="relative bg-white text-ink py-16 md:py-24">
+        <div className="max-w-[720px] mx-auto px-5 md:px-10">
+          <ul className="border-t border-black/10">
+            {PHOTO_CREDITS.map((c) => (
+              <li key={c.url} className="py-4 border-b border-black/10 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                <span className="text-[15px] text-ink">{c.usedFor}</span>
+                <span className="text-[14px] text-[#6e6e73]">
+                  Photo by {c.photographer} on{' '}
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
+                    Unsplash
+                  </a>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
+  );
+}
+
 // One line per page, keyed by `page` in src/routes.js
 const PAGE_COMPONENTS = {
   home: HomePage,
   about: AboutPage,
   'about-us': AboutUsPage,
+  credits: CreditsPage,
   schools: SchoolsPage,
   opportunities: OpportunitiesPage,
   ideas: IdeasPage,
