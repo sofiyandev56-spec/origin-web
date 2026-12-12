@@ -9,6 +9,7 @@
     { "source": "/about-us", "destination": "/about-us.html" },
     { "source": "/schools", "destination": "/schools.html" },
     { "source": "/opportunities", "destination": "/opportunities.html" },
+    { "source": "/ideas", "destination": "/ideas.html" },
     { "source": "/hiring", "destination": "/hiring.html" }
   ],
   "headers": [

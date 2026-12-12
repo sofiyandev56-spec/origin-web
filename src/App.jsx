@@ -14,6 +14,9 @@ import SprintAccordion from './components/SprintAccordion';
 import { JoinCards, Faq } from './components/JoinAndFaq';
 import ClosingCtaFooter from './components/ClosingCtaFooter';
 import AboutUsSection from './components/AboutUsSection';
+import IdeaBox from './components/IdeaBox';
+import askAI from './lib/askAI';
+import { SITE_CONFIG } from './config/siteConfig';
 import RegistrationModal from './components/RegistrationModal';
 import PrivacyNoticeModal from './components/PrivacyNoticeModal';
 import HiringPage from './components/HiringPage';
@@ -90,6 +93,19 @@ function AboutUsPage() {
   );
 }
 
+function IdeasPage() {
+  return (
+    <>
+      <PageHeader
+        title="Idea Box"
+        lead="Ten categories of project starters, real funded companies in India and an AI helper for fresh directions."
+        width="max-w-[1080px]"
+      />
+      <IdeaBox onAskAI={SITE_CONFIG.ideasAiUrl.trim() ? askAI : undefined} id="ideas" />
+    </>
+  );
+}
+
 // One line per page, keyed by `page` in src/routes.js
 const PAGE_COMPONENTS = {
   home: HomePage,
@@ -97,6 +113,7 @@ const PAGE_COMPONENTS = {
   'about-us': AboutUsPage,
   schools: SchoolsPage,
   opportunities: OpportunitiesPage,
+  ideas: IdeasPage,
 };
 
 export default function App() {

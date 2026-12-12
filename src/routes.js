@@ -46,6 +46,14 @@ export const ROUTES = [
       'Opportunity should not depend on who you know. Every listing links to its official source.',
   },
   {
+    path: '/ideas',
+    page: 'ideas',
+    nav: 'Idea Box',
+    title: 'Idea Box — starters, funded examples and AI helper — ORIGIN',
+    description:
+      'Project starters across ten categories for Classes IX to XII, real Indian companies that raised funding, and an AI helper for out-of-the-box ideas.',
+  },
+  {
     path: '/hiring',
     page: 'hiring',
     nav: 'Hiring',

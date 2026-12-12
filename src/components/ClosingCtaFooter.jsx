@@ -120,8 +120,10 @@ const LINKS = [
   ['Pathway', '/#cycle'],
   ['Join', '/#join'],
   ['About ORIGIN', '/about'],
+  ['About Us', '/about-us'],
   ['For schools', '/schools'],
   ['Opportunities', '/opportunities'],
+  ['Idea Box', '/ideas'],
   ['FAQ', '/about#faq'],
 ];
 
