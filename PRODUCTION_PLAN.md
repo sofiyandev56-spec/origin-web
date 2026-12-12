@@ -76,7 +76,7 @@ For Monday:
 - Forms: keep a draft if closed, inline errors, clear confirmation.
 - Shareable links to each pathway stage.
 
-Status, 12 December (branch `production-ready`, committed, **not pushed or deployed**):
+Status, 12 December: **pushed to `main` and live** at `441ee3d` (branch `production-ready`).
 
 | Feature | Status |
 |---|---|
@@ -88,7 +88,7 @@ Status, 12 December (branch `production-ready`, committed, **not pushed or deplo
 
 Each feature is its own commit, so `git revert` removes one without touching the others.
 
-Checked: `npm run build`; 453 automated checks in Chromium at 375, 1024 and 1440 px (375 and 1440 also with reduced motion), including keyboard use, no overflow, and both forms' success and failure paths against a local mock of `Code.gs` (nothing was sent to the live Sheet). The only console errors were the mock dropping a connection on purpose. **Not checked:** Safari, a real iPhone, and opening the `.ics` file in Google, Apple or Outlook calendar.
+Checked: `npm run build`; 453 automated checks in Chromium at 375, 1024 and 1440 px (375 and 1440 also with reduced motion), including keyboard use, no overflow, and both forms' success and failure paths against a local mock of `Code.gs` (nothing was sent to the live Sheet). The only console errors were the mock dropping a connection on purpose. After the push, 23 checks on the live site at 375 and 1440 px passed with no console errors (search, `.ics` download, drafts, stage links, nav mark; no form was sent). **Not checked:** Safari, a real iPhone, and opening the `.ics` file in Google, Apple or Outlook calendar.
 
 Not built (outside this round): a separate URL for the privacy notice, and inline form errors.
 
