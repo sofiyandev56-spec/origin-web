@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, CalendarPlus, ChevronRight, Search } from 'lucide-react';
 import Sheet, { SheetFacts } from './Sheet';
+import { deadlineCalendar, downloadCalendar } from '../lib/calendarFile';
 
 // Listings from external organisers, checked against each organiser's own site on
 // 11 December 2026. State only what that site says: write "Not stated" rather than guess.
@@ -142,6 +143,30 @@ function statusOf(opp, now) {
   return { kind: 'open', upcoming: !opp.entryClosed, date: end, daysLeft };
 }
 
+// Lower case, with every dash typed or printed the same, so "14-18" finds "14–18"
+const plain = (text) => text.toLowerCase().replace(/[–—]/g, '-');
+
+// Every word typed must appear in the name, organiser or eligibility text
+function matches(opp, query) {
+  const haystack = plain(`${opp.title} ${opp.organiser} ${opp.eligibility}`);
+  return plain(query)
+    .split(/\s+/)
+    .every((word) => haystack.includes(word));
+}
+
+function addToCalendar(opp) {
+  const what = `${opp.deadlineLabel} ${dateFormat.format(statusOf(opp, new Date()).date)}.`;
+  const closed = opp.entryClosed ? '\nClosed to new teams.' : '';
+  const text = deadlineCalendar({
+    uid: opp.id,
+    date: opp.deadline,
+    title: `Deadline: ${opp.title}`,
+    description: `${what}${closed}\nCheck the organiser's site for the latest date.\n${opp.url}`,
+    url: opp.url,
+  });
+  downloadCalendar(`${opp.id}-${opp.deadline}.ics`, text);
+}
+
 function StatusText({ opp, status }) {
   if (status.kind === 'annual') return <span className="text-white/60">{opp.when}</span>;
   if (status.kind === 'passed') {
@@ -174,6 +199,7 @@ function StatusText({ opp, status }) {
 
 export default function OpportunityBoard({ onOpenModal }) {
   const [filter, setFilter] = useState('all');
+  const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState(OPPORTUNITIES[0].id);
   const [open, setOpen] = useState(false);
 
@@ -184,13 +210,15 @@ export default function OpportunityBoard({ onOpenModal }) {
     const rank = (o) => (o.status.upcoming ? 0 : o.status.kind === 'passed' ? 2 : 1);
     withStatus.sort((a, b) => rank(a) - rank(b) || (a.status.date || 0) - (b.status.date || 0));
     return withStatus.filter((o) => {
+      if (!matches(o, query)) return false;
       if (filter === 'upcoming') return o.status.upcoming;
       if (filter === 'india') return o.category === 'National (India)';
       if (filter === 'global') return o.category === 'Global';
       if (filter === 'girls') return o.category === 'Girls in STEM';
       return true;
     });
-  }, [filter, now]);
+  }, [filter, query, now]);
+  const searching = query.trim() !== '';
 
   const selected = OPPORTUNITIES.find((o) => o.id === selectedId);
   const selectedStatus = statusOf(selected, now);
@@ -206,7 +234,25 @@ export default function OpportunityBoard({ onOpenModal }) {
           </p>
         </div>
 
-        <div role="group" aria-label="Filter opportunities" className="mt-10 flex flex-wrap gap-2">
+        <div className="relative mt-10 max-w-[480px]">
+          <label htmlFor="opp-search" className="sr-only">
+            Search opportunities by name, organiser or eligibility
+          </label>
+          <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/45" aria-hidden="true" />
+          <input
+            id="opp-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search name, organiser or eligibility"
+            className="w-full min-h-[48px] pl-11 pr-4 rounded-full bg-white/[0.07] border border-white/15 text-[16px] text-white placeholder:text-white/45 transition-colors focus:border-white/70 focus:bg-white/[0.1]"
+          />
+        </div>
+        <p role="status" className="sr-only">
+          {searching ? `${rows.length} ${rows.length === 1 ? 'listing' : 'listings'} shown` : ''}
+        </p>
+
+        <div role="group" aria-label="Filter opportunities" className="mt-3 flex flex-wrap gap-2">
           {FILTERS.map((f) => {
             const active = filter === f.id;
             return (
@@ -247,7 +293,29 @@ export default function OpportunityBoard({ onOpenModal }) {
               </button>
             </li>
           ))}
-          {rows.length === 0 && <li className="py-8 text-white/60">Nothing in this group right now.</li>}
+          {rows.length === 0 && (
+            <li className="py-8 flex flex-wrap items-center gap-x-4 gap-y-3 text-white/60">
+              {searching ? (
+                <>
+                  <span className="min-w-0 break-words">No listing here matches “{query.trim()}”.</span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      // The button leaves with the empty state, so hand focus back to the search box
+                      e.currentTarget.closest('section').querySelector('#opp-search').focus();
+                      setQuery('');
+                      setFilter('all');
+                    }}
+                    className="btn btn-sm btn-ghost-dark"
+                  >
+                    Clear search
+                  </button>
+                </>
+              ) : (
+                'Nothing in this group right now.'
+              )}
+            </li>
+          )}
         </ul>
 
         <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -273,11 +341,19 @@ export default function OpportunityBoard({ onOpenModal }) {
         title={selected.title}
         kicker={selected.category}
         footer={
-          <a href={selected.url} target="_blank" rel="noopener noreferrer" className="btn btn-white w-full sm:w-auto">
-            Official site
-            <ArrowUpRight /> {/* slop-ok: the arrow says the link leaves the site */}
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
+          <>
+            <a href={selected.url} target="_blank" rel="noopener noreferrer" className="btn btn-white w-full sm:w-auto">
+              Official site
+              <ArrowUpRight /> {/* slop-ok: the arrow says the link leaves the site */}
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+            {selectedStatus.kind === 'open' && (
+              <button type="button" onClick={() => addToCalendar(selected)} className="btn btn-ghost-dark w-full sm:w-auto">
+                <CalendarPlus />
+                Add to calendar
+              </button>
+            )}
+          </>
         }
       >
         <p className="text-[17px] leading-relaxed text-white/85">{selected.summary}</p>
