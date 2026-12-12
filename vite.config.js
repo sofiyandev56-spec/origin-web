@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-
-// Public pages, in sitemap order. A new page also needs an entry in
-// vercel.json and public/_redirects (see DEPLOY.md).
-const ROUTES = ['/', '/hiring'];
+// Public pages, in sitemap order, with each page's title and description.
+// A new page also needs an entry in vercel.json and public/_redirects
+// (see DEPLOY.md).
+import { ROUTES } from './src/routes.js';
 
 // VITE_SITE_URL is the public address of the site, e.g. https://example.org.
 // Returns '' when unset, and stops the build on a value that would produce
@@ -24,7 +24,8 @@ function parseSiteUrl(raw = '') {
 }
 
 // Adds everything that depends on the public address: absolute share image,
-// canonical, og:url, JSON-LD, robots.txt, sitemap.xml and hiring.html.
+// canonical, og:url, JSON-LD, robots.txt, sitemap.xml and one HTML file per
+// page (about.html, hiring.html …).
 // Without VITE_SITE_URL the build still succeeds and leaves those URLs out.
 function siteMeta() {
   let siteUrl = '';
@@ -79,34 +80,53 @@ function siteMeta() {
       const emit = (fileName, source) => this.emitFile({ type: 'asset', fileName, source });
       const robots = ['User-agent: *', 'Allow: /'];
 
-      // /hiring gets its own copy of the page so its canonical and og:url do
-      // not point search engines and share cards back at the home page.
-      let hiring = String(bundle['index.html'].source);
-      // Its own title and description, in the page's own words (HiringPage.jsx)
-      const hiringTitle = 'Internships at ORIGIN: build ORIGIN from the ground up';
-      const hiringText =
-        'Four open roles for college students and young builders. Part-time and flexible around exams, remote or hybrid in India.';
+      const home = String(bundle['index.html'].source);
+      const unescape = (text) => text.replaceAll('&amp;', '&');
       const setMeta = (src, attr, key, value) =>
-        src.replace(new RegExp(`(<meta\\s+${attr}="${key}"\\s+content=")[^"]*(")`), `$1${value}$2`);
-      hiring = hiring.replace(/<title>[^<]*<\/title>/, `<title>${hiringTitle}</title>`);
-      for (const [attr, key, value] of [
-        ['name', 'description', hiringText],
-        ['property', 'og:title', hiringTitle],
-        ['property', 'og:description', hiringText],
-        ['name', 'twitter:title', hiringTitle],
-        ['name', 'twitter:description', hiringText],
-      ]) {
-        hiring = setMeta(hiring, attr, key, value);
-      }
-      if (siteUrl) {
-        hiring = hiring
-          .replace(`rel="canonical" href="${siteUrl}/"`, `rel="canonical" href="${siteUrl}/hiring"`)
-          .replace(
-            `property="og:url" content="${siteUrl}/"`,
-            `property="og:url" content="${siteUrl}/hiring"`
-          );
+        src.replace(
+          new RegExp(`(<meta\\s+${attr}="${key}"\\s+content=")[^"]*(")`),
+          (_, open, close) => `${open}${value}${close}`
+        );
+      const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
-        const entries = ROUTES.map((route) => `  <url><loc>${siteUrl}${route}</loc></url>`);
+      // The router sets the home title from routes.js after visiting another
+      // page, so it must say what index.html says
+      const homeRoute = ROUTES.find((r) => r.path === '/');
+      const homeTitle = unescape(home.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+      const homeText = unescape(home.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1] ?? '');
+      if (homeTitle !== homeRoute.title || homeText !== homeRoute.description) {
+        this.error('The home title or description in src/routes.js differs from index.html');
+      }
+
+      // Every other page gets its own copy of the HTML, so its title,
+      // description, canonical and og:url do not point search engines and
+      // share cards back at the home page
+      for (const route of ROUTES.filter((r) => r.path !== '/')) {
+        const title = escape(route.title);
+        const text = escape(route.description);
+        let page = home.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
+        for (const [attr, key, value] of [
+          ['name', 'description', text],
+          ['property', 'og:title', title],
+          ['property', 'og:description', text],
+          ['name', 'twitter:title', title],
+          ['name', 'twitter:description', text],
+        ]) {
+          page = setMeta(page, attr, key, value);
+        }
+        if (siteUrl) {
+          page = page
+            .replace(`rel="canonical" href="${siteUrl}/"`, `rel="canonical" href="${siteUrl}${route.path}"`)
+            .replace(
+              `property="og:url" content="${siteUrl}/"`,
+              `property="og:url" content="${siteUrl}${route.path}"`
+            );
+        }
+        emit(`${route.path.slice(1)}.html`, page);
+      }
+
+      if (siteUrl) {
+        const entries = ROUTES.map(({ path }) => `  <url><loc>${siteUrl}${path}</loc></url>`);
         emit(
           'sitemap.xml',
           [
@@ -120,7 +140,6 @@ function siteMeta() {
         robots.push('', `Sitemap: ${siteUrl}/sitemap.xml`);
       }
 
-      emit('hiring.html', hiring);
       emit('robots.txt', `${robots.join('\n')}\n`);
     },
   };

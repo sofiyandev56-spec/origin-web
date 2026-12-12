@@ -4,7 +4,12 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": false,
-  "rewrites": [{ "source": "/hiring", "destination": "/hiring.html" }],
+  "rewrites": [
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/schools", "destination": "/schools.html" },
+    { "source": "/opportunities", "destination": "/opportunities.html" },
+    { "source": "/hiring", "destination": "/hiring.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

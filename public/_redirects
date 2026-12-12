@@ -1,2 +1,5 @@
 # Netlify. No catch-all rule on purpose: unknown paths must get 404.html.
-/hiring    /hiring.html    200
+/about          /about.html          200
+/schools        /schools.html        200
+/opportunities  /opportunities.html  200
+/hiring         /hiring.html         200
