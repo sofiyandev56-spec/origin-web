@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!--
+  Short guide to the Idea Box chatbot, for the founder/CEO. Rebuild after editing:
+    node <apple-design-skill>/scripts/html_to_pdf.mjs idea-box-chat-guide.html ORIGIN_Idea_Box_Chat_Guide.pdf
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ORIGIN Idea Box Chat — Quick Guide</title>
+  <link rel="stylesheet" href="print.css" />
+  <style>
+    @page { @bottom-left { content: "ORIGIN  ·  Idea Box chat guide  ·  December 2026"; } }
+    @page cover, @page cover-dark, @page cover-paper { @bottom-left { content: none; } }
+    code, .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.6pt; }
+    .steps { counter-reset: step; list-style: none; margin: 8pt 0; padding: 0; }
+    .steps li { counter-increment: step; display: flex; gap: 10pt; padding: 7pt 0; border-bottom: .5pt solid var(--hairline); }
+    .steps li:last-child { border-bottom: 0; }
+    .steps li::before {
+      content: counter(step); flex-shrink: 0; width: 18pt; height: 18pt; border-radius: 50%;
+      background: var(--hue, var(--sys-blue)); color: #fff; font: 700 9pt/18pt var(--font-rounded); text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"></div>
+  <main class="sheet">
+
+    <!-- ============ Cover ============ -->
+    <section class="cover">
+      <div class="app-icon" style="--hue:var(--sys-purple)" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg>
+      </div>
+      <p class="eyebrow" style="--hue:var(--sys-purple)">ORIGIN · Idea Box</p>
+      <h1 class="display">A guide to<br/>the chat</h1>
+      <p class="lede">What the Idea Box chatbot does for students, how to try it yourself, and what to know before you share it.</p>
+      <div class="chips">
+        <span class="chip glass"><span class="dot" style="--hue:var(--sys-purple)"></span>Live now</span>
+        <span class="chip glass"><span class="dot" style="--hue:var(--sys-green)"></span>Free to run</span>
+        <span class="chip glass"><span class="dot" style="--hue:var(--sys-orange)"></span>No sign-in</span>
+      </div>
+      <div class="card meta">
+        <div><p class="k">Find it at</p><p class="v">/ideas</p></div>
+        <div><p class="k">For</p><p class="v">Founder / CEO</p></div>
+        <div><p class="k">Date</p><p class="v">December 2026</p></div>
+      </div>
+    </section>
+
+    <!-- ============ What it is ============ -->
+    <h2 style="--hue:var(--sys-blue)"><span class="sec">1</span>What it is</h2>
+    <p>The Idea Box is where a student goes to find a project worth building. Most of it needs no AI at all: forty ready-made idea starters across ten categories, plus real Indian companies that raised funding in the same space, each with a dated source. The <b>chat</b> is the part for when a student has something more specific in mind, or wants to talk an idea through.</p>
+    <div class="card k-def">
+      <p class="label">In one line</p>
+      <p>A student describes a problem in plain words, and the chat answers in 1–3 sentences with 2–4 small, safe, low-cost project ideas they could test at school.</p>
+    </div>
+
+    <!-- ============ How to use it ============ -->
+    <h2 style="--hue:var(--sys-green)"><span class="sec">2</span>How to use it</h2>
+    <ol class="steps">
+      <li style="--hue:var(--sys-blue)"><div><b>Go to the Idea Box.</b> Open the site and click <b>Idea Box</b> in the top menu, or visit <code>/ideas</code> directly.</div></li>
+      <li style="--hue:var(--sys-indigo)"><div><b>Scroll to "Idea Box chat"</b> near the bottom of the page, below the starters and the funded companies.</div></li>
+      <li style="--hue:var(--sys-teal)"><div><b>Type a problem</b>, in a sentence or two — for example "help students who commute far to school" — and press Enter or Send.</div></li>
+      <li style="--hue:var(--sys-purple)"><div><b>Read the reply.</b> It answers directly, then usually lists a few small ideas, each with a first step.</div></li>
+      <li style="--hue:var(--sys-orange)"><div><b>Keep going.</b> Reply again to refine an idea, or tap <b>Refine this</b> on any card to ask how to test it with almost no budget.</div></li>
+    </ol>
+    <div class="card k-tip">
+      <p class="label">Try it yourself</p>
+      <p>Open <code>/ideas</code> now and type: "cut plastic waste in the school canteen". It should reply in a few seconds with a short answer and some ideas.</p>
+    </div>
+
+    <!-- ============ What it will not do ============ -->
+    <h2 style="--hue:var(--sys-orange)"><span class="sec">3</span>Built-in guardrails</h2>
+    <div class="grid">
+      <div><h4>No personal details</h4><p>It refuses to send anything that looks like an email address or phone number, and asks students up front not to type their name.</p></div>
+      <div><h4>No risky ideas</h4><p>It is told never to suggest medical, financial-advice, or data-collecting projects — only small, safe, low-cost ones.</p></div>
+      <div><h4>Rate-limited</h4><p>Each visitor is capped at 20 messages an hour, so the free AI usage cannot be run up by one person.</p></div>
+      <div><h4>Clearly labelled</h4><p>Every AI reply is marked "AI-generated", and the page tells students to check ideas with a teacher or mentor first.</p></div>
+    </div>
+
+    <!-- ============ Behind the scenes ============ -->
+    <h2 style="--hue:var(--sys-teal)"><span class="sec">4</span>Behind the scenes, briefly</h2>
+    <p>The chat is answered by a free AI model (Groq), called by a small piece of server code — never directly from the student's browser, so no key or address is exposed. It costs nothing to run at today's scale.</p>
+    <div class="card k-note">
+      <p class="label">If something looks wrong</p>
+      <p>AI replies can occasionally be off-topic or repeat themselves; that is expected of any AI helper and not a bug. The starters and funded companies above it are fixed, checked content and do not have this problem.</p>
+    </div>
+
+  </main>
+</body>
+</html>
