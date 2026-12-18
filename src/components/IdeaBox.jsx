@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, ChevronRight, Search, Shuffle } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, RotateCcw, Search, Send, Shuffle } from 'lucide-react';
 import Sheet, { SheetFacts } from './Sheet';
 import { BUILDER_CYCLE } from '../data/originData';
 import { IDEA_CATEGORIES, IDEAS_CHECKED } from '../data/ideas';
@@ -55,11 +55,19 @@ const fundedText = (f) => plain(`${f.name} ${f.what} ${f.categoryLabel}`);
 // Looks like an email address or a phone number: the AI box will not send it
 const CONTACT_DETAILS = /[^\s@]+@[^\s@]+\.[^\s@]+|(?:\+?\d[\s-]?){10,}/;
 
+const CHAT_STARTERS = [
+  'Help students who commute far to school',
+  'Cut plastic waste in the school canteen',
+  'Peer study help before board exams',
+];
+
 // Accept strings or simple objects from the AI, and keep only short plain text
 function readIdeas(result) {
-  if (!result || !Array.isArray(result.ideas)) throw new Error('Unexpected reply from the AI helper');
+  if (!result || (result.ideas !== undefined && !Array.isArray(result.ideas))) {
+    throw new Error('Unexpected reply from the AI helper');
+  }
   const text = (v, max) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null);
-  return result.ideas
+  return (result.ideas || [])
     .slice(0, 6)
     .map((item) => {
       if (typeof item === 'string') return { title: null, summary: text(item, 600), firstStep: null };
@@ -71,6 +79,12 @@ function readIdeas(result) {
       };
     })
     .filter((idea) => idea && (idea.title || idea.summary));
+}
+
+function readReply(result) {
+  const reply = typeof result?.reply === 'string' ? result.reply.trim().slice(0, 600) : '';
+  const ideas = readIdeas(result);
+  return { reply, ideas };
 }
 
 function StarterCard({ starter, showCategory, onOpen }) {
@@ -129,11 +143,15 @@ function AskAI({ onAskAI, prompt, setPrompt, textareaRef }) {
   const promptId = useId();
   const noteId = useId();
   const countId = useId();
-  const [state, setState] = useState({ status: 'idle', ideas: [] });
+  const [messages, setMessages] = useState([]);
+  const [status, setStatus] = useState('idle'); // idle | loading | slow | error
+  const [lastPrompt, setLastPrompt] = useState('');
   const requestRef = useRef(0);
+  const msgIdRef = useRef(0);
   const controllerRef = useRef(null);
   const formRef = useRef(null);
   const submitRef = useRef(null);
+  const logRef = useRef(null);
 
   // Forget any request still running when the box goes away
   useEffect(
@@ -143,6 +161,12 @@ function AskAI({ onAskAI, prompt, setPrompt, textareaRef }) {
     },
     []
   );
+
+  // Keep the latest chat turn visible inside the chat log
+  useEffect(() => {
+    const el = logRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [messages.length, status]);
 
   if (!onAskAI) {
     return (
@@ -154,139 +178,276 @@ function AskAI({ onAskAI, prompt, setPrompt, textareaRef }) {
 
   const trimmed = prompt.trim();
   const hasContact = CONTACT_DETAILS.test(prompt);
-  const busy = state.status === 'loading' || state.status === 'slow';
+  const busy = status === 'loading' || status === 'slow';
 
-  async function ask(e) {
-    e.preventDefault();
-    if (busy || trimmed.length < 3 || hasContact) return;
+  async function sendText(rawText, { appendUser = true } = {}) {
+    const clean = rawText.trim().slice(0, MAX_PROMPT);
+    if (busy || clean.length < 3 || CONTACT_DETAILS.test(clean)) return;
+
+    const history = messages
+      .slice(-8)
+      .map((m) => ({
+        role: m.role,
+        text:
+          m.role === 'user'
+            ? m.text
+            : [m.text, ...m.ideas.map((i) => [i.title, i.summary].filter(Boolean).join(': '))].filter(Boolean).join(' | '),
+      }))
+      .filter((m) => m.text);
+
+    if (appendUser) {
+      msgIdRef.current += 1;
+      setMessages((prev) => [...prev, { id: msgIdRef.current, role: 'user', text: clean, ideas: [] }]);
+      setPrompt('');
+    }
+    setLastPrompt(clean);
+
     const id = (requestRef.current += 1);
     controllerRef.current?.abort();
     const controller = new AbortController();
     controllerRef.current = controller;
-    setState({ status: 'loading', ideas: [] });
+    setStatus('loading');
     const slowTimer = setTimeout(() => {
-      if (requestRef.current === id) setState((s) => (s.status === 'loading' ? { ...s, status: 'slow' } : s));
+      if (requestRef.current === id) setStatus((s) => (s === 'loading' ? 'slow' : s));
     }, SLOW_MS);
+
     try {
-      const result = await onAskAI(trimmed.slice(0, MAX_PROMPT), { signal: controller.signal });
+      const result = await onAskAI(clean, { history, signal: controller.signal });
       if (requestRef.current !== id) return;
-      setState({ status: 'done', ideas: readIdeas(result) });
+      const { reply, ideas } = readReply(result);
+      msgIdRef.current += 1;
+      setMessages((prev) => [...prev, { id: msgIdRef.current, role: 'assistant', text: reply, ideas }]);
+      setStatus('idle');
     } catch {
       if (requestRef.current !== id) return;
-      setState({ status: 'error', ideas: [] });
+      setStatus('error');
     } finally {
       clearTimeout(slowTimer);
+    }
+  }
+
+  function onSubmit(e) {
+    e.preventDefault();
+    sendText(prompt, { appendUser: true });
+  }
+
+  function onKeyDown(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      if (!busy && trimmed.length >= 3 && !hasContact) {
+        sendText(prompt, { appendUser: true });
+      }
     }
   }
 
   function stop() {
     requestRef.current += 1;
     controllerRef.current?.abort();
-    setState({ status: 'idle', ideas: [] });
-    submitRef.current?.focus(); // the Stop button is about to disappear
+    setStatus('idle');
+    submitRef.current?.focus();
   }
 
   function retry() {
-    submitRef.current?.focus(); // the Try again button is about to disappear
-    formRef.current?.requestSubmit();
+    if (!lastPrompt) return;
+    submitRef.current?.focus();
+    sendText(lastPrompt, { appendUser: false });
+  }
+
+  function clearChat() {
+    if (busy) stop();
+    setMessages([]);
+    setStatus('idle');
+    setLastPrompt('');
+    textareaRef.current?.focus();
+  }
+
+  function refineIdea(title) {
+    const next = `How can a school team test "${title}" safely with almost no budget?`.slice(0, MAX_PROMPT);
+    setPrompt(next);
+    textareaRef.current?.focus();
   }
 
   return (
-    <form ref={formRef} onSubmit={ask} className="mt-5" noValidate>
-      <p id={noteId} className="rounded-control well px-4 py-3 text-[14px] leading-relaxed text-white/85">
-        AI ideas are generated and may be wrong. Do not type your name or personal details.
-      </p>
-      <label htmlFor={promptId} className="block mt-4 text-[15px] font-medium text-white">
-        Describe the kind of idea you want
-      </label>
-      <textarea
-        ref={textareaRef}
-        id={promptId}
-        value={prompt}
-        onChange={(e) => setPrompt(e.target.value.slice(0, MAX_PROMPT))}
-        maxLength={MAX_PROMPT}
-        rows={3}
-        aria-describedby={`${noteId} ${countId}`}
-        aria-invalid={hasContact || undefined}
-        placeholder="For example: something to help students who travel far to school"
-        className="mt-2 w-full rounded-control bg-white/[0.07] border border-white/15 px-4 py-3 text-[16px] leading-relaxed text-white placeholder:text-white/45 resize-y min-h-[96px] transition-colors focus:border-white/70 focus:bg-white/[0.1]"
-      />
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[13px]">
-        <span className={hasContact ? 'text-accent' : 'text-white/55'}>
-          {hasContact ? 'That looks like an email or phone number. Remove it before asking.' : 'Plain words work best.'}
-        </span>
-        <span id={countId} className="tabular-nums text-white/55">
-          {prompt.length}/{MAX_PROMPT}
-          <span className="sr-only"> characters</span>
-        </span>
-      </div>
-      <div className="mt-4 flex flex-wrap gap-3">
-        {/* Not disabled while busy, so keyboard focus stays on it; ask() ignores repeat presses */}
-        <button
-          ref={submitRef}
-          type="submit"
-          className="btn btn-white"
-          disabled={trimmed.length < 3 || hasContact}
-          aria-disabled={busy || undefined}
-        >
-          {busy ? 'Finding ideas…' : 'Get ideas'}
-        </button>
-        {busy && (
-          <button type="button" onClick={stop} className="btn btn-ghost-dark">
-            Stop
+    <div id="ideas-chat" className="mt-5 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-control well px-4 py-3">
+        <p id={noteId} className="text-[14px] leading-relaxed text-white/85">
+          AI ideas are generated and may be wrong. Do not type your name or personal details.
+        </p>
+        {messages.length > 0 && (
+          <button type="button" onClick={clearChat} className="btn btn-sm btn-ghost-dark shrink-0">
+            <RotateCcw aria-hidden="true" />
+            <span>New chat</span>
           </button>
         )}
       </div>
 
-      <div aria-live="polite" className="mt-5">
-        {state.status === 'loading' && <p className="text-[15px] text-white/70">Looking for ideas…</p>}
-        {state.status === 'slow' && (
-          <p className="text-[15px] text-white/70">This is taking longer than usual. You can wait or press Stop.</p>
+      {/* Chat log */}
+      <div
+        ref={logRef}
+        role="log"
+        aria-live="polite"
+        aria-label="Idea Box chat"
+        className="rounded-[20px] bg-black/50 border border-white/10 p-4 sm:p-5 max-h-[440px] overflow-y-auto space-y-4"
+      >
+        {messages.length === 0 && status === 'idle' && (
+          <div className="space-y-3">
+            <p className="text-[15px] leading-relaxed text-white/75">
+              Ask about a problem you want to solve, refine one of the starters, or tap a topic below to start chatting.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {CHAT_STARTERS.map((starter) => (
+                <button
+                  key={starter}
+                  type="button"
+                  onClick={() => sendText(starter, { appendUser: true })}
+                  className="btn btn-sm btn-ghost-dark text-left whitespace-normal h-auto py-2"
+                >
+                  {starter}
+                </button>
+              ))}
+            </div>
+          </div>
         )}
-        {state.status === 'error' && (
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+
+        {messages.map((msg) =>
+          msg.role === 'user' ? (
+            <div key={msg.id} className="flex justify-end">
+              <p className="max-w-[85%] rounded-[20px] rounded-br-[6px] bg-white text-[#0a0a0a] px-4 py-2.5 text-[15px] leading-relaxed break-words">
+                {msg.text}
+              </p>
+            </div>
+          ) : (
+            <div key={msg.id} className="flex justify-start">
+              <div className="w-full sm:max-w-[92%] rounded-[20px] rounded-bl-[6px] well px-4 py-3.5 space-y-3 min-w-0">
+                {msg.text ? (
+                  <p className="text-[15px] leading-relaxed text-white/90 break-words">{msg.text}</p>
+                ) : msg.ideas.length > 0 ? (
+                  <p className="text-[14px] text-white/65">
+                    {msg.ideas.length} AI-generated {msg.ideas.length === 1 ? 'idea' : 'ideas'}. Check them with a
+                    teacher or mentor before you start.
+                  </p>
+                ) : (
+                  <p className="text-[15px] text-white/80">
+                    No ideas came back for that. Try describing the problem or the people differently.
+                  </p>
+                )}
+
+                {msg.ideas.length > 0 && (
+                  <ul className="space-y-2.5">
+                    {msg.ideas.map((idea, idx) => (
+                      <li key={idx} className="rounded-[16px] bg-black/45 border border-white/10 p-4 min-w-0">
+                        <div className="flex items-start justify-between gap-3">
+                          <span className="text-[12px] font-medium text-white/55">AI-generated</span>
+                          {idea.title && (
+                            <button
+                              type="button"
+                              onClick={() => refineIdea(idea.title)}
+                              className="text-[13px] font-medium text-white/75 hover:text-white underline underline-offset-2 shrink-0"
+                            >
+                              Refine this
+                            </button>
+                          )}
+                        </div>
+                        {idea.title && (
+                          <h4 className="mt-1 text-[16px] font-semibold tracking-[-0.02em] text-white break-words">
+                            {idea.title}
+                          </h4>
+                        )}
+                        {idea.summary && (
+                          <p className="mt-1 text-[14px] leading-relaxed text-white/80 break-words">{idea.summary}</p>
+                        )}
+                        {idea.firstStep && (
+                          <p className="mt-1.5 text-[14px] leading-relaxed text-white/80 break-words">
+                            <span className="text-white/55">First step: </span>
+                            {idea.firstStep}
+                          </p>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          )
+        )}
+
+        {status === 'loading' && (
+          <div className="flex justify-start">
+            <p className="rounded-[20px] rounded-bl-[6px] well px-4 py-2.5 text-[15px] text-white/70">
+              Thinking of ideas…
+            </p>
+          </div>
+        )}
+        {status === 'slow' && (
+          <div className="flex justify-start">
+            <p className="rounded-[20px] rounded-bl-[6px] well px-4 py-2.5 text-[15px] text-white/70">
+              This is taking longer than usual. You can wait or press Stop.
+            </p>
+          </div>
+        )}
+        {status === 'error' && (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[16px] well px-4 py-3">
             <p className="text-[15px] text-white/80 min-w-0">
-              Something went wrong and no ideas came back. Try again, or browse the starters above.
+              Something went wrong and no reply came back. Try again, or browse the starters above.
             </p>
             <button type="button" onClick={retry} className="btn btn-sm btn-ghost-dark">
               Try again
             </button>
           </div>
         )}
-        {state.status === 'done' && state.ideas.length === 0 && (
-          <p className="text-[15px] text-white/80">
-            No ideas came back for that. Try describing the problem or the people differently.
-          </p>
-        )}
-        {state.status === 'done' && state.ideas.length > 0 && (
-          <p className="text-[14px] text-white/60">
-            {state.ideas.length} AI-generated {state.ideas.length === 1 ? 'idea' : 'ideas'}. Check them with a teacher
-            or mentor before you start.
-          </p>
-        )}
       </div>
-      {state.status === 'done' && state.ideas.length > 0 && (
-        <ul className="mt-3 space-y-3">
-          {state.ideas.map((idea, i) => (
-            <li key={i} className="rounded-card well p-5 min-w-0">
-              <span className="text-[12px] font-medium text-white/55">AI-generated</span>
-              {idea.title && (
-                <h4 className="mt-1 text-[17px] font-semibold tracking-[-0.02em] text-white break-words">{idea.title}</h4>
-              )}
-              {idea.summary && (
-                <p className="mt-1 text-[15px] leading-relaxed text-white/80 break-words">{idea.summary}</p>
-              )}
-              {idea.firstStep && (
-                <p className="mt-2 text-[15px] leading-relaxed text-white/80 break-words">
-                  <span className="text-white/55">First step: </span>
-                  {idea.firstStep}
-                </p>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
-    </form>
+
+      {/* Composer */}
+      <form ref={formRef} onSubmit={onSubmit} noValidate>
+        <label htmlFor={promptId} className="sr-only">
+          Message the Idea Box helper
+        </label>
+        <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-end">
+          <textarea
+            ref={textareaRef}
+            id={promptId}
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value.slice(0, MAX_PROMPT))}
+            onKeyDown={onKeyDown}
+            maxLength={MAX_PROMPT}
+            rows={2}
+            aria-describedby={`${noteId} ${countId}`}
+            aria-invalid={hasContact || undefined}
+            placeholder="Ask for ideas or follow up on one…"
+            className="flex-1 min-w-0 rounded-[18px] bg-white/[0.07] border border-white/15 px-4 py-3 text-[16px] leading-relaxed text-white placeholder:text-white/45 resize-none min-h-[54px] transition-colors focus:border-white/70 focus:bg-white/[0.1]"
+          />
+          <div className="flex gap-2 shrink-0">
+            {/* Not disabled while busy, so keyboard focus stays on it */}
+            <button
+              ref={submitRef}
+              type="submit"
+              className="btn btn-white flex-1 sm:flex-initial min-h-[48px]"
+              disabled={trimmed.length < 3 || hasContact}
+              aria-disabled={busy || undefined}
+            >
+              <Send aria-hidden="true" />
+              <span>{busy ? 'Sending…' : 'Send'}</span>
+            </button>
+            {busy && (
+              <button type="button" onClick={stop} className="btn btn-ghost-dark min-h-[48px]">
+                Stop
+              </button>
+            )}
+          </div>
+        </div>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[13px]">
+          <span className={hasContact ? 'text-accent' : 'text-white/55'}>
+            {hasContact
+              ? 'That looks like an email or phone number. Remove it before asking.'
+              : 'Press Enter to send, Shift+Enter for a new line.'}
+          </span>
+          <span id={countId} className="tabular-nums text-white/55">
+            {prompt.length}/{MAX_PROMPT}
+            <span className="sr-only"> characters</span>
+          </span>
+        </div>
+      </form>
+    </div>
   );
 }
 
@@ -299,8 +460,8 @@ export default function IdeaBox({ onAskAI, id = 'ideas' }) {
   const [showAllFunded, setShowAllFunded] = useState(false);
   const [selected, setSelected] = useState(STARTERS[0]);
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [aiOpened, setAiOpen] = useState(false);
-  const aiOpen = aiOpened || !onAskAI; // without the helper, its "coming soon" note always shows
+  const [aiOpened, setAiOpen] = useState(true);
+  const aiOpen = aiOpened || !onAskAI;
   const [prompt, setPrompt] = useState('');
   const searchRef = useRef(null);
   const textareaRef = useRef(null);
@@ -357,6 +518,7 @@ export default function IdeaBox({ onAskAI, id = 'ideas' }) {
   function openAI(seed) {
     if (seed && !prompt.trim()) setPrompt(seed.slice(0, MAX_PROMPT));
     if (aiOpen) {
+      aiPanelRef.current?.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'center' });
       textareaRef.current?.focus();
     } else {
       focusAiRef.current = true;
@@ -533,12 +695,11 @@ export default function IdeaBox({ onAskAI, id = 'ideas' }) {
           </div>
         )}
 
-        {/* Out-of-the-box: the AI helper, secondary to the built-in starters */}
-        <div ref={aiPanelRef} className="mt-16 surface-dark rounded-panel p-6 sm:p-8 scroll-mt-24">
-          <h3 className="t-title">Want something different?</h3>
+        {/* Out-of-the-box: interactive Idea Box chatbox */}
+        <div ref={aiPanelRef} className="mt-16 surface-dark rounded-panel p-5 sm:p-8 scroll-mt-24">
+          <h3 className="t-title">Idea Box chat</h3>
           <p className="mt-2 text-[15px] leading-relaxed text-white/65 max-w-[620px]">
-            If none of the starters fit, describe what you care about and the AI helper will suggest
-            out-of-the-box ideas.
+            Chat with the AI helper to brainstorm fresh project directions or refine an idea step by step.
           </p>
           {aiOpen ? (
             <AskAI onAskAI={onAskAI} prompt={prompt} setPrompt={setPrompt} textareaRef={textareaRef} />

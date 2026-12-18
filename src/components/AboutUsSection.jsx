@@ -37,6 +37,12 @@ const EXECUTIVES = [
     initials: 'YK',
   },
   {
+    name: 'Anushka Sharma',
+    role: 'Executive, Partnerships & Outreach',
+    photo: '/images/team/anushka-sharma.webp',
+    initials: 'AS',
+  },
+  {
     name: 'Archi Chovatiya',
     role: 'Executive, Human Resources (HR)',
     photo: '/images/team/archi-chovatiya.webp',

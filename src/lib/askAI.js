@@ -1,7 +1,7 @@
 import { SITE_CONFIG } from '../config/siteConfig';
 
-// IdeaBox's onAskAI(prompt, { signal }) -> Promise<{ ideas: [...] }>.
-// Calls the Neon function in functions/ideas/, which calls Google Gemini server-side.
+// IdeaBox's onAskAI(prompt, { history, signal }) -> Promise<{ reply, ideas }>.
+// Calls the Neon function in functions/ideas/, which calls Groq server-side.
 const ERRORS = {
   not_configured: 'The AI helper is not set up yet.',
   invalid_prompt: 'Please write a short question first.',
@@ -9,17 +9,22 @@ const ERRORS = {
   ai_failed: 'The AI helper could not answer that. Try rephrasing.',
 };
 
-export default async function askAI(prompt, { signal } = {}) {
+export default async function askAI(prompt, { history = [], signal } = {}) {
   const url = SITE_CONFIG.ideasAiUrl.trim();
   if (!url) throw new Error('The AI helper is coming soon.');
 
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ prompt }),
+    body: JSON.stringify({ prompt, history }),
     signal,
   });
   const reply = await res.json().catch(() => null);
-  if (reply?.ok === true) return { ideas: reply.ideas ?? [] };
-  throw new Error(ERRORS[reply?.error] || 'Something went wrong. Try again.');
+  if (reply?.ok === true) {
+    return {
+      reply: typeof reply.reply === 'string' ? reply.reply : '',
+      ideas: reply.ideas ?? [],
+    };
+  }
+  throw new Error(ERRORS[reply?.error] || 'Could not reach the AI helper. Please try again.');
 }
