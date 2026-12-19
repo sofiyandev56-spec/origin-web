@@ -180,9 +180,9 @@ function AskAI({ onAskAI, prompt, setPrompt, textareaRef }) {
   const hasContact = CONTACT_DETAILS.test(prompt);
   const busy = status === 'loading' || status === 'slow';
 
-  async function sendText(rawText, { appendUser = true } = {}) {
+  async function sendText(rawText, { appendUser = true, silentRetry = false } = {}) {
     const clean = rawText.trim().slice(0, MAX_PROMPT);
-    if (busy || clean.length < 3 || CONTACT_DETAILS.test(clean)) return;
+    if (!silentRetry && (busy || clean.length < 3 || CONTACT_DETAILS.test(clean))) return;
 
     const history = messages
       .slice(-8)
@@ -218,8 +218,16 @@ function AskAI({ onAskAI, prompt, setPrompt, textareaRef }) {
       msgIdRef.current += 1;
       setMessages((prev) => [...prev, { id: msgIdRef.current, role: 'assistant', text: reply, ideas }]);
       setStatus('idle');
-    } catch {
+    } catch (err) {
       if (requestRef.current !== id) return;
+      // A dropped connection (e.g. mid-redeploy) or a cold start is usually fine a
+      // moment later. Try once more, quietly, before showing the error state.
+      if (!silentRetry && err?.name !== 'AbortError') {
+        clearTimeout(slowTimer);
+        await new Promise((r) => setTimeout(r, 1200));
+        if (requestRef.current !== id) return;
+        return sendText(clean, { appendUser: false, silentRetry: true });
+      }
       setStatus('error');
     } finally {
       clearTimeout(slowTimer);
