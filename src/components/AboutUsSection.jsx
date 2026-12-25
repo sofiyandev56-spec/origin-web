@@ -15,15 +15,15 @@ const LEADERSHIP = [
     photo: '/images/team/priya.webp',
     initials: 'PP',
   },
-];
-
-const EXECUTIVES = [
   {
     name: 'Shriya Banerjee',
     role: 'Chief Human Resource Officer',
     photo: '/images/team/shriya-banerjee.webp',
     initials: 'SB',
   },
+];
+
+const EXECUTIVES = [
   {
     name: 'Tanishka Sah',
     role: 'Executive, Events & Resource Planning',
@@ -119,7 +119,7 @@ export default function AboutUsSection() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-[820px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {LEADERSHIP.map((member) => (
               <MemberCard key={member.name} member={member} />
             ))}
