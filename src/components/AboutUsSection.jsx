@@ -19,6 +19,12 @@ const LEADERSHIP = [
 
 const EXECUTIVES = [
   {
+    name: 'Shriya Banerjee',
+    role: 'Chief Human Resource Officer',
+    photo: '/images/team/shriya-banerjee.webp',
+    initials: 'SB',
+  },
+  {
     name: 'Tanishka Sah',
     role: 'Executive, Events & Resource Planning',
     photo: '/images/team/tanishka.webp',
@@ -47,6 +53,12 @@ const EXECUTIVES = [
     role: 'Executive, Human Resources (HR)',
     photo: '/images/team/archi-chovatiya.webp',
     initials: 'AC',
+  },
+  {
+    name: 'Shriya Mishra',
+    role: 'Executive, Technology & Business',
+    photo: '/images/team/shriya-mishra.webp',
+    initials: 'SM',
   },
 ];
 
